@@ -1,0 +1,88 @@
+# 03. Caching (Exact and Semantic)
+
+## 1. Two tiers
+
+| Tier | Match rule | Safety | Typical gain |
+|---|---|---|---|
+| Exact | hash of normalized request | very high | repeated identical calls |
+| Semantic | embedding similarity | depends on threshold | paraphrases and near-duplicates |
+
+Exact cache runs first because it is nearly free and has no false hits.
+
+## 2. Cache key (exact)
+
+Include everything that changes the answer:
+
+- model tier or model ID the answer came from
+- full message list after whitespace normalization
+- system prompt hash and prompt-template version
+- sampling parameters that matter (temperature, top_p, max_tokens, seed)
+- tenant or user namespace
+
+Skip caching when `temperature > 0` unless the user opts in, because the same prompt is allowed to give different answers.
+
+## 3. Semantic cache mechanics
+
+1. Embed the new prompt with the configured embedding model.
+2. Search the vector index for the nearest cached prompts within the same namespace and template version.
+3. Apply the similarity gate. If it passes, return the cached response; otherwise miss.
+4. On a verified response, store prompt embedding, response, and metadata.
+
+Metadata per entry: model ID, tier, timestamp, TTL, template version, verifier score, hit count, feedback counters.
+
+## 4. The threshold problem
+
+A single global similarity threshold gives no guarantee about error rate: some prompts are safe to match at 0.88, others are wrong at 0.97 (for example, prompts that differ by one number or one negation).
+
+### Baseline (v0)
+Global static threshold, tuned on a validation set to hit a target wrong-hit rate.
+
+### Planned improvement (v1)
+Per-entry adaptive thresholds, inspired by vCache:
+
+- Each cached entry keeps observations: for similar incoming prompts, was the cached answer judged equivalent to a fresh answer?
+- Fit a small model per entry (or per cluster) that estimates the probability a hit is correct at a given similarity.
+- Serve the cached answer only when that probability meets the user's **maximum error rate**; otherwise call the model and record the outcome.
+
+Note: this learning needs ground truth about whether a hit would have been correct. Options: occasional shadow calls (call the model anyway on a small sample of hits), user feedback, or a judge model. Each has a cost, so budget a shadow-sampling rate in config.
+
+A later critique argues that bounding disagreement with the LLM is not the same as bounding error against gold answers. The project should therefore report both **wrong-hit rate versus fresh model output** and **correctness versus gold labels** where gold exists.
+
+## 5. Things that must not be served from cache (default rules)
+
+- time-sensitive prompts (words like "today", "now", "latest", configurable)
+- prompts containing user-specific or private context from another namespace
+- tool-calling or function-calling requests with side effects
+- requests whose previous answer failed verification
+- anything with `no_cache` set by the caller
+
+## 6. Invalidation
+
+- TTL per entry (default configurable).
+- Version bump of the prompt template or system prompt invalidates related entries via the key.
+- Model upgrade: entries tagged with the old model ID are demoted or purged by policy.
+- Manual purge by namespace, prompt pattern, or entry ID.
+
+## 7. Embedding model choice
+
+User-supplied. Trade-offs: larger embedding models separate near-duplicates better but add latency and cost on every request. Because embedding runs on every cache miss path, measure its latency and include it in the cost model.
+
+## 8. Metrics
+
+| Metric | Definition |
+|---|---|
+| Hit rate | hits / eligible requests |
+| Wrong-hit rate | hits judged not equivalent to a fresh answer / hits |
+| Net saving | cost avoided on hits minus embedding and lookup cost on all requests |
+| Added latency on miss | embedding + lookup time |
+
+## 9. Test plan
+
+- Build paraphrase and near-miss pairs (same wording with one changed number, entity, or negation) to stress false hits.
+- Replay a workload with realistic repetition rates.
+- Sweep thresholds; plot hit rate against wrong-hit rate.
+- Compare static versus adaptive thresholds at the same wrong-hit budget.
+
+## 10. Backends
+
+Start with in-memory and SQLite for portability. Add pluggable vector stores (for example, a Redis-based or standalone vector database) behind the `Cache` interface once the logic is validated.

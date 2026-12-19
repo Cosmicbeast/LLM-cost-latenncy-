@@ -1,0 +1,98 @@
+# 06. Evaluation
+
+## 1. Question to answer
+
+Does the gateway reduce **cost per correct answer** at **equal quality** versus always calling the large model, and what happens to latency?
+
+## 2. Fix these before running experiments
+
+1. Dataset list and splits (train/validation/test, no leakage).
+2. Quality metric per dataset.
+3. Quality tolerance, for example "no more than X points below baseline".
+4. Model set and exact versions.
+5. Cost-model weights and prices.
+6. Random seeds and sampling parameters.
+
+Changing any of these after seeing results invalidates the comparison.
+
+## 3. Datasets (candidates)
+
+| Purpose | Candidate | Note |
+|---|---|---|
+| Router and cascade, offline | RouterBench | precomputed outcomes for many models, so no inference cost for router experiments |
+| Router, newer comparisons | LLMRouterBench | large unified benchmark; check licence and format |
+| General QA and reasoning | public QA, math and knowledge sets | choose ones with gold answers |
+| Code | a small executable-test set | allows task-check verification |
+| Cache | a workload with controlled repetition and paraphrases | build synthetic plus a real-traffic replay if available |
+
+Choose a final list in Phase 0 and record dataset versions.
+
+## 4. Quality measurement
+
+| Task type | Method |
+|---|---|
+| Closed-form answers | exact match or normalized match |
+| Code | unit tests |
+| Open-ended text | fixed judge model with a written rubric, plus human spot-check |
+
+For judge-based scoring: use one fixed judge version, randomize answer order, report agreement with human labels on a sample, and avoid using the large model under test as the sole judge of its own outputs where possible.
+
+## 5. Baselines and arms
+
+| Arm | Description |
+|---|---|
+| A | always large |
+| B | always small |
+| C | exact + semantic cache, then always large |
+| D | router only |
+| E | fallback only |
+| F | router + fallback |
+| G | full pipeline (cache + router + fallback) |
+| R | external reference routers (RouteLLM, vLLM Semantic Router) where feasible |
+
+## 6. Ablations
+
+Turn each component on and off and report the marginal effect on cost per correct answer, latency, and quality. Include different router types, verifier strategies, and cache thresholds.
+
+## 7. Metrics
+
+| Metric | Notes |
+|---|---|
+| Cost per correct answer | primary |
+| Quality delta vs arm A | must stay within tolerance |
+| Latency p50, p95, p99 | end to end, split by path (hit, small, escalated, large) |
+| Cache hit and wrong-hit rate | per threshold |
+| Router accuracy, under- and over-routing | against hindsight labels |
+| Escalation rate | fraction of small-tier attempts that fail verification |
+| Overhead | time spent in embedding, routing and verification |
+
+## 8. Statistics
+
+- Run each arm with multiple seeds where sampling is stochastic.
+- Report bootstrap confidence intervals and use paired comparisons (same prompts across arms).
+- Avoid claiming savings smaller than the confidence interval.
+- Report cost-quality curves instead of single points.
+
+## 9. Reproducibility
+
+- One command to reproduce each table.
+- Pin dependency versions and model versions.
+- Store raw decision records and outputs so results can be re-scored.
+- Record hardware and server settings for local runs, even though the gateway is hardware-agnostic, because measured times depend on them.
+
+## 10. Report template
+
+1. Setup (models, prices, datasets, tolerance).
+2. Main table: arms A to G on cost per correct answer, quality delta, latency.
+3. Cost-quality curves.
+4. Ablations.
+5. Error analysis: where routing, caching and verification failed.
+6. Limitations and threats to validity.
+
+## 11. Threats to validity
+
+- Judge bias and label noise.
+- Benchmark contamination in public datasets.
+- Workloads that are not representative of real traffic.
+- Overfitting thresholds to the validation set.
+- Using cache hit rates from synthetic repetition that real traffic may not show.
