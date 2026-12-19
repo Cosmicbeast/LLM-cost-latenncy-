@@ -13,7 +13,7 @@ Exact cache runs first because it is nearly free and has no false hits.
 
 Include everything that changes the answer:
 
-- model tier or model ID the answer came from
+- requested model alias or quality policy (record the actual answering model tier/ID in entry metadata for invalidation, since lookup happens before routing)
 - full message list after whitespace normalization
 - system prompt hash and prompt-template version
 - sampling parameters that matter (temperature, top_p, max_tokens, seed)
@@ -48,12 +48,12 @@ Note: this learning needs ground truth about whether a hit would have been corre
 
 A later critique argues that bounding disagreement with the LLM is not the same as bounding error against gold answers. The project should therefore report both **wrong-hit rate versus fresh model output** and **correctness versus gold labels** where gold exists.
 
-## 5. Things that must not be served from cache (default rules)
+## 5. Things that must not be cached or served from cache (default rules)
 
 - time-sensitive prompts (words like "today", "now", "latest", configurable)
 - prompts containing user-specific or private context from another namespace
 - tool-calling or function-calling requests with side effects
-- requests whose previous answer failed verification
+- requests whose answer failed verification (write-time rule: do not store)
 - anything with `no_cache` set by the caller
 
 ## 6. Invalidation
@@ -73,7 +73,7 @@ User-supplied. Trade-offs: larger embedding models separate near-duplicates bett
 |---|---|
 | Hit rate | hits / eligible requests |
 | Wrong-hit rate | hits judged not equivalent to a fresh answer / hits |
-| Net saving | cost avoided on hits minus embedding and lookup cost on all requests |
+| Net saving | cost avoided on hits minus embedding and lookup cost on all semantic-cache lookups (exact-cache misses) |
 | Added latency on miss | embedding + lookup time |
 
 ## 9. Test plan

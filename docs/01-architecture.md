@@ -13,18 +13,18 @@
 ```
 receive request
   -> normalize + build cache key
-  -> exact cache lookup            (hit: return)
-  -> semantic cache lookup         (hit: return)
-  -> router.predict(prompt)        -> tier choice + score
-  -> backend.generate(tier)
-  -> verifier.check(answer)        (only when tier != large)
-       pass: return
-       fail: backend.generate(next tier) -> return
-  -> cache.write (if cacheable and verified)
-  -> telemetry.emit(decision_record)
+  -> exact cache lookup            (hit: return + telemetry)
+  -> semantic cache lookup         (hit: return + telemetry)
+  -> router.predict(prompt)        -> starting tier + score
+  -> for tier in [starting tier .. large]:
+       backend.generate(tier)
+       if tier is last or verifier.check(answer) passes: break
+       # otherwise log failed attempt and escalate to next tier
+  -> cache.write (if cacheable and accepted: verifier passed or tier is last)
+  -> telemetry.emit(decision_record)   (on every path, including hits and errors)
 ```
 
-Any exception in cache, router or verifier is caught, logged, and treated as "skip this stage". Only a backend failure on the last tier surfaces as an error to the client.
+Any exception in cache or router is caught, logged, and treated as "skip this stage" (defaulting to the large tier on router failure). A verifier exception is treated as a fail and triggers escalation (fail safe toward quality). Only a backend failure on the last tier surfaces as an error to the client.
 
 ## 3. Core interfaces (draft, language-agnostic)
 
@@ -70,7 +70,7 @@ All four are plugin points. A plugin registers by name in config.
     {"tier": "large", "latency_s": 3.1, "in_tok": 220, "out_tok": 160}
   ],
   "final_tier": "large",
-  "cost_terms": {"tokens": 0.0031, "time": 0.0007, "swap": 0.0},
+  "cost_terms": {"tokens": 0.0031, "time": 0.0007, "latency": 0.0, "swap": 0.0},
   "total_latency_s": 4.2,
   "cached_write": true
 }

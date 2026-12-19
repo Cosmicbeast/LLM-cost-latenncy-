@@ -10,7 +10,7 @@ Annotated reading list. **Verification status** says how confident I am about th
 | Hybrid LLM (arXiv 2404.14618) | quality-aware router between small and large models | earlier baseline | memory |
 | RouterBench (arXiv 2403.12031) | benchmark with many precomputed model outcomes for evaluating routers | offline evaluation without inference cost | read |
 | LLMRouterBench (arXiv 2601.07206) | larger unified routing benchmark and baselines | extra comparison, check conclusions about baseline parity | read (snippet) |
-| Zooter | reward-model-guided routing | optional baseline | memory |
+| Zooter (arXiv 2311.08692) | reward-model-guided routing | optional baseline | memory |
 
 ## Cascades and fallback
 
@@ -26,7 +26,8 @@ Annotated reading list. **Verification status** says how confident I am about th
 |---|---|---|---|
 | GPTCache | widely used open-source semantic cache with a global threshold | baseline | read (secondhand) |
 | vCache (arXiv 2502.03771) | per-embedding learned thresholds with a user-specified error bound | adaptive threshold design | read |
-| Later critiques of cache error budgets (arXiv 2611.02498, 2610.17544) | argue that existing caches leave savings unused, and that error bounds measure disagreement with the LLM instead of gold correctness | evaluation design for wrong-hit rate | read (snippet only; read in full before relying) |
+| Unspent cache error budgets (arXiv 2611.02498) | *Semantic Caches for LLM Web Services Leave Their Error Budget Unspent*: argues existing caches (including vCache) underutilize their allowed error budget | evaluation design for wrong-hit rate and hit-rate headroom | read (snippet only; read in full before relying) |
+| Reasoning contraction & stale reuse (arXiv 2610.17544) | *Many Steps into One*: analyzes stale memory reuse when underlying facts change, comparing against vCache-style caches and live-vs-cached checks | evaluation design separating disagreement with the LLM from gold correctness | read (snippet only; read in full before relying) |
 
 ## Self-hosted and energy-aware serving
 

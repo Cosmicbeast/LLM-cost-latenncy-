@@ -40,8 +40,10 @@ Recalibrate after changing the model, prompt template, or verifier prompt.
 ```
 tiers = [small, mid?, large]
 for tier in order from router choice:
-    answer = generate(tier)
-    if tier is last or verifier.pass(answer): return answer
+    answer = generate(tier)         # timeout or error counts as failure
+    if tier is last:
+        return answer               # retry per policy, or surface error on failure
+    if verifier.pass(answer): return answer
     # otherwise continue to next tier
 ```
 
@@ -52,7 +54,7 @@ Rules:
 
 ## 7. Cost and latency accounting
 
-Each attempt is billed: small generation, verifier, then large generation. Use the break-even condition in 02 to check that `p` (the small model pass rate) is high enough. Report the escalation rate and the extra latency it causes, including p95.
+Each attempt is billed: small generation, verifier, then large generation. Use the break-even condition in 02 to check that `p` (the small model acceptance / pass rate) is high enough. Report the escalation rate and the extra latency it causes, including p95.
 
 ## 8. Streaming
 

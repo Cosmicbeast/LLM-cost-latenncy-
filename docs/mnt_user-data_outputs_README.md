@@ -4,7 +4,7 @@ A **software-only, hardware-agnostic gateway** that reduces the cost and latency
 
 > **Status:** Early planning. This README describes the intended design. Nothing here is implemented or benchmarked yet. Every performance claim below is a hypothesis to be tested, not a result.
 
-> **In-depth design notes** live in [`docs/`](docs/README.md): architecture, cost model, caching, router, verifier, evaluation, research notes and roadmap.
+> **In-depth design notes** live in [`docs/`](README.md): architecture, cost model, caching, router, verifier, evaluation, research notes and roadmap.
 
 ---
 
@@ -17,7 +17,7 @@ A **software-only, hardware-agnostic gateway** that reduces the cost and latency
 5. [Cost model (software-measured)](#5-cost-model-software-measured)
 6. [Components in detail](#6-components-in-detail)
 7. [Configuration](#7-configuration)
-8. [Project layout](#8-project-layout)
+8. [Project layout](#8-project-layout-planned)
 9. [Evaluation plan](#9-evaluation-plan)
 10. [Roadmap](#10-roadmap)
 11. [Risks and open questions](#11-risks-and-open-questions)
@@ -107,10 +107,10 @@ Cost is a configurable weighted sum of signals the gateway can measure without s
 
 ```
 cost(request, model) =
-    w_tokens  * (input_tokens * price_in + output_tokens * price_out)   # hosted APIs
-  + w_time    * wall_clock_seconds * seconds_price                      # self-hosted compute time
-  + w_latency * latency_penalty                                         # user-facing delay
-  + w_swap    * model_load_time_if_not_resident                         # local model swap cost
+    w_tokens  * (input_tokens * price_in + output_tokens * price_out) / 1_000_000  # hosted APIs (prices per 1M tokens)
+  + w_time    * wall_clock_seconds * seconds_price                                  # self-hosted compute time
+  + w_latency * latency_penalty                                                     # user-facing delay
+  + w_swap    * model_load_time_if_not_resident                                     # local model swap cost
 ```
 
 - Hosted models: set `price_in` / `price_out`; leave `seconds_price` at 0.
@@ -122,7 +122,7 @@ The primary metric is **cost per correct answer**, so cheap but wrong answers do
 ## 6. Components in detail
 
 ### 6.1 Exact cache
-Hash of the normalized request (model family, messages, sampling parameters). Near-free and always safe for deterministic settings. Skipped when `temperature > 0` unless the user opts in.
+Hash of the normalized request (requested model alias/policy, messages, system prompt hash and prompt-template version, sampling parameters, tenant/user namespace). Near-free and always safe for deterministic settings. Skipped when `temperature > 0` unless the user opts in.
 
 ### 6.2 Semantic cache
 - Embeds the prompt with a configurable embedding model (also user-supplied) and searches a vector index.
@@ -223,11 +223,12 @@ llm-cost-latency-optimizer/
 **Baselines**
 1. Always large model.
 2. Always small model.
-3. Cache only.
+3. Cache only (exact + semantic cache, then always large).
 4. Router only (no fallback).
 5. Fallback only (no router).
-6. Full pipeline.
-7. Existing open-source routers as reference points (RouteLLM, vLLM Semantic Router).
+6. Router + fallback (no cache).
+7. Full pipeline (cache + router + fallback).
+8. Existing open-source routers as reference points (RouteLLM, vLLM Semantic Router).
 
 **Metrics**
 
@@ -305,4 +306,4 @@ Verify titles, authors and results against the original papers before citing the
 
 ## 13. Contributing and license
 
-Contributions will be welcome once the interfaces in Phase 0 are stable. Licensed under the MIT License. See [LICENSE](LICENSE).
+Contributions will be welcome once the interfaces in Phase 0 are stable. Licensed under the MIT License. See [LICENSE](../LICENSE).

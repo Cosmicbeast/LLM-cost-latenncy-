@@ -14,7 +14,7 @@ cost(req, model) =
 
 | Term | Used for | How it is obtained |
 |---|---|---|
-| tokens | hosted APIs | provider usage fields or a tokenizer |
+| tokens | hosted APIs | provider usage fields or a tokenizer (`price_in` / `price_out` are per token; if configured per 1M tokens, divide by `1_000_000`) |
 | time | local models | wall-clock around the backend call |
 | latency | user experience | optional penalty, for example a convex function above a target |
 | swap | local models that load and unload | measured load time when a model is not resident |
@@ -44,7 +44,9 @@ Plain cost per request rewards cheap wrong answers. Cost per correct answer does
 Let:
 - `c_s`, `c_l` = cost of the small and large model for a request
 - `c_v` = cost of the verifier call (0 if it reuses logprobs)
-- `p` = probability the small model's answer is accepted AND correct
+- `p` = probability the small model's answer is accepted (passed by the verifier)
+
+Accepted-but-wrong answers do not trigger escalation cost; they lower accuracy instead, which is why `cost_per_correct` is the primary metric.
 
 ### Fallback only (small first, escalate on failure)
 
@@ -87,7 +89,7 @@ If the large model already runs on the same machine with spare capacity, `c_l` a
 | `c_s / c_l` | 0.1 |
 | `c_v / c_l` | 0.05 |
 
-Per 100 requests, in units of `c_l`: 20 hits cost about 0. Of 80 misses: 32 go direct to large (32.0); 48 go small, costing `48 * 0.15 = 7.2` plus `48 * 0.2 = 9.6` escalated to large. Total about 48.8 versus 100 for always-large (and always-large pays for the 20 hits too). The numbers are made up to show the mechanics. Real results depend on measured pass rates and quality.
+Per 100 requests, in units of `c_l` (excluding embedding and cache-lookup overhead): 20 hits cost about 0. Of 80 misses: 32 go direct to large (32.0); 48 go small, costing `48 * 0.15 = 7.2` plus `48 * 0.2 = 9.6` escalated to large. Total about 48.8 versus 100 for always-large (and always-large pays for the 20 hits too). The numbers are made up to show the mechanics. Real results depend on measured pass rates and quality.
 
 ## 7. Open questions
 

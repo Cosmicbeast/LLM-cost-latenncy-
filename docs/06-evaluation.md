@@ -20,7 +20,7 @@ Changing any of these after seeing results invalidates the comparison.
 | Purpose | Candidate | Note |
 |---|---|---|
 | Router and cascade, offline | RouterBench | precomputed outcomes for many models, so no inference cost for router experiments |
-| Router, newer comparisons | LLMRouterBench | large unified benchmark; check licence and format |
+| Router, newer comparisons | LLMRouterBench | large unified benchmark; check license and format |
 | General QA and reasoning | public QA, math and knowledge sets | choose ones with gold answers |
 | Code | a small executable-test set | allows task-check verification |
 | Cache | a workload with controlled repetition and paraphrases | build synthetic plus a real-traffic replay if available |
@@ -83,7 +83,7 @@ Turn each component on and off and report the marginal effect on cost per correc
 ## 10. Report template
 
 1. Setup (models, prices, datasets, tolerance).
-2. Main table: arms A to G on cost per correct answer, quality delta, latency.
+2. Main table: arms A to G (plus R if run) on cost per correct answer, quality delta, latency.
 3. Cost-quality curves.
 4. Ablations.
 5. Error analysis: where routing, caching and verification failed.
