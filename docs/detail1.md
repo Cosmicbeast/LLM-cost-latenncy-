@@ -45,7 +45,7 @@ Your flowchart (route first, then escalate on low confidence) is effectively cas
 
 This is my analysis, not something the papers say outright.
 
-- No open gateway combines all three layers with a joint evaluation. Gateways ship caching and routing as separate features. The papers study each layer alone. A study of cache, router and fallback together, with cost and latency attributed to each layer, looks open.
+- The combination itself is not new. vLLM Semantic Router has shipped semantic caching, model selection and escalation, and cascadeflow does small-first escalation with quality checks. What I have not found is a published joint evaluation of cache, router and fallback that attributes cost, latency and quality to each layer with prefix caching on. That measurement is the gap to aim for (searched December 2026; absence from a search is not proof).
 - Fallback latency is rarely measured. Escalating after the small model answers means paying the small model's latency, then the large model's. Most cascade papers focus on cost. Your plan to track latency and fallback rate could show where cascading loses to direct routing.
 - "Equal quality" is the hard part. Both the cascade-routing paper and the vCache critique say the quality estimator is the weak link. Decide early how you judge quality (gold labels, LLM-as-judge, or tests) and what error tolerance you allow.
 - Cache correctness is a real risk. A wrong cache hit can erase the savings. Consider vCache-style bounds, and consider excluding or flagging prompts where a cached answer is unsafe, such as time-sensitive or user-specific ones.

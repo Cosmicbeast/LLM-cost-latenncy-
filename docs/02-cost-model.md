@@ -89,6 +89,37 @@ E[cost] = q * c_l + (1 - q) * (c_s + c_v + (1 - p') * c_l)
 ```
 where `p'` is the pass rate among requests the router sent to the small model. A good router raises `p'` and lowers wasted escalations. A router with low accuracy can make things worse than fallback alone, which is why ablations matter.
 
+### Switching models inside a conversation
+
+In a long conversation, most input is history that the current model already has in its prefix cache. A new model must read all of it again. The small model therefore has to beat the large model's **cached** price, not its list price.
+
+Let:
+- `H` = history tokens, `N` = remaining turns, including this one
+- `r_l` = large model's cached-read price
+- `w_s`, `r_s` = small model's price to first read the history (including any cache-write premium), and its cached-read price
+
+Counting history tokens only:
+
+```
+stay on large   = N * H * r_l
+switch to small = H * w_s + (N - 1) * H * r_s
+```
+
+If `r_l > r_s`, switching is cheaper when:
+
+```
+N > (w_s - r_s) / (r_l - r_s)
+```
+
+If `r_l <= r_s`, history alone never pays for the switch. Illustrative prices per 1M tokens, with `r_l = 0.30`:
+
+| Small model | `w_s` | `r_s` | Break-even | Meaning |
+|---|---|---|---|---|
+| very cheap | 0.15 | 0.015 | 0.47 | pays from the first turn |
+| moderately cheap | 1.00 | 0.10 | 4.5 | needs at least 5 more turns |
+
+This leaves out output and new input tokens, which usually favor the small model, and failed answers, which do not. Switching back to the large model means paying for the full history again at its uncached or cache-write price. TurnCost (07) derives a similar rule for coding agents.
+
 ## 5. When routing may not help locally
 
 If the large model already runs on the same machine with spare capacity, `c_l` and `c_s` may differ little in practice, and the break-even condition fails. Measure `c_s / c_l` on the target setup before investing in the router. A cache hit still saves all compute regardless.

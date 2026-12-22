@@ -15,7 +15,8 @@ receive request
   -> normalize + build cache key
   -> exact cache lookup            (hit: return + telemetry)
   -> semantic cache lookup         (hit: return + telemetry)
-  -> router.predict(prompt)        -> starting tier + score
+  -> if the conversation already has a tier: use it as the starting tier
+     else: router.predict(prompt)  -> starting tier + score   (see 04, section 11)
   -> drop tiers that cannot fit input + max output tokens in their context window
   -> for tier in [starting tier .. large]:
        backend.generate(tier)
@@ -66,6 +67,7 @@ All four are plugin points. A plugin registers by name in config.
 ```json
 {
   "request_id": "...",
+  "conversation": {"id": "...", "turn": 3, "pinned_tier": "small", "switches": 0},
   "cache": {"exact": "miss", "semantic": {"outcome": "miss", "best_similarity": 0.81}},
   "router": {"strategy": "learned", "score": 0.74, "chosen_tier": "small"},
   "attempts": [

@@ -60,6 +60,7 @@ A later critique (source to be confirmed) argues that bounding disagreement with
 - prompts containing user-specific or private context from another namespace
 - tool-calling or function-calling requests with side effects
 - requests whose answer failed verification (write-time rule: do not store)
+- later turns of a conversation, for the semantic tier only: consecutive turns share most of their text, so they look nearly identical even when the new question differs
 - anything with `no_cache` set by the caller
 
 ## 6. Invalidation

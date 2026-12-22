@@ -4,6 +4,12 @@ A planned gateway that reduces LLM API cost and response latency by combining **
 
 > **Status:** Early planning / initial repository setup. No implementation or benchmark results exist in this repository yet.
 
+## Research Question
+
+> When do caching, routing and fallback still save money once prefix caching is on, and how much does each layer add?
+
+Existing projects already offer these features. The aim here is to measure them together, fairly, rather than to claim a new kind of gateway. A result showing that a layer does not help is still a useful result.
+
 ## Problem
 
 Sending every user request to a large, frontier LLM causes API costs and latency to grow quickly. Many requests are either semantically similar to ones already answered or simple enough to be handled reliably by a smaller, faster, cheaper model.
@@ -41,11 +47,12 @@ flowchart LR
 ## Roadmap
 
 - [ ] Define the benchmark dataset and quality rubric
-- [ ] Establish a large-model-only baseline for cost, latency, and quality
-- [ ] Implement the gateway with model routing (small vs. large model)
-- [ ] Add semantic caching for repeated and near-duplicate queries
+- [ ] Measure the simple baselines first: always-large, always-large at low effort, always-small, and a random split
+- [ ] Implement the gateway and telemetry
+- [ ] Add exact and semantic caching for repeated and near-duplicate queries
+- [ ] Add model routing, choosing a model per conversation rather than per message
 - [ ] Add confidence scoring and fallback to the large model
-- [ ] Run evaluations and publish reproducible benchmark results
+- [ ] Compare against vLLM Semantic Router, then publish reproducible benchmark results
 
 ## License
 

@@ -5,15 +5,17 @@ Each phase has deliverables and exit criteria. Do not start the next phase until
 ## Phase 0: Foundations
 
 **Deliverables**
-- Frozen dataset list, quality metrics, tolerance (see 06).
+- One target workload and two models, chosen first.
+- Frozen dataset list, quality metrics, tolerance (see 06), including a multi-turn set.
 - `ModelBackend` interface and config schema.
-- Evaluation harness that runs arm A (always large) and records full decision records.
+- Evaluation harness that runs arms A (always large) and B (always small) and records full decision records.
+- D-rand (random split) computed from the saved outputs of A and B.
 - Measured model profiles for the chosen models: TTFT, ITL, throughput at several concurrency levels, context window, precision.
 - Latency targets and frozen engine settings (see 06).
 - Simple savings applied and measured first (02, section 9), including arm A-low.
 
 **Exit criteria**
-- Baseline results reproducible from one command.
+- Results for A, A-low, B and D-rand reproducible from one command.
 - `c_s / c_l` measured for prefill-heavy and decode-heavy requests, at a stated load; written note on whether routing is likely to help in this setup.
 
 ## Phase 1: Gateway and telemetry
@@ -44,9 +46,11 @@ Each phase has deliverables and exit criteria. Do not start the next phase until
 ## Phase 3: Routing
 
 **Deliverables**
-- Rule-based router (v0), learned router (v1).
+- Rule-based router (v0) first; learned router (v1) only if the Phase 0 results leave room for a gain.
+- Per-conversation routing: pin a tier, allow at most one switch (04, section 11).
+- Comparison of per-conversation and per-message routing on the multi-turn set.
 - Cost-quality curves versus always-large and always-small.
-- Comparison to a RouteLLM-style baseline, a random split (D-rand) and arm A-low.
+- Comparison to vLLM Semantic Router, a RouteLLM-style baseline, D-rand and arm A-low.
 
 **Exit criteria**
 - Router improves cost per correct answer over arms A, A-low and D-rand within the quality tolerance, or a documented finding that it does not in this setup.
@@ -66,7 +70,8 @@ Each phase has deliverables and exit criteria. Do not start the next phase until
 ## Phase 5: Integration and publication
 
 **Deliverables**
-- Full pipeline ablations.
+- Full pipeline ablations, showing how much each layer adds with prefix caching on.
+- Full pipeline compared with vLLM Semantic Router on the same workload.
 - Adaptive cache thresholds (if time allows).
 - Report using the template in 06; reproduction scripts; sample configs.
 
@@ -79,7 +84,7 @@ Each phase has deliverables and exit criteria. Do not start the next phase until
 - Model-swap-aware scheduling for local models.
 - Optional energy plugin.
 - Streaming-aware verification.
-- Router that conditions on conversation history.
+- Large-to-small handoff based on predicted remaining turns (04, section 11).
 - Load-aware tier routing (04, section 9).
 - Batch-API path for requests marked `deferrable`.
 - KV-aware replica routing for tiers with several servers.
@@ -96,6 +101,7 @@ Each phase has deliverables and exit criteria. Do not start the next phase until
 | Savings overstated by a weak baseline | medium | high | same engine settings in every arm; prefix caching on in arm A |
 | Tiers do not fit in GPU memory together | medium | medium | check memory in Phase 0; quantize or host one tier |
 | Small gap between small and large cost locally | medium | medium | measure in Phase 0; focus on cache if routing gives little |
+| Existing projects already cover the same features | high | medium | lead with the joint measurement, not the feature list; compare against them directly |
 | Judge bias | medium | medium | fixed judge, human spot-checks |
 | Benchmarks do not match real traffic | high | medium | include a replay of the user's own workload |
 | Scope creep | high | medium | enforce exit criteria |

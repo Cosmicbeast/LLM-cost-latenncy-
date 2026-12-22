@@ -2,6 +2,8 @@
 
 A **software-only, hardware-agnostic gateway** that reduces the cost and latency of LLM calls by combining **semantic caching**, **model routing**, and **confidence-based fallback**. It works with **models you bring yourself**: local servers (Ollama, llama.cpp, vLLM, LM Studio) and hosted APIs, all behind one OpenAI-compatible endpoint.
 
+> **Earlier draft.** The numbered files in this folder are the current design and take precedence, especially [08-roadmap.md](08-roadmap.md).
+
 > **Status:** Early planning. This README describes the intended design. Nothing here is implemented or benchmarked yet. Every performance claim below is a hypothesis to be tested, not a result.
 
 > **In-depth design notes** live in [`docs/`](README.md): architecture, cost model, caching, router, verifier, evaluation, research notes and roadmap.

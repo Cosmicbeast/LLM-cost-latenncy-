@@ -2,7 +2,7 @@
 
 ## 1. Question to answer
 
-Does the gateway reduce **cost per correct answer** at **equal quality** versus always calling the large model, and what happens to latency?
+When do caching, routing and fallback still reduce **cost per correct answer** at **equal quality** once prefix caching is on, how much does each layer add, and what happens to latency?
 
 ## 2. Fix these before running experiments
 
@@ -26,6 +26,7 @@ Changing any of these after seeing results invalidates the comparison.
 | General QA and reasoning | public QA, math and knowledge sets | choose ones with gold answers |
 | Code | a small executable-test set | allows task-check verification |
 | Cache | a workload with controlled repetition and paraphrases | build synthetic plus a real-traffic replay if available |
+| Multi-turn | conversations or agent runs with full history | needed for per-conversation routing (04, section 11); RouterBench-style single prompts cannot test it |
 
 Choose a final list in Phase 0 and record dataset versions.
 
@@ -49,14 +50,19 @@ For judge-based scoring: use one fixed judge version, randomize answer order, re
 | C | exact + semantic cache, then always large |
 | D | router only |
 | D-rand | random split with the same small-tier share as D |
+| D-msg | router only, re-deciding on every message (multi-turn data) |
 | E | fallback only |
 | F | router + fallback |
 | G | full pipeline (cache + router + fallback) |
-| R | external reference routers (RouteLLM, vLLM Semantic Router) where feasible |
+| R | external systems: vLLM Semantic Router (required), RouteLLM and cascadeflow (where feasible) |
 
 **Keep the baseline fair.** Arm A must use the same engine settings as the other arms, including prefix caching and continuous batching. Otherwise the gateway gets credit for savings that a well-configured server already gives.
 
 **Beat the simple options too.** A-low shows whether turning down effort saves as much as adding a small model. D-rand shows whether the router's choices matter, or only the share of traffic it moves. If D does not beat D-rand, the router has learned nothing useful.
+
+**Run the cheap arms first.** A, A-low, B and D-rand need no trained router. D-rand can be computed offline by mixing the saved outputs of A and B. Run them before building a learned router, because they set the bar it has to clear.
+
+**Score whole conversations.** On multi-turn data, arm D pins a tier per conversation. Compare it with D-msg, and report cost and success per conversation, not per message.
 
 Use the same prompt trimming and output limits in every arm. Report batch-API savings separately, because they come from waiting rather than from the gateway's decisions.
 
@@ -97,7 +103,7 @@ Turn each component on and off and report the marginal effect on cost per correc
 ## 10. Report template
 
 1. Setup (models, prices, datasets, tolerance).
-2. Main table: arms A to G, including A-low and D-rand (plus R if run), on cost per correct answer, quality delta, latency.
+2. Main table: arms A to G, including A-low, D-rand and D-msg, plus R, on cost per correct answer, quality delta, latency.
 3. Cost-quality curves.
 4. Ablations.
 5. Error analysis: where routing, caching and verification failed.

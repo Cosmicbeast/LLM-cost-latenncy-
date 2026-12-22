@@ -92,13 +92,15 @@ Ideas to test (not assumptions):
 
 - Use router difficulty to tighten the cache threshold for hard queries.
 - Do not let router training data include cache hits, or the label distribution will skew easy.
-- Changing tier in the middle of a conversation loses the engine's prefix cache, so the new model must prefill the whole history. Test keeping a conversation on its tier unless the expected saving exceeds that cost.
+- Changing tier in the middle of a conversation loses the engine's prefix cache. Section 11 covers how the router handles this.
 
 ## 8. When a router may add little
 
 If the cost ratio `c_s / c_l` is close to 1 on the target setup, or one model is best across all prompt types, a router adds complexity without savings. Check this in Phase 0 using measured profiles. One self-hosted study found routing helped only when the budget did not cover the strongest model's cost.
 
-Published results also call for caution. LLMRouterBench (arXiv 2601.07206) found that many routing methods perform about the same under one evaluation, and that several, including commercial routers, do not reliably beat a simple baseline. A learned router must therefore beat both of these before it is adopted:
+Published results also call for caution. LLMRouterBench (arXiv 2601.07206) found that many routing methods perform about the same under one evaluation, and that several, including commercial routers, do not reliably beat a simple baseline. *Dynamic LLM Routers are Often Misguided* (arXiv 2610.02762) tested six commercial routers and found that none beat a random choice between two well-chosen models at matched cost. Relay-Router (arXiv 2612.10269) reports a gain of about 3 points over random routing, but on its authors' own benchmark. The question is still open.
+
+A learned router must therefore beat both of these before it is adopted:
 
 - a **random split** that sends the same share of traffic to the small tier
 - the **large model at low reasoning effort**, where the model supports it
@@ -129,3 +131,22 @@ Both pair a small model with a large one, but they solve different problems.
 | Lives in | gateway | serving engine |
 
 They can be combined. If the large tier uses speculative decoding, profile it that way: a faster large tier raises `c_s / c_l` and weakens the case for routing.
+
+## 11. Multi-turn conversations
+
+Treating every message as a new request is wrong for chat and agent traffic. TurnCost (arXiv 2610.15093) found that 98.6% of input tokens in its coding-agent runs were prefix-cache hits. Moving between models throws that cache away.
+
+**Decision for v1:** choose a tier per conversation, and allow at most one switch.
+
+1. Route on the first turn, then pin the conversation to that tier.
+2. Allow one switch, in either direction:
+   - **small to large** when the verifier rejects an answer. The conversation then stays on the large tier.
+   - **large to small** only when the break-even rule in 02, section 4 says the remaining turns will pay for it. This needs an estimate of the remaining turns, so leave it off until there is data.
+3. Never switch back. A second switch pays for the full history again.
+4. Hard constraints (section 1) override the pin, for example when the history outgrows the small tier's context window.
+
+A conversation that starts on the small tier and fails late is the costly case: the large model must read a long history with no cache. Report the turn at which escalations happen.
+
+Baselines for this policy: per-message routing, and always-large with prefix caching on. Relay-Router also uses a single one-way switch, from strong to weak after the first few steps, and is the closest published design.
+
+Single-turn requests are conversations of length one, so the rest of this document applies unchanged.

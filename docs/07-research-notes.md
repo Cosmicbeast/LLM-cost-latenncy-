@@ -11,6 +11,16 @@ Annotated reading list. **Verification status** says how confident I am about th
 | RouterBench (arXiv 2403.12031) | benchmark with many precomputed model outcomes for evaluating routers | offline evaluation without inference cost | read |
 | LLMRouterBench (arXiv 2601.07206) | larger unified routing benchmark and baselines | finds several routers do not reliably beat a simple baseline; reason for the D-rand arm (06) | read |
 | Zooter (arXiv 2311.08692) | reward-model-guided routing | optional baseline | read |
+| Dynamic LLM Routers are Often Misguided (arXiv 2610.02762) | tests six commercial routers; none beats a random choice between two well-chosen models at matched cost. Single-turn only | main reason for D-rand (06) | read (partial) |
+
+## Multi-turn and cache-aware routing
+
+| Work | Idea | Use here | Status |
+|---|---|---|---|
+| TurnCost (arXiv 2610.15093) | in coding agents, 98.6% of input tokens were prefix-cache hits, so flat per-token prices overstate cost and routing savings | switching break-even (02) | read (partial) |
+| Relay-Router (arXiv 2612.10269) | one early handoff from the strong to the weak model, never back; reports about 42% lower cost at near-equal quality, on its own benchmark | closest design to 04, section 11 | read (partial) |
+| MTRouter (arXiv 2604.23530) | picks a model at each turn under a budget, using history and model embeddings | per-message comparison | read (snippet) |
+| Unified AI Gateway (arXiv 2609.06940) | chooses model, execution site and KV-cache action together; results come from analytical simulation | related framework; no response cache or verifier mentioned in the abstract | read (abstract) |
 
 ## Cascades and fallback
 
@@ -28,6 +38,7 @@ Annotated reading list. **Verification status** says how confident I am about th
 | vCache (arXiv 2502.03771) | per-embedding learned thresholds with a user-specified error bound | adaptive threshold design | read |
 | Unspent cache error budgets (arXiv 2611.02498) | *Semantic Caches for LLM Web Services Leave Their Error Budget Unspent*: finds vCache uses only 12-55% of its allowed error, and proposes Surplus, which shares risk scores across paraphrase clusters | alternative v1 cache design; wrong-hit evaluation | read (abstract; read in full before relying) |
 | Reasoning contraction & stale reuse (arXiv 2610.17544) | *Many Steps into One*: shows that agent memories and caches quietly answer wrong once their facts change, and that success/failure counters detect this slowly | staleness tests, TTL and invalidation design | read (abstract; read in full before relying) |
+| SafeCache (arXiv 2611.10418) | *Beyond Query Similarity*: checks whether the conditions behind a cached answer still hold, then reuses, verifies or regenerates | alternative to a similarity-only gate | read (abstract) |
 
 ## Self-hosted and energy-aware serving
 
@@ -55,7 +66,8 @@ Annotated reading list. **Verification status** says how confident I am about th
 
 | System | Relevance |
 |---|---|
-| vLLM Semantic Router (arXiv 2603.04444) | open-source semantic routing with signals, caching and safety features |
+| vLLM Semantic Router (arXiv 2603.04444) | required comparison (06, arm R). Open source; has shipped semantic caching, model selection and escalation. Check that the version tested still includes the semantic cache, since the v0.5 release notes do not mention it |
+| cascadeflow | open source; small model first, quality checks, then escalation. Closest to our fallback layer. Its published savings have no stated method in the README |
 | Microsoft Foundry Model Router | managed trained router with quality and cost modes |
 | LiteLLM, Portkey | gateways with caching, routing and fallbacks |
 
@@ -68,6 +80,7 @@ Treat vendor blog comparisons of gateways with caution; they are often written b
 3. What cascade routing assumes about the quality estimator, and how it was estimated in experiments.
 4. How vCache gets ground truth for threshold learning, and what its error guarantee covers.
 5. Which datasets the self-hosted routing papers use, and whether they are reusable here.
-6. How much of a semantic cache's reported saving remains when the baseline already uses prefix caching.
-7. Whether published routing and cascade results were measured under concurrent load or one request at a time.
-8. Which work makes the critique in 03 that agreement with the LLM is not the same as correctness; add it to the table above once found.
+6. Whether anyone has published a joint evaluation of cache, router and fallback with prefix caching on. None found as of December 2026; check again before claiming a gap.
+7. How much of a semantic cache's reported saving remains when the baseline already uses prefix caching.
+8. Whether published routing and cascade results were measured under concurrent load or one request at a time.
+9. Which work makes the critique in 03 that agreement with the LLM is not the same as correctness; add it to the table above once found.
