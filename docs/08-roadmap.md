@@ -8,22 +8,26 @@ Each phase has deliverables and exit criteria. Do not start the next phase until
 - Frozen dataset list, quality metrics, tolerance (see 06).
 - `ModelBackend` interface and config schema.
 - Evaluation harness that runs arm A (always large) and records full decision records.
-- Measured model profiles for the chosen models.
+- Measured model profiles for the chosen models: TTFT, ITL, throughput at several concurrency levels, context window, precision.
+- Latency targets and frozen engine settings (see 06).
 
 **Exit criteria**
 - Baseline results reproducible from one command.
-- `c_s / c_l` measured; written note on whether routing is likely to help in this setup.
+- `c_s / c_l` measured for prefill-heavy and decode-heavy requests, at a stated load; written note on whether routing is likely to help in this setup.
 
 ## Phase 1: Gateway and telemetry
 
 **Deliverables**
 - OpenAI-compatible gateway with one backend adapter.
-- Decision-record logging (JSON lines).
+- Decision-record logging (JSON lines), including TTFT, ITL and cached input tokens where the backend reports them.
+- Context-window check before dispatch.
+- Open-loop load generator.
 - Cost model implementation.
 
 **Exit criteria**
 - Gateway overhead (no optimization enabled) is negligible versus model latency.
 - Cost terms in logs match manual calculations on a sample.
+- Prompts reach the backend unchanged, confirmed by equal prefix-cache hits with and without the gateway.
 
 ## Phase 2: Caching
 
@@ -34,7 +38,7 @@ Each phase has deliverables and exit criteria. Do not start the next phase until
 
 **Exit criteria**
 - A chosen threshold with a measured wrong-hit rate inside budget.
-- Net saving positive after counting embedding cost.
+- Net saving positive after counting embedding cost, against a baseline with prefix caching on.
 
 ## Phase 3: Routing
 
@@ -51,11 +55,12 @@ Each phase has deliverables and exit criteria. Do not start the next phase until
 **Deliverables**
 - At least two verifier strategies (one task check, one model-based).
 - Calibration plots and chosen cutoffs.
-- Escalation-rate and latency analysis.
+- Escalation-rate and latency analysis, with escalation reasons.
+- Verifier cost with a cold and a warm prefix cache.
 
 **Exit criteria**
 - Combined router + fallback meets the quality tolerance on the test set.
-- p95 latency impact documented.
+- p95 latency and goodput impact documented under load.
 
 ## Phase 5: Integration and publication
 
@@ -74,6 +79,9 @@ Each phase has deliverables and exit criteria. Do not start the next phase until
 - Optional energy plugin.
 - Streaming-aware verification.
 - Router that conditions on conversation history.
+- Load-aware tier routing (04, section 9).
+- KV-aware replica routing for tiers with several servers.
+- Quantized large model as a `mid` tier.
 
 ## Risk register
 
@@ -82,6 +90,9 @@ Each phase has deliverables and exit criteria. Do not start the next phase until
 | Verifier too noisy to protect quality | medium | high | task checks first; calibrate; sample judge audits |
 | Wrong cache hits | medium | high | conservative threshold, exclusion rules, shadow sampling |
 | Escalation raises p95 latency | medium | medium | measure early; offer router-only mode |
+| Small-tier overload spills onto the large tier | medium | high | cap timeout escalations; shed load; test beyond expected peak |
+| Savings overstated by a weak baseline | medium | high | same engine settings in every arm; prefix caching on in arm A |
+| Tiers do not fit in GPU memory together | medium | medium | check memory in Phase 0; quantize or host one tier |
 | Small gap between small and large cost locally | medium | medium | measure in Phase 0; focus on cache if routing gives little |
 | Judge bias | medium | medium | fixed judge, human spot-checks |
 | Benchmarks do not match real traffic | high | medium | include a replay of the user's own workload |

@@ -9,6 +9,8 @@
 
 Exact cache runs first because it is nearly free and has no false hits.
 
+Both tiers store **responses** and skip the model call completely. They are different from **prefix caching** inside the serving engine, which still runs the model (section 11).
+
 ## 2. Cache key (exact)
 
 Include everything that changes the answer:
@@ -26,7 +28,7 @@ Skip caching when `temperature > 0` unless the user opts in, because the same pr
 1. Embed the new prompt with the configured embedding model.
 2. Search the vector index for the nearest cached prompts within the same namespace and template version.
 3. Apply the similarity gate. If it passes, return the cached response; otherwise miss.
-4. On a verified response, store prompt embedding, response, and metadata.
+4. On an accepted response (verifier passed, or produced by the last tier), store prompt embedding, response, and metadata.
 
 Metadata per entry: model ID, tier, timestamp, TTL, template version, verifier score, hit count, feedback counters.
 
@@ -60,12 +62,12 @@ A later critique argues that bounding disagreement with the LLM is not the same 
 
 - TTL per entry (default configurable).
 - Version bump of the prompt template or system prompt invalidates related entries via the key.
-- Model upgrade: entries tagged with the old model ID are demoted or purged by policy.
+- Model upgrade or change of quantization: entries tagged with the old model ID are demoted or purged by policy.
 - Manual purge by namespace, prompt pattern, or entry ID.
 
 ## 7. Embedding model choice
 
-User-supplied. Trade-offs: larger embedding models separate near-duplicates better but add latency and cost on every request. Because embedding runs on every cache miss path, measure its latency and include it in the cost model.
+User-supplied. Trade-offs: larger embedding models separate near-duplicates better but add latency and cost on every request. Because embedding runs on every exact-cache miss, measure its latency and include it in the cost model.
 
 ## 8. Metrics
 
@@ -75,6 +77,7 @@ User-supplied. Trade-offs: larger embedding models separate near-duplicates bett
 | Wrong-hit rate | hits judged not equivalent to a fresh answer / hits |
 | Net saving | cost avoided on hits minus embedding and lookup cost on all semantic-cache lookups (exact-cache misses) |
 | Added latency on miss | embedding + lookup time |
+| Prefix-cache hit share | cached input tokens / total input tokens, reported per tier and separately from the hit rate above |
 
 ## 9. Test plan
 
@@ -86,3 +89,23 @@ User-supplied. Trade-offs: larger embedding models separate near-duplicates bett
 ## 10. Backends
 
 Start with in-memory and SQLite for portability. Add pluggable vector stores (for example, a Redis-based or standalone vector database) behind the `Cache` interface once the logic is validated.
+
+## 11. Working with the engine's prefix cache
+
+| | Response cache (this doc) | Prefix cache (engine or provider) |
+|---|---|---|
+| Stores | final answers | KV cache of prompt tokens |
+| Match | same request, or similar meaning | identical tokens from the start of the prompt |
+| Saves | the whole call | part of prefill; decode still runs |
+| Main benefit | cost and total latency | TTFT and input cost |
+| Can return a wrong answer | yes (semantic tier) | no; the model still generates the answer |
+
+They stack: a response-cache miss can still be a prefix-cache hit. To keep prefix hits high:
+
+- Put stable content first (system prompt, tool definitions, few-shot examples) and variable content last (retrieved text, user message).
+- Keep timestamps, request IDs and user names out of the system prompt. One changed token stops reuse from that point on.
+- Serialize tools and JSON in a fixed order.
+- Forward the prompt unchanged. Whitespace normalization is for the cache key only.
+- Each model has its own prefix cache, so an escalated request gets no benefit from the small tier's.
+
+A response-cache hit saves less when prefix caching already makes the call cheaper. Compute net saving from the real cost of the avoided call, not from list price.

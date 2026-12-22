@@ -24,6 +24,16 @@ Wherever an output can be validated deterministically, do that before any model-
 
 Self-verification signals are noisy: models can be confidently wrong, and they can reject correct answers. The AutoMix line of work addresses this by treating the verification outcome as a noisy observation and learning a policy over it instead of using a fixed cutoff. A simple first version is a threshold on the verification score; a later version fits a small decision policy.
 
+### Making the check cheap
+
+A self-verification call repeats the prompt and the answer, so most of its input was already processed by the same model. With prefix caching enabled:
+
+- Keep the original prompt byte-for-byte the same, followed by the answer, and put the verification instruction **last**. A different system prompt at the start loses the reuse.
+- Ask for a very short output, such as one label or score, so decode is almost free.
+- Send the check to the same replica that generated the answer.
+
+Measure `c_v` with this layout before rejecting self-verification as too expensive. A judge on a different model gets none of this reuse.
+
 ## 5. Calibration
 
 A confidence score is useful only if it matches reality.
@@ -33,7 +43,7 @@ A confidence score is useful only if it matches reality.
 3. Fit a monotone mapping (for example isotonic or Platt scaling) from raw score to probability of acceptance.
 4. Set the escalation cutoff on the calibrated probability so the accepted set meets the quality tolerance.
 
-Recalibrate after changing the model, prompt template, or verifier prompt.
+Recalibrate after changing the model, its quantization, the prompt template, or the verifier prompt. Quantization can shift logprobs even when the answers look the same.
 
 ## 6. Escalation policy
 
@@ -51,10 +61,16 @@ Rules:
 - Never escalate past the last tier; never loop.
 - Carry along the failed attempt's metadata for logging, but do not show the failed answer to the next model unless an experiment calls for it ("critique and improve" variants).
 - A timeout or malformed output counts as failure.
+- Log the reason for each escalation (`low_score`, `failed_check`, `timeout`, `truncated`, `error`). Timeouts reflect load rather than difficulty, so do not use them as router labels.
+- An answer cut off by the token limit (`finish_reason` is `length`) counts as failure when the limit was the tier's own. If the caller set the limit, escalating would not help.
 
 ## 7. Cost and latency accounting
 
 Each attempt is billed: small generation, verifier, then large generation. Use the break-even condition in 02 to check that `p` (the small model acceptance / pass rate) is high enough. Report the escalation rate and the extra latency it causes, including p95.
+
+An escalated request pays for prefill twice, because the large model cannot reuse the small model's KV cache. This makes failed attempts most costly on long prompts, so consider a higher `tau` for them.
+
+If there is a latency target, check the remaining budget before trying the small tier. When a failed attempt would leave too little time for the large model, go straight to the large tier.
 
 ## 8. Streaming
 
@@ -70,4 +86,5 @@ See 01. Default: verify non-streamed requests; offer buffered verification as op
 
 - Compare each strategy on the same set: escalation rate, missed-bad-answer rate, false-escalation rate, added cost.
 - Test chained verifiers (cheap then costly).
+- Measure `c_v` and verifier latency with the prefix cache cold and warm.
 - Measure how verifier quality changes the overall cost per correct answer. The cascade-routing literature identifies quality estimation as the critical factor, so expect this to dominate the final results.

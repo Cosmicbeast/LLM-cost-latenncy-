@@ -6,6 +6,18 @@ Given a prompt `x`, choose a tier before generating. The router estimates `s(x) 
 
 The router cannot see the answer, so it is cheap but imperfect. The verifier (see 05) covers its mistakes.
 
+This document covers choosing a **model tier**. Choosing a **server** among replicas of one model is a separate problem (01, section 10).
+
+### Hard constraints come first
+
+Before scoring, remove tiers that cannot serve the request:
+
+- **Context window:** input tokens plus maximum output tokens must fit. Count with each model's own tokenizer, because the same text gives different counts.
+- **Capabilities:** required features such as tool calling, structured output or image input.
+- **Policy:** high-risk categories that must bypass the small tier (05, section 9).
+
+If one tier remains, skip the router. Log these requests as `forced` and leave them out of router training and router accuracy.
+
 ## 2. Versions
 
 ### v0: rules
@@ -63,7 +75,7 @@ Report a cost-quality curve, not a single point.
 | Under-routing rate | hard queries sent to small (cost: escalation or wrong answer) |
 | Over-routing rate | easy queries sent to large (cost: wasted spend) |
 | Cost-quality curve | quality as the small-tier share varies |
-| Router latency | prediction time; must be tiny relative to model calls |
+| Router latency | prediction time; must be tiny relative to model calls, and it adds directly to TTFT |
 
 RouteLLM also reports metrics that describe how much of the quality gap between weak and strong models is recovered at a given call share; verify definitions in the paper if you reuse them.
 
@@ -80,7 +92,35 @@ Ideas to test (not assumptions):
 
 - Use router difficulty to tighten the cache threshold for hard queries.
 - Do not let router training data include cache hits, or the label distribution will skew easy.
+- Changing tier in the middle of a conversation loses the engine's prefix cache, so the new model must prefill the whole history. Test keeping a conversation on its tier unless the expected saving exceeds that cost.
 
 ## 8. When a router may add little
 
 If the cost ratio `c_s / c_l` is close to 1 on the target setup, or one model is best across all prompt types, a router adds complexity without savings. Check this in Phase 0 using measured profiles. One self-hosted study found routing helped only when the budget did not cover the strongest model's cost.
+
+## 9. Load-aware routing (later)
+
+`s(x)` depends only on the prompt, but the cost and latency of a tier also depend on its load. A possible extension:
+
+```
+choose the cheapest tier where
+    s_tier(x) >= tau  and  predicted_TTFT(tier, prompt_tokens, queue) <= TTFT target
+```
+
+`s_tier(x)` is the acceptance estimate for that tier. The large tier is exempt from the quality test because it is the baseline. If no tier meets the latency target, keep the quality rule and accept the delay, in line with "fail safe toward quality".
+
+Do not build this before the static router is evaluated. It makes routing depend on system state, so experiments are harder to reproduce.
+
+## 10. Speculative decoding is not routing
+
+Both pair a small model with a large one, but they solve different problems.
+
+| | Routing and cascades | Speculative decoding |
+|---|---|---|
+| Unit of decision | whole request | a few tokens at a time |
+| Large model runs | only for some requests | for every request |
+| Output quality | can drop; needs a verifier | same as the large model's, when implemented correctly |
+| Saves | cost and latency | mainly latency |
+| Lives in | gateway | serving engine |
+
+They can be combined. If the large tier uses speculative decoding, profile it that way: a faster large tier raises `c_s / c_l` and weakens the case for routing.

@@ -12,6 +12,8 @@ Does the gateway reduce **cost per correct answer** at **equal quality** versus 
 4. Model set and exact versions.
 5. Cost-model weights and prices.
 6. Random seeds and sampling parameters.
+7. Latency targets (TTFT and end to end) used for goodput.
+8. Serving engine, version and settings: batching limits, prefix caching, quantization, speculative decoding.
 
 Changing any of these after seeing results invalidates the comparison.
 
@@ -50,6 +52,8 @@ For judge-based scoring: use one fixed judge version, randomize answer order, re
 | G | full pipeline (cache + router + fallback) |
 | R | external reference routers (RouteLLM, vLLM Semantic Router) where feasible |
 
+**Keep the baseline fair.** Arm A must use the same engine settings as the other arms, including prefix caching and continuous batching. Otherwise the gateway gets credit for savings that a well-configured server already gives.
+
 ## 6. Ablations
 
 Turn each component on and off and report the marginal effect on cost per correct answer, latency, and quality. Include different router types, verifier strategies, and cache thresholds.
@@ -61,6 +65,10 @@ Turn each component on and off and report the marginal effect on cost per correc
 | Cost per correct answer | primary |
 | Quality delta vs arm A | must stay within tolerance |
 | Latency p50, p95, p99 | end to end, split by path (hit, small, escalated, large) |
+| TTFT and ITL, p50 and p95 | streamed requests; same split by path |
+| Throughput | total output tokens per second across all requests, at a stated load |
+| Goodput | requests per second that meet the latency targets; high throughput with late answers does not count |
+| Cost per good answer | secondary; correct and on time (02, section 3) |
 | Cache hit and wrong-hit rate | per threshold |
 | Router accuracy, under- and over-routing | against hindsight labels |
 | Escalation rate | fraction of small-tier attempts that fail verification |
@@ -96,3 +104,19 @@ Turn each component on and off and report the marginal effect on cost per correc
 - Workloads that are not representative of real traffic.
 - Overfitting thresholds to the validation set.
 - Using cache hit rates from synthetic repetition that real traffic may not show.
+
+## 12. Load testing
+
+Requests sent one at a time show best-case latency only. Batching, queueing and escalation behave differently under load, so test quality and load separately:
+
+1. **Quality runs:** fixed prompts, any speed. These give accuracy, pass rates and token counts.
+2. **Load runs:** the same mix of requests, replayed at controlled arrival rates.
+
+For load runs:
+
+- Use an open-loop generator, where requests arrive on schedule (for example Poisson arrivals) even if earlier ones are unfinished. A client that waits for each response slows down with the server and hides queueing delay.
+- Sweep the arrival rate and plot goodput and p95 latency against it. Report the highest rate at which a fixed share of requests (for example 95%) still meets the targets.
+- Keep the real mix of prompt and output lengths, since prefill-heavy and decode-heavy traffic stress the server differently.
+- Discard a warm-up period.
+- Control cache state. Clear the response cache and the engine's prefix cache between arms, or warm both the same way, and record which. Without this, later arms benefit from earlier ones.
+- For hosted APIs, load and cache state are outside your control. Interleave arms over the same time period and stay within rate limits.

@@ -45,6 +45,11 @@ Annotated reading list. **Verification status** says how confident I am about th
 |---|---|---|---|
 | vLLM / PagedAttention (arXiv 2309.06180) | paged KV-cache management | the gateway sits in front of engines like this | memory |
 | SGLang / RadixAttention | prefix reuse via a radix tree | prefix caching is separate from semantic caching | read (secondhand) |
+| Orca (OSDI 2022) | iteration-level scheduling, now usually called continuous batching | why per-request cost depends on load (02) | memory |
+| Fast Inference from Transformers via Speculative Decoding (arXiv 2211.17192) | a draft model proposes tokens; the target model verifies them without changing its output distribution | contrast with cascades (04) | memory |
+| DistServe (arXiv 2401.09670) | separates prefill and decode, and optimizes goodput under latency targets | goodput metric (06) | memory |
+| Splitwise (arXiv 2311.18677) | splits prefill and decode across machines | background on disaggregated serving | memory |
+| Megatron-LM (arXiv 1909.08053) | tensor parallelism for large transformers | background for multi-GPU large tiers | memory |
 
 ## Existing systems to compare against
 
@@ -63,3 +68,5 @@ Treat vendor blog comparisons of gateways with caution; they are often written b
 3. What cascade routing assumes about the quality estimator, and how it was estimated in experiments.
 4. How vCache gets ground truth for threshold learning, and what its error guarantee covers.
 5. Which datasets the self-hosted routing papers use, and whether they are reusable here.
+6. How much of a semantic cache's reported saving remains when the baseline already uses prefix caching.
+7. Whether published routing and cascade results were measured under concurrent load or one request at a time.
