@@ -1,14 +1,56 @@
 # LLM Cost & Latency Optimizer
 
-A planned gateway that reduces LLM API cost and response latency by combining **semantic caching**, **model routing**, and **confidence-based fallback**—without sacrificing output quality.
+An experiment to find out which techniques really make LLM apps cheaper and faster **without making the answers worse**: **semantic caching**, **model routing**, and **confidence-based fallback**.
 
-> **Status:** Early planning / initial repository setup. No implementation or benchmark results exist in this repository yet.
+> **Status:** Planning. There is no code and there are no results yet.
+
+## Start Here
+
+| Question | Short answer | Details |
+|---|---|---|
+| What are we trying to find out? | Which of the three techniques still save money, and how much each one adds | [Research question](#research-question) |
+| How do we handle long chats? | Pick one model per conversation and switch at most once | [Long conversations](#long-conversations) |
+| What do we do first? | Run four simple tests before building anything smart | [First step](#first-step-phase-0) |
+
+All design notes are listed in [docs/README.md](docs/README.md).
 
 ## Research Question
 
-> When do caching, routing and fallback still save money once prefix caching is on, and how much does each layer add?
+> When do caching, routing and fallback still save money once prefix caching is on, and how much does each one add?
 
-Existing projects already offer these features. The aim here is to measure them together, fairly, rather than to claim a new kind of gateway. A result showing that a layer does not help is still a useful result.
+**Prefix caching** is a discount that model providers and servers already offer: when a prompt starts with the same text as an earlier one, that part is cheaper and faster to process. We keep it on in every test, so we don't take credit for savings that already exist.
+
+Other projects already offer these techniques. Our aim is to test them together, fairly. Finding out that one does not help is also a useful result.
+
+Details: [Evaluation plan](docs/06-evaluation.md)
+
+## Long Conversations
+
+In a long chat, the model re-reads the whole history on every turn. Prefix caching makes that cheap, but **only while you stay on the same model**. A new model has to read everything again at a higher price.
+
+So the plan is:
+
+1. Choose the small or large model on the first message.
+2. Keep using it for the whole conversation.
+3. If the small model gives a bad answer, move to the large model and stay there.
+4. Never switch back.
+
+Details: [Router, section 11](docs/04-router.md#11-multi-turn-conversations) and [the switching math](docs/02-cost-model.md#switching-models-inside-a-conversation)
+
+## First Step (Phase 0)
+
+Choose one type of traffic and two models, then run four simple tests:
+
+| Test | What it tells us |
+|---|---|
+| Always use the large model | The cost and quality we have to beat |
+| Large model with low reasoning effort | Whether one setting saves enough by itself |
+| Always use the small model | How often the cheap model is good enough |
+| Pick small or large at random | Whether a smart router is better than luck |
+
+If these leave little room for improvement, we don't build a smart router.
+
+Details: [Roadmap, Phase 0](docs/08-roadmap.md#phase-0-foundations)
 
 ## Problem
 
@@ -37,17 +79,17 @@ flowchart LR
 - **Semantic Cache:** Detects incoming queries that are semantically close to previously answered ones and serves cached responses to skip redundant LLM calls.
 - **Model Router:** Estimates query difficulty and sends straightforward requests to a small, low-cost model while routing harder requests directly to a larger model.
 - **Confidence-Based Fallback:** Evaluates the small model's response confidence and escalates low-confidence outputs to a larger model to protect answer quality.
-- **Benchmark & Evaluation:** Measures gateway decisions against a baseline that sends every query directly to the large model.
+- **Benchmark & Evaluation:** Compares each technique with the simple tests in [Phase 0](#first-step-phase-0).
 
 ## Evaluation Metric
 
-- **Primary metric:** Cost reduction at equal quality on a benchmark (compared against always calling the large model).
+- **Primary metric:** Cost per correct answer, at equal quality to always calling the large model.
 - **Supporting metrics to track:** End-to-end latency, semantic cache hit rate, router accuracy, and fallback rate.
 
 ## Roadmap
 
 - [ ] Define the benchmark dataset and quality rubric
-- [ ] Measure the simple baselines first: always-large, always-large at low effort, always-small, and a random split
+- [ ] Run the four simple tests ([Phase 0](#first-step-phase-0))
 - [ ] Implement the gateway and telemetry
 - [ ] Add exact and semantic caching for repeated and near-duplicate queries
 - [ ] Add model routing, choosing a model per conversation rather than per message

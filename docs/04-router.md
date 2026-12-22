@@ -134,6 +134,8 @@ They can be combined. If the large tier uses speculative decoding, profile it th
 
 ## 11. Multi-turn conversations
 
+> **In short:** pick one model per conversation, move from small to large if an answer fails, and never switch back. Switching makes the new model re-read the whole history at a higher price.
+
 Treating every message as a new request is wrong for chat and agent traffic. TurnCost (arXiv 2610.15093) found that 98.6% of input tokens in its coding-agent runs were prefix-cache hits. Moving between models throws that cache away.
 
 **Decision for v1:** choose a tier per conversation, and allow at most one switch.

@@ -4,6 +4,8 @@ Each phase has deliverables and exit criteria. Do not start the next phase until
 
 ## Phase 0: Foundations
 
+> **In short:** choose one type of traffic and two models, then test always-large (A), large at low effort (A-low), always-small (B) and a random split (D-rand). These results decide whether a learned router is worth building.
+
 **Deliverables**
 - One target workload and two models, chosen first.
 - Frozen dataset list, quality metrics, tolerance (see 06), including a multi-turn set.
