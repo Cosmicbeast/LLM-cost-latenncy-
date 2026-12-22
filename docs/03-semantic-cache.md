@@ -4,10 +4,10 @@
 
 | Tier | Match rule | Safety | Typical gain |
 |---|---|---|---|
-| Exact | hash of normalized request | very high | repeated identical calls |
+| Exact | hash of normalized request | very high, except for stale answers | repeated identical calls |
 | Semantic | embedding similarity | depends on threshold | paraphrases and near-duplicates |
 
-Exact cache runs first because it is nearly free and has no false hits.
+Exact cache runs first because it is nearly free and never confuses two different prompts. It can still return an **outdated** answer if the facts have changed, so TTLs and the exclusion rules in section 5 apply to it too.
 
 Both tiers store **responses** and skip the model call completely. They are different from **prefix caching** inside the serving engine, which still runs the model (section 11).
 
@@ -48,7 +48,11 @@ Per-entry adaptive thresholds, inspired by vCache:
 
 Note: this learning needs ground truth about whether a hit would have been correct. Options: occasional shadow calls (call the model anyway on a small sample of hits), user feedback, or a judge model. Each has a cost, so budget a shadow-sampling rate in config.
 
-A later critique argues that bounding disagreement with the LLM is not the same as bounding error against gold answers. The project should therefore report both **wrong-hit rate versus fresh model output** and **correctness versus gold labels** where gold exists.
+### Alternative to compare (v1)
+Per-entry rules need labels for every entry before it can be reused, so they can be overcautious. *Semantic Caches for LLM Web Services Leave Their Error Budget Unspent* (arXiv 2611.02498) reports that vCache used only 12-55% of its allowed error on three query streams. Its method, Surplus, shares a risk score across clusters of paraphrases and reports 40% more hits than vCache on shuffled streams. Compare both designs at the same error budget before choosing one. These are the authors' own results.
+
+### What to report
+A later critique (source to be confirmed) argues that bounding disagreement with the LLM is not the same as bounding error against gold answers. The project should therefore report both **wrong-hit rate versus fresh model output** and **correctness versus gold labels** where gold exists.
 
 ## 5. Things that must not be cached or served from cache (default rules)
 
@@ -106,6 +110,7 @@ They stack: a response-cache miss can still be a prefix-cache hit. To keep prefi
 - Keep timestamps, request IDs and user names out of the system prompt. One changed token stops reuse from that point on.
 - Serialize tools and JSON in a fixed order.
 - Forward the prompt unchanged. Whitespace normalization is for the cache key only.
+- Check the provider's minimum length. OpenAI, for example, requires at least 1,024 tokens, and more on some models. Shorter prompts get no discount, so do not count one for them.
 - Each model has its own prefix cache, so an escalated request gets no benefit from the small tier's.
 
 A response-cache hit saves less when prefix caching already makes the call cheaper. Compute net saving from the real cost of the avoided call, not from list price.

@@ -10,6 +10,7 @@ Each phase has deliverables and exit criteria. Do not start the next phase until
 - Evaluation harness that runs arm A (always large) and records full decision records.
 - Measured model profiles for the chosen models: TTFT, ITL, throughput at several concurrency levels, context window, precision.
 - Latency targets and frozen engine settings (see 06).
+- Simple savings applied and measured first (02, section 9), including arm A-low.
 
 **Exit criteria**
 - Baseline results reproducible from one command.
@@ -45,10 +46,10 @@ Each phase has deliverables and exit criteria. Do not start the next phase until
 **Deliverables**
 - Rule-based router (v0), learned router (v1).
 - Cost-quality curves versus always-large and always-small.
-- Comparison to a RouteLLM-style baseline.
+- Comparison to a RouteLLM-style baseline, a random split (D-rand) and arm A-low.
 
 **Exit criteria**
-- Router improves cost per correct answer over arm A within the quality tolerance, or a documented finding that it does not in this setup.
+- Router improves cost per correct answer over arms A, A-low and D-rand within the quality tolerance, or a documented finding that it does not in this setup.
 
 ## Phase 4: Fallback
 
@@ -80,6 +81,7 @@ Each phase has deliverables and exit criteria. Do not start the next phase until
 - Streaming-aware verification.
 - Router that conditions on conversation history.
 - Load-aware tier routing (04, section 9).
+- Batch-API path for requests marked `deferrable`.
 - KV-aware replica routing for tiers with several servers.
 - Quantized large model as a `mid` tier.
 

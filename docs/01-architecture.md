@@ -40,6 +40,7 @@ class Generation:
     text: str
     input_tokens: int
     cached_input_tokens: int | None  # input tokens served from the engine's or provider's prefix cache
+    cache_write_tokens: int | None   # input tokens written to the provider's prefix cache, if billed separately
     output_tokens: int
     latency_s: float               # end to end, including queueing
     ttft_s: float | None           # time to first token; streaming backends only
@@ -68,9 +69,9 @@ All four are plugin points. A plugin registers by name in config.
   "cache": {"exact": "miss", "semantic": {"outcome": "miss", "best_similarity": 0.81}},
   "router": {"strategy": "learned", "score": 0.74, "chosen_tier": "small"},
   "attempts": [
-    {"tier": "small", "latency_s": 0.9, "ttft_s": 0.15, "in_tok": 220, "cached_in_tok": 180, "out_tok": 140,
+    {"tier": "small", "latency_s": 0.9, "ttft_s": 0.15, "in_tok": 220, "cached_in_tok": 180, "cache_write_tok": 0, "out_tok": 140,
      "verifier": {"strategy": "self_verify", "score": 0.42, "passed": false}},
-    {"tier": "large", "latency_s": 3.1, "ttft_s": 0.4, "in_tok": 220, "cached_in_tok": 0, "out_tok": 160}
+    {"tier": "large", "latency_s": 3.1, "ttft_s": 0.4, "in_tok": 220, "cached_in_tok": 0, "cache_write_tok": 0, "out_tok": 160}
   ],
   "final_tier": "large",
   "cost_terms": {"tokens": 0.0031, "time": 0.0007, "latency": 0.0, "swap": 0.0},

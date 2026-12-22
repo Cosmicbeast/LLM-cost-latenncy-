@@ -6,7 +6,8 @@ The gateway must work for hosted APIs and for local models, using only software-
 
 ```
 cost(req, model) =
-    w_tokens  * (uncached_in_tok * price_in + cached_in_tok * price_cached_in + out_tok * price_out)
+    w_tokens  * (uncached_in_tok * price_in + cache_write_tok * price_cache_write
+                 + cached_in_tok * price_cached_in + out_tok * price_out)
   + w_time    * busy_seconds * seconds_price
   + w_latency * latency_penalty(wall_seconds)
   + w_swap    * load_seconds_if_not_resident * seconds_price
@@ -14,9 +15,11 @@ cost(req, model) =
 
 `wall_seconds` is what the user waits, including queueing and model loading. `busy_seconds` is the request's share of server time, excluding model loading, which the swap term covers (see section 8). For a hosted API set `w_time = w_swap = 0`; for a local model set `w_tokens = 0`. Otherwise the same work is charged twice.
 
+Cache writes can cost more than normal input. As of December 2026, Anthropic and newer OpenAI models charge 1.25x the input price for short-lived writes, and more for longer lifetimes. A prefix that is written but never reused therefore costs more than no caching. Keep prices in config, since they change.
+
 | Term | Used for | How it is obtained |
 |---|---|---|
-| tokens | hosted APIs | provider usage fields, or the model's own tokenizer as an estimate (`price_in` / `price_out` are per token; if configured per 1M tokens, divide by `1_000_000`). If the provider reports no prefix-cache usage, treat all input as uncached. Some providers also charge extra for cache writes; add that as its own price |
+| tokens | hosted APIs | provider usage fields, or the model's own tokenizer as an estimate (`price_in` / `price_out` are per token; if configured per 1M tokens, divide by `1_000_000`). If the provider reports no prefix-cache usage, treat all input as uncached. The three input counts must not overlap: each input token is uncached, written to the cache, or read from it |
 | time | local models | wall-clock around the backend call, adjusted for concurrency (section 8) |
 | latency | user experience | optional penalty, for example a convex function above a target |
 | swap | local models that load and unload | measured load time when a model is not resident |
@@ -141,3 +144,19 @@ weight_bytes ~= parameters * bits_per_weight / 8
 ```
 
 A 7B model needs about 14 GB at 16-bit and about 3.5 GB at 4-bit, for weights alone. The KV cache needs more on top, growing with context length and concurrent requests. If all tiers do not fit together, the swap term applies and can cancel the savings from routing. Quantizing may keep both tiers resident, but check quality with the evaluation in 06 first.
+
+## 9. Savings to take before routing
+
+These need no router or verifier and carry little quality risk, so apply them first and measure the gateway against what is left.
+
+| Lever | Effect | Watch out for |
+|---|---|---|
+| Prefix caching | cheaper input and lower TTFT | write premium, minimum prompt length (03, section 11) |
+| Batch API | 50% off at Anthropic and OpenAI (December 2026) for work that can wait up to 24 hours | not for interactive requests |
+| Shorter input | fewer input tokens: drop unused tools, stale history and irrelevant retrieved text | editing early history breaks the prefix cache; check quality |
+| Shorter output | fewer output tokens and less decode time: ask for concise or structured answers | a hard token cap set too low truncates answers, which must then be retried |
+| Lower reasoning effort | fewer thinking tokens on models that support it | quality can drop on hard tasks; evaluate as its own arm (06) |
+
+A large model at low effort can cost about as much per solved task as a smaller model at its default. Compute `c_s / c_l` from measured cost per request, not from list prices per token.
+
+Let callers mark requests as `deferrable`, so the gateway can send them through a batch API.

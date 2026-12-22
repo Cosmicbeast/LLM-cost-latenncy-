@@ -44,15 +44,21 @@ For judge-based scoring: use one fixed judge version, randomize answer order, re
 | Arm | Description |
 |---|---|
 | A | always large |
+| A-low | always large, at low reasoning effort (if supported) |
 | B | always small |
 | C | exact + semantic cache, then always large |
 | D | router only |
+| D-rand | random split with the same small-tier share as D |
 | E | fallback only |
 | F | router + fallback |
 | G | full pipeline (cache + router + fallback) |
 | R | external reference routers (RouteLLM, vLLM Semantic Router) where feasible |
 
 **Keep the baseline fair.** Arm A must use the same engine settings as the other arms, including prefix caching and continuous batching. Otherwise the gateway gets credit for savings that a well-configured server already gives.
+
+**Beat the simple options too.** A-low shows whether turning down effort saves as much as adding a small model. D-rand shows whether the router's choices matter, or only the share of traffic it moves. If D does not beat D-rand, the router has learned nothing useful.
+
+Use the same prompt trimming and output limits in every arm. Report batch-API savings separately, because they come from waiting rather than from the gateway's decisions.
 
 ## 6. Ablations
 
@@ -91,7 +97,7 @@ Turn each component on and off and report the marginal effect on cost per correc
 ## 10. Report template
 
 1. Setup (models, prices, datasets, tolerance).
-2. Main table: arms A to G (plus R if run) on cost per correct answer, quality delta, latency.
+2. Main table: arms A to G, including A-low and D-rand (plus R if run), on cost per correct answer, quality delta, latency.
 3. Cost-quality curves.
 4. Ablations.
 5. Error analysis: where routing, caching and verification failed.

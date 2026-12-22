@@ -98,6 +98,11 @@ Ideas to test (not assumptions):
 
 If the cost ratio `c_s / c_l` is close to 1 on the target setup, or one model is best across all prompt types, a router adds complexity without savings. Check this in Phase 0 using measured profiles. One self-hosted study found routing helped only when the budget did not cover the strongest model's cost.
 
+Published results also call for caution. LLMRouterBench (arXiv 2601.07206) found that many routing methods perform about the same under one evaluation, and that several, including commercial routers, do not reliably beat a simple baseline. A learned router must therefore beat both of these before it is adopted:
+
+- a **random split** that sends the same share of traffic to the small tier
+- the **large model at low reasoning effort**, where the model supports it
+
 ## 9. Load-aware routing (later)
 
 `s(x)` depends only on the prompt, but the cost and latency of a tier also depend on its load. A possible extension:
