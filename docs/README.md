@@ -15,7 +15,7 @@ In-depth design notes for the **LLM Cost & Latency Optimizer**. The top-level RE
 | [07-research-notes.md](07-research-notes.md) | Annotated reading list and how each paper informs the design |
 | [08-roadmap.md](08-roadmap.md) | Phases, deliverables, exit criteria, risks |
 
-The `detail*.md` files and `mnt_user-data_outputs_README.md` are earlier notes and drafts. Where they disagree with the numbered files, the numbered files are correct.
+The `detail*.md` files are earlier notes and drafts. Where they disagree with the numbered files, the numbered files are correct.
 
 ## Conventions
 

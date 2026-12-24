@@ -28,7 +28,7 @@ Changing any of these after seeing results invalidates the comparison.
 | Cache | a workload with controlled repetition and paraphrases | build synthetic plus a real-traffic replay if available |
 | Multi-turn | conversations or agent runs with full history | needed for per-conversation routing (04, section 11); RouterBench-style single prompts cannot test it |
 
-Choose a final list in Phase 0 and record dataset versions.
+Choose the single-turn set in Phase 0 and the multi-turn set at the start of Phase 3. Record dataset versions.
 
 ## 4. Quality measurement
 

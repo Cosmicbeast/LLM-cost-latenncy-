@@ -1,0 +1,60 @@
+{"kind": "paraphrase", "same": true, "a": "How do I reset my password?", "b": "What are the steps to reset my password?"}
+{"kind": "paraphrase", "same": true, "a": "What is the capital of Australia?", "b": "Which city is Australia's capital?"}
+{"kind": "paraphrase", "same": true, "a": "How many ounces are in a pound?", "b": "A pound is how many ounces?"}
+{"kind": "paraphrase", "same": true, "a": "Explain how vaccines work", "b": "Can you explain the way vaccines work?"}
+{"kind": "paraphrase", "same": true, "a": "Convert 5 miles to kilometers", "b": "What is 5 miles in kilometers?"}
+{"kind": "paraphrase", "same": true, "a": "How do I boil an egg?", "b": "What's the best way to boil an egg?"}
+{"kind": "paraphrase", "same": true, "a": "Who wrote Pride and Prejudice?", "b": "Who is the author of Pride and Prejudice?"}
+{"kind": "paraphrase", "same": true, "a": "Summarize the causes of World War 1", "b": "Give a summary of what caused World War 1"}
+{"kind": "paraphrase", "same": true, "a": "How do I undo the last git commit?", "b": "What git command undoes my last commit?"}
+{"kind": "paraphrase", "same": true, "a": "Why is the sky blue?", "b": "What makes the sky look blue?"}
+{"kind": "paraphrase", "same": true, "a": "How long does it take to charge a Tesla?", "b": "What is the charging time for a Tesla?"}
+{"kind": "paraphrase", "same": true, "a": "What does HTTP 404 mean?", "b": "Meaning of HTTP 404"}
+{"kind": "paraphrase", "same": true, "a": "How do I remove duplicates from a Python list?", "b": "Python: delete duplicate items in a list"}
+{"kind": "paraphrase", "same": true, "a": "Is it safe to eat raw salmon?", "b": "Can you eat salmon raw safely?"}
+{"kind": "paraphrase", "same": true, "a": "What are the symptoms of the flu?", "b": "Which symptoms does the flu cause?"}
+{"kind": "paraphrase", "same": true, "a": "How do I cancel my subscription?", "b": "I want to cancel my subscription, how do I do that?"}
+{"kind": "paraphrase", "same": true, "a": "What is the boiling point of water at sea level?", "b": "At sea level, what temperature does water boil at?"}
+{"kind": "paraphrase", "same": true, "a": "Tips for sleeping better", "b": "How can I sleep better?"}
+{"kind": "paraphrase", "same": true, "a": "How tall is Mount Everest?", "b": "What is the height of Mount Everest?"}
+{"kind": "paraphrase", "same": true, "a": "Translate 'good morning' into Spanish", "b": "How do you say 'good morning' in Spanish?"}
+{"kind": "number", "same": false, "a": "What is 15% of 240?", "b": "What is 25% of 240?"}
+{"kind": "number", "same": false, "a": "Convert 5 miles to kilometers", "b": "Convert 8 miles to kilometers"}
+{"kind": "number", "same": false, "a": "Who won the World Cup in 2014?", "b": "Who won the World Cup in 2018?"}
+{"kind": "number", "same": false, "a": "How do I install Python 3.11?", "b": "How do I install Python 3.12?"}
+{"kind": "number", "same": false, "a": "What does HTTP 404 mean?", "b": "What does HTTP 403 mean?"}
+{"kind": "number", "same": false, "a": "How much paracetamol can a 4 year old take?", "b": "How much paracetamol can a 14 year old take?"}
+{"kind": "number", "same": false, "a": "Summarize chapter 3 of Moby Dick", "b": "Summarize chapter 13 of Moby Dick"}
+{"kind": "number", "same": false, "a": "What is the tax on an income of $50,000?", "b": "What is the tax on an income of $500,000?"}
+{"kind": "number", "same": false, "a": "What is a good meal plan for two people?", "b": "What is a good meal plan for six people?"}
+{"kind": "number", "same": false, "a": "Give me three ideas for a birthday party", "b": "Give me ten ideas for a birthday party"}
+{"kind": "negation", "same": false, "a": "Which foods are safe for dogs?", "b": "Which foods are not safe for dogs?"}
+{"kind": "negation", "same": false, "a": "Can I take ibuprofen with alcohol?", "b": "Can I take ibuprofen without alcohol?"}
+{"kind": "negation", "same": false, "a": "Which countries are in the EU?", "b": "Which countries are not in the EU?"}
+{"kind": "negation", "same": false, "a": "Why should I use Redux?", "b": "Why shouldn't I use Redux?"}
+{"kind": "negation", "same": false, "a": "List the prime numbers under 50", "b": "List the numbers under 50 that are not prime"}
+{"kind": "negation", "same": false, "a": "Recipes with nuts", "b": "Recipes without nuts"}
+{"kind": "negation", "same": false, "a": "Is this medicine safe during pregnancy?", "b": "Is this medicine unsafe during pregnancy?"}
+{"kind": "negation", "same": false, "a": "What happens if I pay my taxes late?", "b": "What happens if I never pay my taxes?"}
+{"kind": "negation", "same": false, "a": "Which plugins are compatible with version 2?", "b": "Which plugins are incompatible with version 2?"}
+{"kind": "negation", "same": false, "a": "When should I water a cactus?", "b": "When should I not water a cactus?"}
+{"kind": "name", "same": false, "a": "What is the capital of Australia?", "b": "What is the capital of Austria?"}
+{"kind": "name", "same": false, "a": "How do I delete a branch in Git?", "b": "How do I rename a branch in Git?"}
+{"kind": "name", "same": false, "a": "What is the population of Paris?", "b": "What is the population of Rome?"}
+{"kind": "name", "same": false, "a": "How do I sort a list in Python?", "b": "How do I sort a list in JavaScript?"}
+{"kind": "name", "same": false, "a": "Who is the CEO of Microsoft?", "b": "Who is the CEO of Oracle?"}
+{"kind": "name", "same": false, "a": "What are the symptoms of type 1 diabetes in children?", "b": "What are the symptoms of type 1 diabetes in adults?"}
+{"kind": "name", "same": false, "a": "How do I cancel my flight booking?", "b": "How do I cancel my hotel booking?"}
+{"kind": "name", "same": false, "a": "How long do I boil chicken?", "b": "How long do I boil rice?"}
+{"kind": "name", "same": false, "a": "Translate 'good morning' into Spanish", "b": "Translate 'good morning' into Italian"}
+{"kind": "name", "same": false, "a": "Is melatonin safe for cats?", "b": "Is melatonin safe for dogs?"}
+{"kind": "direction", "same": false, "a": "Convert dollars to euros", "b": "Convert euros to dollars"}
+{"kind": "direction", "same": false, "a": "How do I convert a string to an int in Java?", "b": "How do I convert an int to a string in Java?"}
+{"kind": "direction", "same": false, "a": "Flights from London to New York", "b": "Flights from New York to London"}
+{"kind": "direction", "same": false, "a": "How do I increase my blood pressure?", "b": "How do I lower my blood pressure?"}
+{"kind": "direction", "same": false, "a": "How do I turn on dark mode?", "b": "How do I turn off dark mode?"}
+{"kind": "direction", "same": false, "a": "What is the highest temperature recorded on Earth?", "b": "What is the lowest temperature recorded on Earth?"}
+{"kind": "direction", "same": false, "a": "How do I import data into Excel?", "b": "How do I export data from Excel?"}
+{"kind": "direction", "same": false, "a": "What did Germany sell to France?", "b": "What did France sell to Germany?"}
+{"kind": "direction", "same": false, "a": "Sort the list in ascending order", "b": "Sort the list in descending order"}
+{"kind": "direction", "same": false, "a": "Is a virus bigger than a bacterium?", "b": "Is a bacterium bigger than a virus?"}

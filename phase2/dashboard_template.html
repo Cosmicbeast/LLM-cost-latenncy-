@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Answer cache</title>
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#191919);--ink:light-dark(#191919,#efefef);--soft:light-dark(#666,#9c9c9c);
+  --line:light-dark(#dedede,#3a3a3a);--blue:light-dark(#257de0,#338ced);--base:light-dark(#8a8a8a,#8a8a8a);
+  --field:light-dark(#0e3d7e,#0f2f5c);--good:#0aac23;--warn:#fbb315;--bad:#dc3c3d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header,main{padding-inline:max(5vw,16px)}
+header>*,main>*{max-width:1120px;margin-inline:auto}
+header{background:var(--field);color:#fff;padding-block:40px 32px}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin-block:0 12px;text-wrap:balance}
+header p{font-size:18px;margin-block:0 24px}
+.track{position:relative;height:12px;border-radius:6px;background:#ffffff38}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:#fff}
+.track b{position:absolute;top:-4px;height:20px;border-left:2px solid #fff}
+.ends{display:flex;justify-content:space-between;gap:16px;font-size:14px;margin-top:8px}
+h2{font-size:24px;line-height:1.2;margin-block:44px 4px}
+h3{font-size:16px;margin-block:28px 0;color:var(--soft);font-weight:600}
+main>p{color:var(--soft);margin-block:0 8px}
+main{padding-bottom:56px}
+.row{display:grid;grid-template-columns:230px minmax(0,1fr) 92px 92px;column-gap:20px;align-items:center;padding-block:14px;border-bottom:1px solid var(--line)}
+.row:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.name strong{display:block}.name small,.verdict,.num small{color:var(--soft);font-size:14px}
+.plot{position:relative;height:36px;display:flex;align-items:center;gap:8px}
+.bar{height:22px;border-radius:0 4px 4px 0;background:var(--blue);flex:none}
+.base .bar{background:var(--base)}
+.calc .bar{background:repeating-linear-gradient(45deg,var(--blue) 0 3px,transparent 3px 7px);border:1.5px solid var(--blue);border-left:0}
+.ref{position:absolute;top:-14px;bottom:-14px;border-left:1.5px dashed var(--soft)}
+.base .ref{display:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}.num strong{display:block;font-size:20px;line-height:1.2}
+.verdict{grid-column:2/-1;margin-top:2px}
+.mark{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;margin-right:6px;font-size:12px;font-weight:700;color:#191919}
+.good .mark{background:var(--good)}.open .mark{background:var(--warn)}.bad .mark{background:var(--bad);color:#fff}
+#tip{position:fixed;z-index:2;max-width:280px;padding:10px 12px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:14px;pointer-events:none;white-space:pre-line}
+.swap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-block:20px 24px}
+.swap div{border-top:4px solid var(--base);padding-top:12px}.swap .new{border-color:var(--blue)}.swap .cut{border-color:var(--ink)}
+.swap span,.swap small{display:block}.swap small{color:var(--soft);font-size:14px}
+.swap strong{display:block;font-size:clamp(28px,4.6vw,52px);line-height:1.15;font-variant-numeric:tabular-nums}
+.parts td:last-child,.parts th:last-child{padding-right:0}.parts td:not(:first-child),.parts th:not(:first-child){text-align:right}
+.parts tr:last-child td{font-weight:600}
+.scroll{overflow:auto;max-height:460px;border-block:1px solid var(--line);margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 16px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{position:sticky;top:0;background:var(--bg)}
+td:not(:first-child),th:not(:first-child){white-space:nowrap;font-variant-numeric:tabular-nums}
+.steps td{white-space:normal!important}
+@media(max-width:720px){
+  .swap{grid-template-columns:1fr 1fr;gap:20px 16px}.swap .cut{grid-column:1/-1}.parts{font-size:13px}.parts td,.parts th{padding-right:8px;white-space:normal!important}
+  .row{grid-template-columns:1fr 1fr;row-gap:6px}.name,.plot,.verdict{grid-column:1/-1}
+  .num{text-align:left}.ref{top:0;bottom:0}
+  .steps thead{display:none}.steps tr{display:block;padding-block:10px;border-bottom:1px solid var(--line)}.steps td{display:block;border:0;padding:1px 0}
+  .each{font-size:13px}.each td,.each th{padding-right:8px}.each td:not(:first-child),.each th:not(:first-child){white-space:normal}
+}
+
+.bars{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 16px;align-items:center;margin-top:16px}
+.bars .plot{height:28px}.pairs td:not(:first-child),.pairs th:not(:first-child){text-align:right}
+</style>
+</head>
+<body>
+<header><div><h1 id="headline"></h1><p id="basis"></p></div></header>
+<main>
+  <section id="money">
+    <h2>Before and after</h2>
+    <p id="who"></p>
+    <div class="swap" id="swap"></div>
+    <table class="pairs"><thead><tr><th>Average per question</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody id="arms"></tbody></table>
+  </section>
+  <section>
+    <h2>Are the reused answers right?</h2>
+    <p id="right"></p>
+    <table id="wrong"><thead><tr><th>Wrong hit: saved question</th><th>New question</th></tr></thead><tbody></tbody></table>
+  </section>
+  <section>
+    <h2>A stricter match alone does not fix it</h2>
+    <p>Hits judged wrong at each similarity, 40 per row, on the tuning queries. This was before we added a check for reversed questions such as &ldquo;euro to dollar&rdquo; and &ldquo;dollar to euro&rdquo;.</p>
+    <div class="bars" id="bands"></div>
+  </section>
+  <section>
+    <h2>Trick questions</h2>
+    <p id="trick"></p>
+    <table class="pairs"><thead><tr><th>Second question</th><th>Similarity only</th><th>With our checks</th></tr></thead><tbody id="pairs"></tbody></table>
+  </section>
+  <section>
+    <h2>What this does not show</h2>
+    <p>The saving depends on how often your users repeat themselves. These search queries come from busy topics, with exact repeats already removed, so your rate can be higher or lower.</p>
+    <p>The hits were judged by one AI reviewer (Claude), not by people. The call costs come from Phase 0, which used different, longer questions.</p>
+  </section>
+  <p id="foot" style="margin-top:32px;font-size:14px"></p>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+  const d = JSON.parse(document.getElementById('data').textContent);
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
+  const usd = v => '$' + v.toFixed(5);
+  const pct = v => (v * 100).toFixed(1) + '%';
+  const change = c => { const v = c.after / c.before - 1; return (v > 0 ? '+' : '\u2212') + pct(Math.abs(v)); };
+  const row = (...cells) => el('tr', '', ...cells.map(c => el('td', '', c)));
+  const r = d.review;
+
+  $('headline').textContent = d.within_budget
+    ? `Yes: the cache answers ${pct(d.hit_rate)} of questions without a model call`
+    : `Not safe yet: wrong answers may be above the ${pct(d.budget)} limit`;
+  $('basis').textContent = `Tested on ${d.queries.toLocaleString('en-US')} real search queries that were not used for tuning.`;
+
+  const names = { A: 'Always large', 'A-low': 'Large, low effort', B: 'Always small' };
+  const main = d.savings.A;
+  if (!main) $('money').hidden = true;
+  else {
+    $('who').textContent = `The Phase 0 cost of \u201calways large\u201d, if traffic repeated as often as these queries. Every question also pays for its cache lookup.`;
+    const card = (cls, title, value, note) => el('div', cls, el('span', '', title), el('strong', '', value), el('small', '', note));
+    $('swap').append(card('', 'Before', usd(main.before), 'every question calls the model'),
+      card('new', 'After', usd(main.after), 'repeats use the saved answer'),
+      card('cut', 'Saved per question', usd(main.before - main.after), `${change(main)} cost`));
+    for (const [arm, c] of Object.entries(d.savings).sort((a, b) => b[1].before - a[1].before))
+      $('arms').append(row(names[arm] ?? arm, usd(c.before), usd(c.after), change(c)));
+  }
+
+  $('right').textContent = `${r.reviewed} random hits were judged one by one: ${r.wrong} wrong (${pct(r.rate ?? 0)}). The true rate is likely between ${pct(r.low)} and ${pct(r.high)}; the limit is ${pct(d.budget)}.`;
+  for (const p of r.wrong_pairs) $('wrong').tBodies[0].append(row(...p));
+  $('wrong').hidden = !r.wrong_pairs.length;
+
+  const tip = $('tip');
+  const show = (text, x, y) => {
+    tip.textContent = text; tip.hidden = false;
+    tip.style.left = Math.max(8, Math.min(x + 14, innerWidth - tip.offsetWidth - 8)) + 'px';
+    tip.style.top = Math.max(8, Math.min(y + 14, innerHeight - tip.offsetHeight - 8)) + 'px';
+  };
+  const top = Math.max(...d.review_bands.map(b => b.wrong / b.count));
+  d.review_bands.forEach((b, i) => {
+    const next = d.review_bands[i + 1];
+    const bar = el('div', 'bar'); bar.style.width = 82 * (b.wrong / b.count) / top + '%';
+    const plot = el('div', 'plot', bar, el('span', '', `${pct(b.wrong / b.count)}`));
+    plot.tabIndex = 0;
+    const text = `${b.wrong} of ${b.count} judged hits were wrong`;
+    plot.onpointermove = e => show(text, e.clientX, e.clientY);
+    plot.onfocus = () => { const q = plot.getBoundingClientRect(); show(text, q.left, q.bottom); };
+    plot.onpointerleave = plot.onblur = () => { tip.hidden = true; };
+    $('bands').append(el('div', '', next ? `${b.from.toFixed(2)} to ${next.from.toFixed(2)}` : `${b.from.toFixed(2)} and up`), plot);
+  });
+
+  $('trick').textContent = `Hand-written pairs. The first row should share an answer; the others must not. At ${d.threshold} the cache is careful, so it also misses rewordings.`;
+  const kinds = { paraphrase: 'Same question, reworded (more is better)', number: 'One number changed', negation: '\u201cNot\u201d or \u201cwithout\u201d added', name: 'One name changed', direction: 'Direction reversed' };
+  for (const [k, label] of Object.entries(kinds)) {
+    const [a, b] = [d.pairs.without_checks[k], d.pairs.with_checks[k]];
+    $('pairs').append(row(label, `${a[0]} of ${a[1]} reused`, `${b[0]} of ${b[1]} reused`));
+  }
+  $('foot').textContent = `${d.embedder} runs on this computer, so there is no embedding fee. A lookup takes about ${d.live.p50_ms.toFixed(0)} ms. Similarity threshold ${d.threshold}. Server time is priced at $${d.cpu_usd_per_hour.toFixed(2)} an hour (assumed).`;
+}
+</script>
+</body>
+</html>

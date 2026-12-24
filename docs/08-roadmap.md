@@ -8,33 +8,40 @@ Each phase has deliverables and exit criteria. Do not start the next phase until
 
 **Deliverables**
 - One target workload and two models, chosen first.
-- Frozen dataset list, quality metrics, tolerance (see 06), including a multi-turn set.
-- `ModelBackend` interface and config schema.
-- Evaluation harness that runs arms A (always large) and B (always small) and records full decision records.
+- Frozen single-turn dataset, quality metric, tolerance (see 06) and a spending cap.
+- Evaluation script that runs arms A (always large), A-low and B (always small), and saves every answer with its tokens, cost and latency.
+- Basic token-cost calculation (02, section 1, tokens term only), needed for cost per correct answer.
 - D-rand (random split) computed from the saved outputs of A and B.
-- Measured model profiles for the chosen models: TTFT, ITL, throughput at several concurrency levels, context window, precision.
-- Latency targets and frozen engine settings (see 06).
-- Simple savings applied and measured first (02, section 9), including arm A-low.
+- TTFT and end-to-end latency at one stated concurrency. Load testing waits for Phase 1.
 
 **Exit criteria**
 - Results for A, A-low, B and D-rand reproducible from one command.
-- `c_s / c_l` measured for prefill-heavy and decode-heavy requests, at a stated load; written note on whether routing is likely to help in this setup.
+- `c_s / c_l` measured on the chosen workload; written note on whether routing is likely to help in this setup.
+- Enough questions that the confidence interval on the quality difference is narrower than the tolerance.
 
 ## Phase 1: Gateway and telemetry
 
+> **Status:** built and tested against a pretend model, see [gateway/](../gateway/README.md). Still open: model profiles, `c_s / c_l` under load and the prefix-cache check, which need real calls, and the time, latency and swap cost terms.
+
 **Deliverables**
+- `ModelBackend` interface and config schema.
 - OpenAI-compatible gateway with one backend adapter.
 - Decision-record logging (JSON lines), including TTFT, ITL and cached input tokens where the backend reports them.
 - Context-window check before dispatch.
 - Open-loop load generator.
-- Cost model implementation.
+- Full cost model (time, latency and swap terms), extending the Phase 0 token cost.
+- Measured model profiles: TTFT, ITL, throughput at several concurrency levels, context window, precision.
+- Latency targets and frozen engine settings (see 06).
 
 **Exit criteria**
 - Gateway overhead (no optimization enabled) is negligible versus model latency.
 - Cost terms in logs match manual calculations on a sample.
+- `c_s / c_l` measured for prefill-heavy and decode-heavy requests, at a stated load.
 - Prompts reach the backend unchanged, confirmed by equal prefix-cache hits with and without the gateway.
 
 ## Phase 2: Caching
+
+> **Status:** built and tested offline before Phase 1, results in [phase2/](../phase2/README.md). It now runs in the gateway. Still open: comparing against prefix caching on long prompts. The test queries are too short for prefix caching to apply.
 
 **Deliverables**
 - Exact cache, then semantic cache with a static threshold.
@@ -48,6 +55,7 @@ Each phase has deliverables and exit criteria. Do not start the next phase until
 ## Phase 3: Routing
 
 **Deliverables**
+- Multi-turn dataset, frozen before any routing experiment (see 06).
 - Rule-based router (v0) first; learned router (v1) only if the Phase 0 results leave room for a gain.
 - Per-conversation routing: pin a tier, allow at most one switch (04, section 11).
 - Comparison of per-conversation and per-message routing on the multi-turn set.

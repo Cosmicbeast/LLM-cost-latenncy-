@@ -2,7 +2,7 @@
 
 An experiment to find out which techniques really make LLM apps cheaper and faster **without making the answers worse**: **semantic caching**, **model routing**, and **confidence-based fallback**.
 
-> **Status:** Planning. There is no code and there are no results yet.
+> **Status:** Phase 0 is running, with early results only ([phase0/](phase0/README.md)). The Phase 2 cache is built and tested offline: it saved 11.6% on real search queries ([phase2/](phase2/README.md)). The Phase 1 gateway works against a pretend model ([gateway/](gateway/README.md)); a check against the real API is next.
 
 ## Start Here
 
@@ -50,7 +50,7 @@ Choose one type of traffic and two models, then run four simple tests:
 
 If these leave little room for improvement, we don't build a smart router.
 
-Details: [Roadmap, Phase 0](docs/08-roadmap.md#phase-0-foundations)
+How to run them: [phase0/README.md](phase0/README.md). Details: [Roadmap, Phase 0](docs/08-roadmap.md#phase-0-foundations)
 
 ## Problem
 
@@ -90,8 +90,10 @@ flowchart LR
 
 - [ ] Define the benchmark dataset and quality rubric
 - [ ] Run the four simple tests ([Phase 0](#first-step-phase-0))
-- [ ] Implement the gateway and telemetry
-- [ ] Add exact and semantic caching for repeated and near-duplicate queries
+- [x] Implement the gateway and telemetry ([gateway/](gateway/README.md))
+- [x] Build and test exact and semantic caching offline ([phase2/](phase2/README.md))
+- [x] Connect the cache to the gateway
+- [ ] Check the gateway against the real API
 - [ ] Add model routing, choosing a model per conversation rather than per message
 - [ ] Add confidence scoring and fallback to the large model
 - [ ] Compare against vLLM Semantic Router, then publish reproducible benchmark results

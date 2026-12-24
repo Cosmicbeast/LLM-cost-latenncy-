@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Downloaded test data (phase2/fetch_stream.py) and saved caches
+phase2/data/
+*.sqlite
+
+# Gateway log and cache
+gateway/logs/

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Cost per question</title>
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#191919);--ink:light-dark(#191919,#efefef);--soft:light-dark(#666,#9c9c9c);
+  --line:light-dark(#dedede,#3a3a3a);--blue:light-dark(#257de0,#338ced);--base:light-dark(#8a8a8a,#8a8a8a);
+  --field:light-dark(#0e3d7e,#0f2f5c);--good:#0aac23;--warn:#fbb315;--bad:#dc3c3d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header,main{padding-inline:max(5vw,16px)}
+header>*,main>*{max-width:1120px;margin-inline:auto}
+header{background:var(--field);color:#fff;padding-block:40px 32px}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin-block:0 12px;text-wrap:balance}
+header p{font-size:18px;margin-block:0 24px}
+.track{position:relative;height:12px;border-radius:6px;background:#ffffff38}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:#fff}
+.track b{position:absolute;top:-4px;height:20px;border-left:2px solid #fff}
+.ends{display:flex;justify-content:space-between;gap:16px;font-size:14px;margin-top:8px}
+h2{font-size:24px;line-height:1.2;margin-block:44px 4px}
+h3{font-size:16px;margin-block:28px 0;color:var(--soft);font-weight:600}
+main>p{color:var(--soft);margin-block:0 8px}
+main{padding-bottom:56px}
+.row{display:grid;grid-template-columns:230px minmax(0,1fr) 92px 92px;column-gap:20px;align-items:center;padding-block:14px;border-bottom:1px solid var(--line)}
+.row:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.name strong{display:block}.name small,.verdict,.num small{color:var(--soft);font-size:14px}
+.plot{position:relative;height:36px;display:flex;align-items:center;gap:8px}
+.bar{height:22px;border-radius:0 4px 4px 0;background:var(--blue);flex:none}
+.base .bar{background:var(--base)}
+.calc .bar{background:repeating-linear-gradient(45deg,var(--blue) 0 3px,transparent 3px 7px);border:1.5px solid var(--blue);border-left:0}
+.ref{position:absolute;top:-14px;bottom:-14px;border-left:1.5px dashed var(--soft)}
+.base .ref{display:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}.num strong{display:block;font-size:20px;line-height:1.2}
+.verdict{grid-column:2/-1;margin-top:2px}
+.mark{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;margin-right:6px;font-size:12px;font-weight:700;color:#191919}
+.good .mark{background:var(--good)}.open .mark{background:var(--warn)}.bad .mark{background:var(--bad);color:#fff}
+#tip{position:fixed;z-index:2;max-width:280px;padding:10px 12px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:14px;pointer-events:none;white-space:pre-line}
+.swap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-block:20px 24px}
+.swap div{border-top:4px solid var(--base);padding-top:12px}.swap .new{border-color:var(--blue)}.swap .cut{border-color:var(--ink)}
+.swap span,.swap small{display:block}.swap small{color:var(--soft);font-size:14px}
+.swap strong{display:block;font-size:clamp(28px,4.6vw,52px);line-height:1.15;font-variant-numeric:tabular-nums}
+.parts td:last-child,.parts th:last-child{padding-right:0}.parts td:not(:first-child),.parts th:not(:first-child){text-align:right}
+.parts tr:last-child td{font-weight:600}
+.scroll{overflow:auto;max-height:460px;border-block:1px solid var(--line);margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 16px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{position:sticky;top:0;background:var(--bg)}
+td:not(:first-child),th:not(:first-child){white-space:nowrap;font-variant-numeric:tabular-nums}
+.steps td{white-space:normal!important}
+@media(max-width:720px){
+  .swap{grid-template-columns:1fr 1fr;gap:20px 16px}.swap .cut{grid-column:1/-1}.parts{font-size:13px}.parts td,.parts th{padding-right:8px;white-space:normal!important}
+  .row{grid-template-columns:1fr 1fr;row-gap:6px}.name,.plot,.verdict{grid-column:1/-1}
+  .num{text-align:left}.ref{top:0;bottom:0}
+  .steps thead{display:none}.steps tr{display:block;padding-block:10px;border-bottom:1px solid var(--line)}.steps td{display:block;border:0;padding:1px 0}
+  .each{font-size:13px}.each td,.each th{padding-right:8px}.each td:not(:first-child),.each th:not(:first-child){white-space:normal}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="headline"></h1>
+    <p id="basis"></p>
+    <div class="track" id="track" role="img"><i></i><b></b></div>
+    <div class="ends"><span id="done"></span><span id="goal"></span></div>
+  </div>
+</header>
+<main>
+  <section id="compare">
+    <h2>Before and after</h2>
+    <p id="who"></p>
+    <div class="swap" id="swap"></div>
+    <table class="parts"><thead><tr><th>Average per question</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody id="parts"></tbody></table>
+  </section>
+  <section id="results">
+    <h2>Average cost per question</h2>
+    <p id="how"></p>
+    <h3>Tested with real calls</h3>
+    <div id="real"></div>
+    <h3>Calculated from those answers, no extra calls</h3>
+    <div id="calc"></div>
+  </section>
+  <section>
+    <h2>The plan</h2>
+    <p>Each idea has to beat the best result above it, or we don't build it.</p>
+    <table class="steps"><thead><tr><th>Idea</th><th>What it has to show</th><th>Status</th></tr></thead><tbody id="steps"></tbody></table>
+  </section>
+  <section id="each">
+    <h2>Every question</h2>
+    <p>What each option cost, and whether its answer was right.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Every question"><table class="each"><thead><tr id="heads"></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+  <p id="foot" style="margin-top:32px;font-size:14px"></p>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+  const d = JSON.parse(document.getElementById('data').textContent);
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
+  const usd = v => '$' + v.toFixed(4);
+  const pct = v => { const n = Math.round(v * 100); return n ? (n > 0 ? '+' : '\u2212') + Math.abs(n) + '%' : 'same'; };
+  const enough = d.answered >= d.needed;
+
+  $('headline').textContent = d.headline;
+  $('basis').textContent = enough
+    ? `Based on ${d.answered} questions answered by every option.`
+    : `Based on only ${d.answered} question${d.answered === 1 ? '' : 's'}. At least ${d.needed} are needed before quality can be judged.`;
+  const goal = Math.max(d.needed, d.planned);
+  $('track').firstChild.style.width = Math.min(100, 100 * d.answered / goal) + '%';
+  $('track').lastChild.style.left = 100 * d.planned / goal + '%';
+  $('track').lastChild.hidden = d.planned >= goal;
+  $('track').ariaLabel = `${d.answered} of ${goal} questions answered`;
+  $('done').textContent = `${d.answered} of ${d.planned} questions in the current set`;
+  $('goal').textContent = `${goal} for a verdict`;
+
+  const tip = $('tip');
+  const show = (text, x, y) => {
+    tip.textContent = text; tip.hidden = false;
+    tip.style.left = Math.max(8, Math.min(x + 14, innerWidth - tip.offsetWidth - 8)) + 'px';
+    tip.style.top = Math.max(8, Math.min(y + 14, innerHeight - tip.offsetHeight - 8)) + 'px';
+  };
+
+  if (!d.options.length) $('compare').hidden = $('results').hidden = $('each').hidden = true;
+  else {
+    const base = d.options.find(o => o.baseline);
+    const after = d.options.find(o => o.name === d.after);
+    const [was, now] = [base.parts, after.parts];
+    $('who').textContent = `The same ${d.answered} questions, asked both ways. Before is \u201c${base.name}\u201d, after is \u201c${after.name}\u201d.`;
+    const saved = base.cost - after.cost;
+    const card = (cls, title, value, note) => el('div', cls, el('span', '', title), el('strong', '', value), el('small', '', note));
+    $('swap').append(
+      card('', 'Before', usd(base.cost), base.detail),
+      card('new', 'After', usd(after.cost), after.detail),
+      card('cut', saved >= 0 ? 'Saved per question' : 'Extra per question', usd(Math.abs(saved)), `${pct(after.change[0])} cost`));
+    const whole = v => Math.round(v).toLocaleString('en-US');
+    const fine = v => '$' + v.toFixed(5);
+    const line = (name, a, b, show) => $('parts').append(el('tr', '', el('td', '', name), el('td', '', show(a)), el('td', '', show(b)), el('td', '', pct(b / a - 1))));
+    line('Tokens read (the question)', was.input_tokens, now.input_tokens, whole);
+    line('Tokens written (thinking and answer)', was.output_tokens, now.output_tokens, whole);
+    line('Cost of reading', was.input_cost, now.input_cost, fine);
+    line('Cost of writing', was.output_cost, now.output_cost, fine);
+    $('parts').append(el('tr', '', el('td', '', 'Correct answers'), el('td', '', `${base.correct}/${d.answered}`), el('td', '', `${after.correct}/${d.answered}`), el('td', '', pct((after.correct - base.correct) / d.answered).replace('%', ' points'))));
+    line(`Total for all ${d.answered} questions`, base.total, after.total, usd);
+
+    const max = Math.max(...d.options.map(o => o.cost));
+    const width = v => 82 * v / max;
+    $('how').textContent = `The dashed line is \u201c${base.name}\u201d at ${usd(base.cost)}. A bar that stops before it is cheaper.`;
+    for (const o of d.options) {
+      const bar = el('div', 'bar'); bar.style.width = width(o.cost) + '%';
+      const ref = el('div', 'ref'); ref.style.left = width(base.cost) + '%';
+      const right = Number.isInteger(o.correct) ? o.correct : o.correct.toFixed(1);
+      const verdict = el('div', 'verdict');
+      const icon = { good: '\u2713', open: '?', bad: '\u2715' }[o.state];
+      if (icon) { const m = el('span', 'mark', icon); m.ariaHidden = 'true'; verdict.append(m); }
+      verdict.append(o.verdict);
+      const row = el('div', 'row ' + o.state,
+        el('div', 'name', el('strong', '', o.name), el('small', '', o.detail)),
+        el('div', 'plot', bar, el('span', '', usd(o.cost)), ref),
+        el('div', 'num', el('strong', '', o.baseline ? '\u2013' : pct(o.change[0])), el('small', '', o.baseline ? 'old cost' : `was ${usd(base.cost)}`)),
+        el('div', 'num', el('strong', '', `${right}/${d.answered}`), el('small', '', 'correct')),
+        verdict);
+      row.tabIndex = 0;
+      const lines = [`${usd(o.cost)} per question`, o.per_correct === null ? 'No correct answers' : `${usd(o.per_correct)} per correct answer`];
+      if (!o.baseline) lines.push(`Cheaper on ${o.cheaper_on} of ${d.answered} questions`, `Cost change is likely between ${pct(o.change[1])} and ${pct(o.change[2])}`);
+      const text = lines.join('\n');
+      row.onpointermove = e => show(text, e.clientX, e.clientY);
+      row.onfocus = () => { const r = row.getBoundingClientRect(); show(text, r.left + r.width / 3, r.top + r.height / 2); };
+      row.onpointerleave = row.onblur = () => { tip.hidden = true; };
+      $(o.real ? 'real' : 'calc').append(row);
+    }
+
+    $('heads').append(el('th', '', 'Question'), ...d.options.filter(o => o.real).map(o => el('th', '', o.baseline ? `${o.name} (before)` : o.name)));
+    for (const q of d.questions) {
+      const text = q.text.length > 140 ? q.text.slice(0, 140) + '\u2026' : q.text;
+      $('rows').append(el('tr', '', el('td', '', text), ...q.answers.map(a => el('td', '', `${usd(a.cost)} ${a.correct ? '\u2713 right' : '\u2715 wrong'}`))));
+    }
+  }
+
+  const running = d.answered ? `Running: ${d.answered} of ${d.needed} questions` : 'Not started';
+  const steps = [
+    ['Lower effort or a smaller model', 'Cheaper than \u201calways large\u201d, with almost the same number of right answers', enough ? 'Enough questions, see above' : running],
+    ['Reuse saved answers (caching)', 'A saving on repeated questions without serving wrong answers', 'Tested separately in phase2, because these questions never repeat'],
+    ['Smart router', 'Cheaper than low effort and the random split', 'Not built: only the best case is shown above'],
+    ['Check the answer, then fall back', 'Still cheaper after paying for the check', 'Not built: only the best case is shown above'],
+  ];
+  for (const s of steps) $('steps').append(el('tr', '', el('td', '', el('strong', '', s[0])), el('td', '', s[1]), el('td', '', s[2])));
+
+  const when = d.updated ? ` Last answer: ${new Date(d.updated).toLocaleString()}.` : '';
+  $('foot').textContent = `Costs use ${d.provider} paid prices, even if the calls were free. All calls so far would cost $${d.spent.toFixed(2)}. ` +
+    `\u201cEqual quality\u201d allows ${(d.tolerance * 100).toFixed(0)} points fewer right answers than \u201calways large\u201d.${when}`;
+}
+</script>
+</body>
+</html>

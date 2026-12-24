@@ -96,7 +96,7 @@ Ideas to test (not assumptions):
 
 ## 8. When a router may add little
 
-If the cost ratio `c_s / c_l` is close to 1 on the target setup, or one model is best across all prompt types, a router adds complexity without savings. Check this in Phase 0 using measured profiles. One self-hosted study found routing helped only when the budget did not cover the strongest model's cost.
+If the cost ratio `c_s / c_l` is close to 1 on the target setup, or one model is best across all prompt types, a router adds complexity without savings. Check this in Phase 0 using measured cost per question. One self-hosted study found routing helped only when the budget did not cover the strongest model's cost.
 
 Published results also call for caution. LLMRouterBench (arXiv 2601.07206) found that many routing methods perform about the same under one evaluation, and that several, including commercial routers, do not reliably beat a simple baseline. *Dynamic LLM Routers are Often Misguided* (arXiv 2610.02762) tested six commercial routers and found that none beat a random choice between two well-chosen models at matched cost. Relay-Router (arXiv 2612.10269) reports a gain of about 3 points over random routing, but on its authors' own benchmark. The question is still open.
 

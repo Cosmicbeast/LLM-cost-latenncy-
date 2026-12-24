@@ -1,0 +1,13 @@
+# Phase 2 settings. The 2% limit was fixed before any result was seen.
+embedders = ["BAAI/bge-small-en-v1.5", "sentence-transformers/all-MiniLM-L6-v2"]  # both run on this computer
+embedder = "BAAI/bge-small-en-v1.5"   # chosen on the tune queries: more hits at the same error rate
+threshold = 0.99                      # chosen on the tune queries: lowest reviewed error rate
+max_wrong_hit_rate = 0.02             # largest accepted share of hits that answer a different question
+thresholds = [0.80, 0.82, 0.84, 0.86, 0.88, 0.90, 0.92, 0.94, 0.95, 0.96, 0.97, 0.98, 0.99]
+seed = 7
+
+# What the embedding step costs. The price is an assumption: a small rented server.
+cpu_usd_per_hour = 0.10
+
+# The model call that a hit avoids, taken from the Phase 0 results.
+phase0_results = "../phase0/results/gemini/records.jsonl"

@@ -1,0 +1,44 @@
+# Phase 0 settings for the Gemini API, free tier or paid.
+# Freeze these before the real run (docs/06-evaluation.md, section 2).
+
+provider = "gemini"
+questions = "questions.jsonl"
+max_tokens = 32000        # includes thinking; an answer cut off here counts as wrong
+concurrency = 4           # requests in flight at once; report it next to any latency number
+requests_per_minute = 5   # per model. Google shows your real limits only in AI Studio:
+                          # https://aistudio.google.com/rate-limit
+max_usd = 5.00            # cap for one run folder, counted at the prices below even on the free tier
+quality_tolerance = 0.02  # largest accepted accuracy drop below arm A (0.02 = 2 points); must be above 0
+seed = 7
+
+# These two models are free on the free tier. Neon and Carbon are paid only.
+# "high" and "minimal" are the API defaults for these models.
+[arms.A]
+label = "always large"
+model = "gemini-helium"
+effort = "high"
+
+[arms.A-low]
+label = "large, low effort"
+model = "gemini-helium"
+effort = "low"
+
+[arms.B]
+label = "always small"
+model = "gemini-3.5-flash-lite"
+effort = "minimal"
+
+# Paid-tier USD per 1M tokens, checked 2026-12-24. The free tier charges nothing;
+# these prices show what the same traffic would cost.
+# https://ai.google.dev/gemini-api/docs/pricing
+[prices.gemini-helium]
+input = 1.50
+cache_write = 0.00        # Gemini does not bill automatic cache writes separately
+cache_read = 0.075
+output = 7.50             # includes thinking
+
+[prices."gemini-3.5-flash-lite"]
+input = 0.30
+cache_write = 0.00
+cache_read = 0.03
+output = 2.50

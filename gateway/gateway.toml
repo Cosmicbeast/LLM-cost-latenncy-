@@ -1,0 +1,32 @@
+# Gateway settings. Any OpenAI-compatible backend works: Gemini, vLLM, Ollama and others.
+
+[server]
+host = "127.0.0.1"          # any other address needs the GATEWAY_KEY environment variable
+port = 8080
+log = "logs/decisions.jsonl" # one line per request, never the prompt or the answer
+
+[backend]
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
+api_key_env = "GEMINI_API_KEY"
+timeout_s = 600
+max_concurrent = 8          # calls in flight at once
+max_waiting = 100           # beyond this, callers get a 429 instead of a long queue
+
+[cache]
+path = "logs/cache.sqlite"
+embedder = "BAAI/bge-small-en-v1.5"  # set to "" for exact matches only
+threshold = 0.99            # tested in phase2/
+ttl_hours = 24
+
+# The model name callers use. Prices are paid-tier USD per 1M tokens, checked 2026-12-24.
+[models."gemini-helium"]
+context_window = 1048576
+effort = "low"              # used when the caller does not ask for an effort level
+# "Before" cost: high effort wrote 2.50x the tokens of low effort in Phase 0
+# (980 against 392 per question, only 7 questions). Update it as Phase 0 grows.
+output_ratio_before = 2.50
+prices = { input = 1.50, cache_read = 0.075, output = 7.50 }
+
+[models."gemini-3.5-flash-lite"]
+context_window = 1048576
+prices = { input = 0.30, cache_read = 0.03, output = 2.50 }

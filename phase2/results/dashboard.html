@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Answer cache</title>
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#191919);--ink:light-dark(#191919,#efefef);--soft:light-dark(#666,#9c9c9c);
+  --line:light-dark(#dedede,#3a3a3a);--blue:light-dark(#257de0,#338ced);--base:light-dark(#8a8a8a,#8a8a8a);
+  --field:light-dark(#0e3d7e,#0f2f5c);--good:#0aac23;--warn:#fbb315;--bad:#dc3c3d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header,main{padding-inline:max(5vw,16px)}
+header>*,main>*{max-width:1120px;margin-inline:auto}
+header{background:var(--field);color:#fff;padding-block:40px 32px}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;margin-block:0 12px;text-wrap:balance}
+header p{font-size:18px;margin-block:0 24px}
+.track{position:relative;height:12px;border-radius:6px;background:#ffffff38}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:#fff}
+.track b{position:absolute;top:-4px;height:20px;border-left:2px solid #fff}
+.ends{display:flex;justify-content:space-between;gap:16px;font-size:14px;margin-top:8px}
+h2{font-size:24px;line-height:1.2;margin-block:44px 4px}
+h3{font-size:16px;margin-block:28px 0;color:var(--soft);font-weight:600}
+main>p{color:var(--soft);margin-block:0 8px}
+main{padding-bottom:56px}
+.row{display:grid;grid-template-columns:230px minmax(0,1fr) 92px 92px;column-gap:20px;align-items:center;padding-block:14px;border-bottom:1px solid var(--line)}
+.row:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.name strong{display:block}.name small,.verdict,.num small{color:var(--soft);font-size:14px}
+.plot{position:relative;height:36px;display:flex;align-items:center;gap:8px}
+.bar{height:22px;border-radius:0 4px 4px 0;background:var(--blue);flex:none}
+.base .bar{background:var(--base)}
+.calc .bar{background:repeating-linear-gradient(45deg,var(--blue) 0 3px,transparent 3px 7px);border:1.5px solid var(--blue);border-left:0}
+.ref{position:absolute;top:-14px;bottom:-14px;border-left:1.5px dashed var(--soft)}
+.base .ref{display:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}.num strong{display:block;font-size:20px;line-height:1.2}
+.verdict{grid-column:2/-1;margin-top:2px}
+.mark{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;margin-right:6px;font-size:12px;font-weight:700;color:#191919}
+.good .mark{background:var(--good)}.open .mark{background:var(--warn)}.bad .mark{background:var(--bad);color:#fff}
+#tip{position:fixed;z-index:2;max-width:280px;padding:10px 12px;border-radius:6px;background:var(--ink);color:var(--bg);font-size:14px;pointer-events:none;white-space:pre-line}
+.swap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-block:20px 24px}
+.swap div{border-top:4px solid var(--base);padding-top:12px}.swap .new{border-color:var(--blue)}.swap .cut{border-color:var(--ink)}
+.swap span,.swap small{display:block}.swap small{color:var(--soft);font-size:14px}
+.swap strong{display:block;font-size:clamp(28px,4.6vw,52px);line-height:1.15;font-variant-numeric:tabular-nums}
+.parts td:last-child,.parts th:last-child{padding-right:0}.parts td:not(:first-child),.parts th:not(:first-child){text-align:right}
+.parts tr:last-child td{font-weight:600}
+.scroll{overflow:auto;max-height:460px;border-block:1px solid var(--line);margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 16px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{position:sticky;top:0;background:var(--bg)}
+td:not(:first-child),th:not(:first-child){white-space:nowrap;font-variant-numeric:tabular-nums}
+.steps td{white-space:normal!important}
+@media(max-width:720px){
+  .swap{grid-template-columns:1fr 1fr;gap:20px 16px}.swap .cut{grid-column:1/-1}.parts{font-size:13px}.parts td,.parts th{padding-right:8px;white-space:normal!important}
+  .row{grid-template-columns:1fr 1fr;row-gap:6px}.name,.plot,.verdict{grid-column:1/-1}
+  .num{text-align:left}.ref{top:0;bottom:0}
+  .steps thead{display:none}.steps tr{display:block;padding-block:10px;border-bottom:1px solid var(--line)}.steps td{display:block;border:0;padding:1px 0}
+  .each{font-size:13px}.each td,.each th{padding-right:8px}.each td:not(:first-child),.each th:not(:first-child){white-space:normal}
+}
+
+.bars{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 16px;align-items:center;margin-top:16px}
+.bars .plot{height:28px}.pairs td:not(:first-child),.pairs th:not(:first-child){text-align:right}
+</style>
+</head>
+<body>
+<header><div><h1 id="headline"></h1><p id="basis"></p></div></header>
+<main>
+  <section id="money">
+    <h2>Before and after</h2>
+    <p id="who"></p>
+    <div class="swap" id="swap"></div>
+    <table class="pairs"><thead><tr><th>Average per question</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody id="arms"></tbody></table>
+  </section>
+  <section>
+    <h2>Are the reused answers right?</h2>
+    <p id="right"></p>
+    <table id="wrong"><thead><tr><th>Wrong hit: saved question</th><th>New question</th></tr></thead><tbody></tbody></table>
+  </section>
+  <section>
+    <h2>A stricter match alone does not fix it</h2>
+    <p>Hits judged wrong at each similarity, 40 per row, on the tuning queries. This was before we added a check for reversed questions such as &ldquo;euro to dollar&rdquo; and &ldquo;dollar to euro&rdquo;.</p>
+    <div class="bars" id="bands"></div>
+  </section>
+  <section>
+    <h2>Trick questions</h2>
+    <p id="trick"></p>
+    <table class="pairs"><thead><tr><th>Second question</th><th>Similarity only</th><th>With our checks</th></tr></thead><tbody id="pairs"></tbody></table>
+  </section>
+  <section>
+    <h2>What this does not show</h2>
+    <p>The saving depends on how often your users repeat themselves. These search queries come from busy topics, with exact repeats already removed, so your rate can be higher or lower.</p>
+    <p>The hits were judged by one AI reviewer (Claude), not by people. The call costs come from Phase 0, which used different, longer questions.</p>
+  </section>
+  <p id="foot" style="margin-top:32px;font-size:14px"></p>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script id="data" type="application/json">{"embedder": "BAAI/bge-small-en-v1.5", "threshold": 0.99, "budget": 0.02, "queries": 10013, "never_cached": 318, "hits": 1158, "hit_rate": 0.1156496554479177, "review": {"reviewed": 294, "wrong": 1, "rate": 0.003401360544217687, "low": 8.611128535385149e-05, "high": 0.018804479059043366, "wrong_pairs": [["convert degrees to degrees minutes seconds", "convert degrees minutes seconds to degrees"]]}, "within_budget": true, "dataset_label_wrong_rate": [0.13903281519861832, 0.1115566693293735, 0.1701362200931328], "review_bands": [{"from": 0.94, "count": 40, "wrong": 5}, {"from": 0.96, "count": 40, "wrong": 2}, {"from": 0.98, "count": 40, "wrong": 4}, {"from": 0.99, "count": 40, "wrong": 2}], "pairs": {"without_checks": {"paraphrase": [0, 20], "number": [0, 10], "negation": [0, 10], "name": [0, 10], "direction": [5, 10]}, "with_checks": {"paraphrase": [0, 20], "number": [0, 10], "negation": [0, 10], "name": [0, 10], "direction": [0, 10]}}, "live": {"queries": 3000, "hits": 128, "mean_ms": 7.583177433630529, "p50_ms": 7.346350001171231, "p95_ms": 9.168134990613908}, "calls": {"B": {"cost": 0.0006193666666666666, "seconds": 1.8106858000101056, "calls": 9}, "A-low": {"cost": 0.003308357142857143, "seconds": 3.9560087000136264, "calls": 7}, "A": {"cost": 0.007721571428571429, "seconds": 4.936015899991617, "calls": 7}}, "cpu_usd_per_hour": 0.1, "savings": {"B": {"before": 0.0006193666666666666, "after": 0.0005479477688883422, "lookup": 2.1064381760084805e-07}, "A-low": {"before": 0.003308357142857143, "after": 0.0029259574230046576, "lookup": 2.1064381760084805e-07}, "A": {"before": 0.007721571428571429, "after": 0.006828784997158258, "lookup": 2.1064381760084805e-07}}, "tune": [{"embedder": "BAAI/bge-small-en-v1.5", "check_details": false, "threshold": 0.8, "hits": 7780, "hit_rate": 0.8066355624675998, "wrong": 0.4338046272493573, "low": 0.4005849864189769, "high": 0.4682183046982791}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": false, "threshold": 0.82, "hits": 7422, "hit_rate": 0.7695178849144635, "wrong": 0.403934249528429, "low": 0.3729334833700695, "high": 0.4367922963222136}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": false, "threshold": 0.84, "hits": 7013, "hit_rate": 0.7271124935199585, "wrong": 0.37302153144160843, "low": 0.34158852483979135, "high": 0.40319349101449703}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": false, "threshold": 0.86, "hits": 6565, "hit_rate": 0.68066355624676, "wrong": 0.3541507996953541, "low": 0.3239354090622748, "high": 0.38623602824739667}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": false, "threshold": 0.88, "hits": 6040, "hit_rate": 0.6262312078797304, "wrong": 0.32334437086092715, "low": 0.29386028568510125, "high": 0.35472838139227164}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": false, "threshold": 0.9, "hits": 5393, "hit_rate": 0.5591498185588388, "wrong": 0.29445577600593364, "low": 0.26634046265348665, "high": 0.32470175982865557}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": false, "threshold": 0.92, "hits": 4701, "hit_rate": 0.48740279937791603, "wrong": 0.2631355030844501, "low": 0.23501204479653312, "high": 0.2910026909093373}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": false, "threshold": 0.94, "hits": 3930, "hit_rate": 0.40746500777604977, "wrong": 0.22697201017811705, "low": 0.2011422907703284, "high": 0.25509625605470987}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": false, "threshold": 0.95, "hits": 3520, "hit_rate": 0.3649559357179886, "wrong": 0.2099431818181818, "low": 0.1832168523965337, "high": 0.23679321600552913}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": false, "threshold": 0.96, "hits": 3088, "hit_rate": 0.32016588906168997, "wrong": 0.18523316062176165, "low": 0.16220245295985053, "high": 0.2105630267269876}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": false, "threshold": 0.97, "hits": 2596, "hit_rate": 0.2691550025920166, "wrong": 0.16563944530046226, "low": 0.14268427059195127, "high": 0.19101123595505617}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": false, "threshold": 0.98, "hits": 2010, "hit_rate": 0.208398133748056, "wrong": 0.15870646766169155, "low": 0.13619023689877963, "high": 0.18280744699964066}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": false, "threshold": 0.99, "hits": 1157, "hit_rate": 0.1199585277345775, "wrong": 0.14606741573033707, "low": 0.11913349552660493, "high": 0.1761545219526597}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": true, "threshold": 0.8, "hits": 7424, "hit_rate": 0.7697252462415759, "wrong": 0.42578125, "low": 0.39272187177639933, "high": 0.45916024595564214}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": true, "threshold": 0.82, "hits": 7095, "hit_rate": 0.7356143079315708, "wrong": 0.4001409443269908, "low": 0.3677043412577745, "high": 0.4324728757196912}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": true, "threshold": 0.84, "hits": 6694, "hit_rate": 0.6940383618455158, "wrong": 0.3691365401852405, "low": 0.3383781286011048, "high": 0.40154195757385724}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": true, "threshold": 0.86, "hits": 6274, "hit_rate": 0.6504924831518921, "wrong": 0.3482626713420465, "low": 0.31669294294573114, "high": 0.38130137585777457}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": true, "threshold": 0.88, "hits": 5785, "hit_rate": 0.5997926386728875, "wrong": 0.3166810717372515, "low": 0.2892001540891986, "high": 0.34840173842970296}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": true, "threshold": 0.9, "hits": 5183, "hit_rate": 0.5373768792120269, "wrong": 0.28747829442407874, "low": 0.25909027032166393, "high": 0.3168488461044456}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": true, "threshold": 0.92, "hits": 4553, "hit_rate": 0.4720580611715915, "wrong": 0.2543377992532396, "low": 0.2272707336523126, "high": 0.2831726626712877}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": true, "threshold": 0.94, "hits": 3810, "hit_rate": 0.39502332814930013, "wrong": 0.2194225721784777, "low": 0.19403952885291195, "high": 0.2476999211315546}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": true, "threshold": 0.95, "hits": 3431, "hit_rate": 0.3557283566614826, "wrong": 0.2054794520547945, "low": 0.18162788674477867, "high": 0.23179305673918935}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": true, "threshold": 0.96, "hits": 3012, "hit_rate": 0.31228615863141523, "wrong": 0.1799468791500664, "low": 0.15715657013054185, "high": 0.20435408868917868}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": true, "threshold": 0.97, "hits": 2536, "hit_rate": 0.2629341627786418, "wrong": 0.16206624605678233, "low": 0.14010007414177586, "high": 0.1861013435028135}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": true, "threshold": 0.98, "hits": 1978, "hit_rate": 0.2050803525142561, "wrong": 0.15925176946410516, "low": 0.13665684371545364, "high": 0.18352795641036918}, {"embedder": "BAAI/bge-small-en-v1.5", "check_details": true, "threshold": 0.99, "hits": 1138, "hit_rate": 0.11798859512700881, "wrong": 0.14674868189806678, "low": 0.1207156438562157, "high": 0.17578723335054416}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": false, "threshold": 0.8, "hits": 5962, "hit_rate": 0.6181441161223432, "wrong": 0.33612881583361287, "low": 0.3051138926380092, "high": 0.3678582856674012}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": false, "threshold": 0.82, "hits": 5645, "hit_rate": 0.585277345775013, "wrong": 0.3202834366696191, "low": 0.2899371633456407, "high": 0.35134771243982893}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": false, "threshold": 0.84, "hits": 5299, "hit_rate": 0.5494038361845516, "wrong": 0.29590488771466317, "low": 0.2658219968792003, "high": 0.3268047459013456}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": false, "threshold": 0.86, "hits": 4913, "hit_rate": 0.5093831000518403, "wrong": 0.2778343171178506, "low": 0.24989988553875878, "high": 0.30677313950386764}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": false, "threshold": 0.88, "hits": 4475, "hit_rate": 0.46397096941420424, "wrong": 0.2598882681564246, "low": 0.23338258346946317, "high": 0.2895619464920974}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": false, "threshold": 0.9, "hits": 4017, "hit_rate": 0.41648522550544326, "wrong": 0.23898431665421957, "low": 0.21200793971053045, "high": 0.2662990316287383}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": false, "threshold": 0.92, "hits": 3535, "hit_rate": 0.3665111456713323, "wrong": 0.21471004243281472, "low": 0.18986330351415176, "high": 0.24323139909979066}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": false, "threshold": 0.94, "hits": 3000, "hit_rate": 0.3110419906687403, "wrong": 0.193, "low": 0.16966890804982454, "high": 0.2198410523495707}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": false, "threshold": 0.95, "hits": 2684, "hit_rate": 0.2782789009849663, "wrong": 0.18591654247391953, "low": 0.16187945507025345, "high": 0.21336595531746289}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": false, "threshold": 0.96, "hits": 2336, "hit_rate": 0.24219803006739243, "wrong": 0.16909246575342465, "low": 0.14464325058754404, "high": 0.19419989323290135}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": false, "threshold": 0.97, "hits": 1968, "hit_rate": 0.2040435458786936, "wrong": 0.16209349593495934, "low": 0.13789497567547662, "high": 0.18817993182686338}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": false, "threshold": 0.98, "hits": 1483, "hit_rate": 0.15375842405391393, "wrong": 0.14632501685772084, "low": 0.12194804163025344, "high": 0.17340953330484732}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": false, "threshold": 0.99, "hits": 736, "hit_rate": 0.07630896837739762, "wrong": 0.12907608695652173, "low": 0.09944712142139628, "high": 0.16240439245438473}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": true, "threshold": 0.8, "hits": 5672, "hit_rate": 0.5880767236910316, "wrong": 0.3245768688293371, "low": 0.2945976901132168, "high": 0.35526411529276625}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": true, "threshold": 0.82, "hits": 5378, "hit_rate": 0.557594608605495, "wrong": 0.30847898847155075, "low": 0.2797520108880875, "high": 0.34051749968478523}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": true, "threshold": 0.84, "hits": 5049, "hit_rate": 0.5234836702954899, "wrong": 0.2856011091305209, "low": 0.256526523547816, "high": 0.31603445339260194}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": true, "threshold": 0.86, "hits": 4693, "hit_rate": 0.48657335406946606, "wrong": 0.26720647773279355, "low": 0.24125548789196688, "high": 0.2965234196043284}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": true, "threshold": 0.88, "hits": 4276, "hit_rate": 0.44333851736651114, "wrong": 0.24906454630495792, "low": 0.2239251187316953, "high": 0.27799439063433695}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": true, "threshold": 0.9, "hits": 3839, "hit_rate": 0.3980300673924313, "wrong": 0.22766345402448554, "low": 0.20005333835341366, "high": 0.2545807412101711}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": true, "threshold": 0.92, "hits": 3398, "hit_rate": 0.35230689476412647, "wrong": 0.20600353148911124, "low": 0.1804844541955293, "high": 0.2313706769540943}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": true, "threshold": 0.94, "hits": 2888, "hit_rate": 0.29942975635044067, "wrong": 0.18524930747922438, "low": 0.16153496973772696, "high": 0.21119882026370573}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": true, "threshold": 0.95, "hits": 2587, "hit_rate": 0.26822187662001035, "wrong": 0.17819868573637418, "low": 0.15376053250464874, "high": 0.20390780009920634}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": true, "threshold": 0.96, "hits": 2258, "hit_rate": 0.23411093831000518, "wrong": 0.1629760850310009, "low": 0.13981806654883577, "high": 0.18743829334696885}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": true, "threshold": 0.97, "hits": 1903, "hit_rate": 0.19730430274753757, "wrong": 0.1576458223857068, "low": 0.1333975625823452, "high": 0.18307617711957408}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": true, "threshold": 0.98, "hits": 1436, "hit_rate": 0.14888543286677033, "wrong": 0.14484679665738162, "low": 0.120481083999865, "high": 0.1713859438189966}, {"embedder": "sentence-transformers/all-MiniLM-L6-v2", "check_details": true, "threshold": 0.99, "hits": 715, "hit_rate": 0.07413167444271643, "wrong": 0.12727272727272726, "low": 0.0981963436433213, "high": 0.16105539464541094}]}</script>
+<script>
+{
+  const d = JSON.parse(document.getElementById('data').textContent);
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
+  const usd = v => '$' + v.toFixed(5);
+  const pct = v => (v * 100).toFixed(1) + '%';
+  const change = c => { const v = c.after / c.before - 1; return (v > 0 ? '+' : '\u2212') + pct(Math.abs(v)); };
+  const row = (...cells) => el('tr', '', ...cells.map(c => el('td', '', c)));
+  const r = d.review;
+
+  $('headline').textContent = d.within_budget
+    ? `Yes: the cache answers ${pct(d.hit_rate)} of questions without a model call`
+    : `Not safe yet: wrong answers may be above the ${pct(d.budget)} limit`;
+  $('basis').textContent = `Tested on ${d.queries.toLocaleString('en-US')} real search queries that were not used for tuning.`;
+
+  const names = { A: 'Always large', 'A-low': 'Large, low effort', B: 'Always small' };
+  const main = d.savings.A;
+  if (!main) $('money').hidden = true;
+  else {
+    $('who').textContent = `The Phase 0 cost of \u201calways large\u201d, if traffic repeated as often as these queries. Every question also pays for its cache lookup.`;
+    const card = (cls, title, value, note) => el('div', cls, el('span', '', title), el('strong', '', value), el('small', '', note));
+    $('swap').append(card('', 'Before', usd(main.before), 'every question calls the model'),
+      card('new', 'After', usd(main.after), 'repeats use the saved answer'),
+      card('cut', 'Saved per question', usd(main.before - main.after), `${change(main)} cost`));
+    for (const [arm, c] of Object.entries(d.savings).sort((a, b) => b[1].before - a[1].before))
+      $('arms').append(row(names[arm] ?? arm, usd(c.before), usd(c.after), change(c)));
+  }
+
+  $('right').textContent = `${r.reviewed} random hits were judged one by one: ${r.wrong} wrong (${pct(r.rate ?? 0)}). The true rate is likely between ${pct(r.low)} and ${pct(r.high)}; the limit is ${pct(d.budget)}.`;
+  for (const p of r.wrong_pairs) $('wrong').tBodies[0].append(row(...p));
+  $('wrong').hidden = !r.wrong_pairs.length;
+
+  const tip = $('tip');
+  const show = (text, x, y) => {
+    tip.textContent = text; tip.hidden = false;
+    tip.style.left = Math.max(8, Math.min(x + 14, innerWidth - tip.offsetWidth - 8)) + 'px';
+    tip.style.top = Math.max(8, Math.min(y + 14, innerHeight - tip.offsetHeight - 8)) + 'px';
+  };
+  const top = Math.max(...d.review_bands.map(b => b.wrong / b.count));
+  d.review_bands.forEach((b, i) => {
+    const next = d.review_bands[i + 1];
+    const bar = el('div', 'bar'); bar.style.width = 82 * (b.wrong / b.count) / top + '%';
+    const plot = el('div', 'plot', bar, el('span', '', `${pct(b.wrong / b.count)}`));
+    plot.tabIndex = 0;
+    const text = `${b.wrong} of ${b.count} judged hits were wrong`;
+    plot.onpointermove = e => show(text, e.clientX, e.clientY);
+    plot.onfocus = () => { const q = plot.getBoundingClientRect(); show(text, q.left, q.bottom); };
+    plot.onpointerleave = plot.onblur = () => { tip.hidden = true; };
+    $('bands').append(el('div', '', next ? `${b.from.toFixed(2)} to ${next.from.toFixed(2)}` : `${b.from.toFixed(2)} and up`), plot);
+  });
+
+  $('trick').textContent = `Hand-written pairs. The first row should share an answer; the others must not. At ${d.threshold} the cache is careful, so it also misses rewordings.`;
+  const kinds = { paraphrase: 'Same question, reworded (more is better)', number: 'One number changed', negation: '\u201cNot\u201d or \u201cwithout\u201d added', name: 'One name changed', direction: 'Direction reversed' };
+  for (const [k, label] of Object.entries(kinds)) {
+    const [a, b] = [d.pairs.without_checks[k], d.pairs.with_checks[k]];
+    $('pairs').append(row(label, `${a[0]} of ${a[1]} reused`, `${b[0]} of ${b[1]} reused`));
+  }
+  $('foot').textContent = `${d.embedder} runs on this computer, so there is no embedding fee. A lookup takes about ${d.live.p50_ms.toFixed(0)} ms. Similarity threshold ${d.threshold}. Server time is priced at $${d.cpu_usd_per_hour.toFixed(2)} an hour (assumed).`;
+}
+</script>
+</body>
+</html>
