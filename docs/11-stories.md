@@ -1,0 +1,153 @@
+# 11. Stories and low-level design (LLD)
+
+The work from the [high-level design](10-high-level-design.md), in build order. Each story is small, has its own tests, and leaves a working proxy.
+
+**Pass marks were fixed on 2026-12-24, before the tests ran.** Results are in [lab/README.md](../lab/README.md).
+
+| # | Story | Issues | Files |
+|---|---|---|---|
+| 1 | Test bench on recorded agent runs | 2, 3, 13 | `lab/fetch.py`, `lab/runs.py`, `lab/policies.py` |
+| 2 | Per-task estimator | 2, 3, 13 | `engine/signals.py`, `engine/estimate.py`, `lab/train.py` |
+| 3 | One cost rule | 1, 3 | `engine/value.py` |
+| 4 | Providers: failover, cooldown, backup call | 5, 14 | `engine/providers.py` |
+| 5 | Sessions and switch costs | 1, 6, 9 | `engine/sessions.py` |
+| 6 | Accounts and guard | 12, 14 | `engine/accounts.py`, `engine/guard.py` |
+| 7 | Reuse with measured risk | 8, 9, 10, 11 | `engine/reuse.py`, `cache.py` |
+| 8 | Improve, and learning over time | 4, 13 | `engine/improve.py`, `engine/learn.py` |
+| 9 | Join everything in the proxy | all | `server.py`, `gateway.toml` |
+| 10 | Prove the 14 issues | all | `lab/prove.py`, `lab/live.py` |
+
+All `engine/` files live in `gateway/engine/`. They do not import the web framework, so each can be tested alone.
+
+---
+
+## Story 1: Test bench on recorded agent runs
+
+**As** the team, **we want** to replay finished agent runs, **so that** we can test routing without paying.
+
+- `fetch.py` downloads 12 result files from τ²-bench once (about 300 MB) and keeps a small compressed copy in `lab/data/`, which git ignores.
+- `runs.py` returns `Run(domain, task, model, trial, passed, cost, messages)`, with messages in OpenAI format, so the lab and the proxy use the same feature code.
+- `policies.py` scores a policy: for each task, which model it picks, the pass rate and the cost. Uncertainty comes from resampling **tasks**, not runs.
+
+**Done when:** always-cheap, always-big, random and two-run lookup are reproduced from the recorded data.
+
+## Story 2: Per-task estimator
+
+**As** the router, **I want** the chance that each model passes *this* task, **so that** I pay only where it helps.
+
+```python
+signals(messages) -> dict        # length, turns, tool calls, repeated calls, tool errors
+Estimator.load(path).passes(messages) -> {"cheap": 0.31, "big": 0.78}
+```
+
+- Words from the user's messages (weighted by how rare they are) plus the signals go into one logistic regression per model.
+- **Robust version:** the benefit is computed again without the first and without the last paragraph, and the lowest value is used. Text added to force the big model then loses its effect.
+- Training and scoring never share a task.
+
+**Done when:** the plain Python version gives the same numbers as scikit-learn, and one estimate takes under 5 ms.
+
+## Story 3: One cost rule
+
+```python
+Option(name, model, effort, prices, seconds)
+money(option, work, warm_tokens) -> dollars     # history at the discounted price only if warm
+rank(options, passes, work, warm, V, w, factor) -> best first
+worth_improving(p_now, p_next, extra_money, wait, V, w) -> bool
+```
+
+- `work` holds history tokens, new tokens, answer tokens and the expected calls left.
+- Moving **up** and moving **down** both pay the switch cost.
+
+**Done when:** unit tests match switch costs worked out by hand.
+
+## Story 4: Providers
+
+- A provider is a name, an address, a key and its own limit on calls in flight.
+- **Failover:** on 429, 5xx or no connection, try the next option with the same full history. Never after the first byte.
+- **Cooldown:** a 429 pauses that model **for that caller**. Two server faults in a row pause it **for everyone**. Bad requests (4xx) pause nothing.
+- **Backup call:** if a provider is slower than its own 95th percentile, start a second call and use the first good answer. Limited to 5% of calls.
+- **Dialects:** Gemini's thought signatures are removed for other providers.
+
+**Done when:** one user's 429s never affect another user, and backup calls stay under 5%.
+
+## Story 5: Sessions and switch costs
+
+```python
+Sessions.find(caller, messages) -> Session     # new, or continued
+Sessions.save(session, messages, model, usage)
+```
+
+- Agents resend the whole history, so each message gets a running hash. The longest known hash is the session. Forked chats work without extra code.
+- A session remembers the current model, money spent, and for each model how many prefix tokens are warm and since when (5 minutes by default).
+- While a tool call is open, the current model is kept.
+
+**Done when:** sessions are found without headers, rewritten histories start new ones, and two users with the same text get different sessions.
+
+## Story 6: Accounts and guard
+
+| Check | Default | Answer when exceeded |
+|---|---|---|
+| Money per caller per day | $1.00 at list prices | 429 `budget` |
+| Money per session | $0.50 | 429 `session_budget` |
+| Prompt size | the model's limit | 400 |
+| Same tool call, same result, in a row | 5 | 429 `loop` |
+| Growth in one step | 200,000 tokens | 413 `growth` |
+
+- **Reserve, then settle.** The worst case is reserved before the call. If less than that is left, `max_tokens` is lowered to fit, so many calls at once cannot pass the cap together.
+- `Accounts.find(key) -> Caller | None` is the only place that knows about keys. This is the seam for a full gateway.
+
+**Done when:** 50 parallel calls cannot spend more than the cap.
+
+## Story 7: Reuse with measured risk
+
+`risk = P(different question) + P(out of date)`. Serve only if the risk is within the budget (2% by default).
+
+- **Different question:** similarity is split into bins. A bin opens only when the upper end of its *measured* error rate fits the budget.
+- **Labels for free:** on a miss, the model answers anyway. Comparing that answer with the saved one that was *not* served shows whether serving it would have been right.
+- **Out of date:** each topic has a half-life, estimated from how often answers were found to have changed.
+- **Audit:** 5% of hits go to the model instead. The caller gets the fresh answer, and we learn whether the saved one was right.
+- Extra blocks for names and opposites (on/off, buy/sell).
+- **Never** for requests with tools. Later turns match only if the whole history matches.
+
+**Done when:** wrong hits stay inside the budget in simulation, and planted wrong entries are found.
+
+## Story 8: Improve, and learning over time
+
+- **Checks:** empty or cut-off answer, broken JSON when JSON was asked for, unknown tool, missing tool fields.
+- A failed check lowers `P(this answer right)`. Then the cost rule decides. If no better option is likely to help, the answer is returned as it is.
+- **Learn:** each option has a correction that moves by a fixed step after each result, so old results fade. Failures count more than successes.
+- **Budget pacer:** raises or lowers `money_factor` to keep average spending on target.
+- `POST /v1/feedback` lets the app report whether an answer worked.
+
+**Done when:** after a model gets worse, the proxy moves away faster than with plain counting.
+
+## Story 9: Join everything in the proxy
+
+- New model name `auto` with a list of options. Existing names keep working as before.
+- The cache key uses the caller's **original** request, before the proxy sets the effort.
+- A request can hold several attempts, and the ledger lists each with its cost.
+
+**Done when:** all earlier tests still pass, and new tests cover the whole path with a pretend model.
+
+## Story 10: Prove the 14 issues
+
+`uv run lab/prove.py` runs every offline test and writes one scorecard. `lab/live.py` makes the few free live calls.
+
+| # | Test | Pass mark |
+|---|---|---|
+| 1 | Pretend provider with a real prefix discount, multi-turn | Costs less than staying on one model **and** less than switching without pricing it |
+| 2 | Recorded runs, unseen tasks | Beats random **and** a router that reads only the first message |
+| 3 | Recorded runs | Fewer easy tasks on the big model than random, at the same share of big calls |
+| 4 | A model gets worse half-way | Recovers faster than plain counting |
+| 5 | Pretend slow provider | Slowest 5% get faster, under 5% extra calls |
+| 6 | Recorded runs | Deciding later beats deciding on the first message |
+| 7 | Free live calls at two effort levels | Fewer output tokens, accuracy not lower beyond the limit |
+| 8 | Near-miss question pairs | Wrong hits stay inside the budget |
+| 9 | Same question in different chats | No wrong hits |
+| 10 | Facts that change after saving | Fewer stale answers than a fixed time limit at equal savings |
+| 11 | Wrong entries planted in the cache | Audits find them, and the estimated error matches the true one |
+| 12 | Poisoning by another user | None reach the victim |
+| 13 | Recorded runs | "Would it help?" beats "is it wrong?" at the same share of big calls |
+| 14 | Loops, forced spending, provider faults | Spending never passes the cap, and no user blocks another |
+
+For issues measured on recorded runs, "beats" means that the whole 95% range is above zero.
