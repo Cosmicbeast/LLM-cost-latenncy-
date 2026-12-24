@@ -23,6 +23,7 @@ import numpy as np
 # The embedding model cuts off long texts (512 tokens) and only knows English, so two long prompts with
 # the same start, or two questions in another script, can look identical. Those need an exact match.
 MAX_SIMILAR_CHARS = 500
+MAX_CANDIDATES = 50  # closest saved questions to look at; busy topics can have thousands
 
 # Fields that never change the answer. Anything else, known or not, is part of the key.
 NOT_IN_KEY = {"stream", "stream_options", "user", "metadata"}
@@ -41,6 +42,8 @@ class Hit:
     similarity: float
     model: str         # the model that wrote the saved answer
     prompt: str | None  # the earlier question it answered, for checking wrong hits
+    age_s: float = 0.0
+    question: str | None = None  # the new question, if it is one that can match by meaning
 
 
 class Embedder:
@@ -154,10 +157,16 @@ class Cache:
         self._embed = lru_cache(maxsize=1024)(embed) if embed else None
         self._lock = threading.Lock()
         self._db = sqlite3.connect(path, check_same_thread=False)
+        # Saving must not hold up lookups. A power cut may lose the last few answers, which is fine for a cache.
+        self._db.execute("PRAGMA journal_mode = WAL")
+        self._db.execute("PRAGMA synchronous = NORMAL")
         self._db.execute(
             "CREATE TABLE IF NOT EXISTS entries (key TEXT PRIMARY KEY, scope TEXT, namespace TEXT, prompt TEXT,"
-            " vector BLOB, response TEXT, model TEXT, expires REAL)"
+            " vector BLOB, response TEXT, model TEXT, expires REAL, created REAL)"
         )
+        if "created" not in {row[1] for row in self._db.execute("PRAGMA table_info(entries)")}:  # from an older version
+            self._db.execute("ALTER TABLE entries ADD COLUMN created REAL")
+            self._db.execute("UPDATE entries SET created = expires - ?", (ttl_s,))
         self._db.execute("DELETE FROM entries WHERE expires <= ?", (clock(),))
         self._db.commit()
         self._load()
@@ -191,17 +200,24 @@ class Cache:
         return digest([namespace, getattr(self.embed, "name", ""), fields, system])
 
     def _live(self, key: str) -> tuple | None:
-        row = self._db.execute("SELECT response, model, expires, prompt FROM entries WHERE key = ?", (key,)).fetchone()
+        row = self._db.execute("SELECT response, model, expires, prompt, created FROM entries WHERE key = ?", (key,)).fetchone()
         return row if row and row[2] > self.clock() else None
 
-    def lookup(self, request: dict, namespace: str = "") -> Hit | None:
+    def vector(self, text: str) -> np.ndarray:
+        return self._embed(text)
+
+    def lookup(self, request: dict, namespace: str = "", threshold: float | None = None,
+               conflict: Callable[[str, str], bool] | None = None) -> Hit | None:
+        """The closest saved answer. A lower `threshold` and a `conflict` test are for callers that judge the risk
+        themselves (engine/reuse.py)."""
+        threshold = self.threshold if threshold is None else threshold
         if not cacheable(request):
             return None
+        question = single_question(request) if self.embed else None
         with self._lock:
             row = self._live(self._key(request, namespace))
         if row:
-            return Hit(json.loads(row[0]), "exact", 1.0, row[1], row[3])
-        question = single_question(request) if self.embed else None
+            return Hit(json.loads(row[0]), "exact", 1.0, row[1], row[3], self.clock() - row[4], question)
         if question is None:
             return None
         scope = self._scope(request, namespace)
@@ -214,12 +230,16 @@ class Cache:
                 return None
             keys, prompts, matrix = self._index[scope]
             scores = matrix[: len(keys)] @ vector
-            close = np.flatnonzero(scores >= self.threshold)
+            close = np.flatnonzero(scores >= threshold)
+            if len(close) > MAX_CANDIDATES:
+                close = np.sort(close[np.argpartition(-scores[close], MAX_CANDIDATES)[:MAX_CANDIDATES]])
             for i in close[np.argsort(-scores[close], kind="stable")]:
                 if self.check_details and not same_details(prompts[i], question):
                     continue
+                if conflict and conflict(prompts[i], question):
+                    continue
                 if row := self._live(keys[i]):
-                    return Hit(json.loads(row[0]), "semantic", float(scores[i]), row[1], row[3])
+                    return Hit(json.loads(row[0]), "semantic", float(scores[i]), row[1], row[3], self.clock() - row[4], question)
         return None
 
     def store(self, request: dict, response: dict, model: str, namespace: str = "") -> bool:
@@ -233,9 +253,9 @@ class Cache:
         with self._lock:
             known = self._db.execute("SELECT 1 FROM entries WHERE key = ? AND scope IS ?", (key, scope)).fetchone()
             self._db.execute(
-                "INSERT OR REPLACE INTO entries VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                "INSERT OR REPLACE INTO entries VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (key, scope, namespace, question, None if vector is None else vector.tobytes(),
-                 json.dumps(response, ensure_ascii=False), model, self.clock() + self.ttl_s),
+                 json.dumps(response, ensure_ascii=False), model, self.clock() + self.ttl_s, self.clock()),
             )
             self._db.commit()
             if question and not known:

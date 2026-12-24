@@ -25,7 +25,7 @@ def cost(tokens: dict, prices: dict, output_ratio: float = 1.0) -> float:
 class Totals:
     """Adds up decision records. Starts from the log, so a restart keeps the history."""
 
-    def __init__(self, log: Path | None = None):
+    def __init__(self, log: Path | None = None, each=None):
         self.paths: Counter = Counter()
         self.before = self.after = 0.0
         self.saved = Counter()
@@ -36,7 +36,10 @@ class Totals:
             with log.open(encoding="utf-8") as lines:
                 for line in lines:
                     try:
-                        self.add(json.loads(line))
+                        record = json.loads(line)
+                        self.add(record)
+                        if each:
+                            each(record)
                     except (ValueError, KeyError):  # a line cut off by a crash
                         continue
 
@@ -47,12 +50,13 @@ class Totals:
             self.unknown_cost += record["cost_usd"] is None
             return
         self.times.setdefault(record["path"], deque(maxlen=1000)).append(record["total_s"])
-        if record["cost_usd"] is None:
+        if record["cost_usd"] is None or record["before_usd"] is None:
             self.unknown_cost += 1
             return
         self.before += record["before_usd"]
         self.after += record["cost_usd"]
-        self.saved["effort" if record["path"] == "model" else "cache"] += record["before_usd"] - record["cost_usd"]
+        source = "cache" if record["path"] != "model" else "routing" if record.get("asked") == "auto" else "effort"
+        self.saved[source] += record["before_usd"] - record["cost_usd"]
 
     def summary(self) -> dict:
         def typical(values):

@@ -2,7 +2,9 @@
 
 An experiment to find out which techniques really make LLM apps cheaper and faster **without making the answers worse**: **semantic caching**, **model routing**, and **confidence-based fallback**.
 
-> **Status:** Phase 0 is running, with early results only ([phase0/](phase0/README.md)). The Phase 2 cache is built and tested offline: it saved 11.6% on real search queries ([phase2/](phase2/README.md)). The Phase 1 gateway works against a pretend model ([gateway/](gateway/README.md)); a check against the real API is next.
+> **Status:** Phase 0 is running, with early results only ([phase0/](phase0/README.md)). The Phase 2 cache is built and tested offline: it saved 11.6% on real search queries ([phase2/](phase2/README.md)).
+>
+> **The web proxy is built** ([gateway/](gateway/README.md)): it reuses answers, picks the model per task, and survives outages and attacks. Of the 14 known issues, 11 reached their pass mark, 2 did partly and 1 did not ([results](lab/README.md)). On the public [LLMRouterBench](https://github.com/ynulihao/LLMRouterBench) it saves 31.4% at GPT-5's accuracy, level with the best published router (our own scoring, [not yet verified](docs/12-check-and-results.md)). Design: [HLD](docs/10-high-level-design.md) and [stories](docs/11-stories.md).
 
 ## Start Here
 

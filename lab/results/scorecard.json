@@ -1,0 +1,100 @@
+[
+ {
+  "issue": 1,
+  "name": "Switching models loses the prefix discount",
+  "status": "solved",
+  "before": "$0.0349 per chat on one big model; $0.0327 when switches are not priced",
+  "after": "$0.0322 per chat, within 1 point. On a free tier, tasks that lose the big model halfway: 8 of 8 before, 0 now"
+ },
+ {
+  "issue": 2,
+  "name": "Routers hit a ceiling",
+  "status": "partly",
+  "before": "Random split, and a router that reads only the first message",
+  "after": "Agent runs: +2.2 points [+1.3 to +3.2] over random, but +0.2 points [-0.6 to +0.8] over first message. Agent steps: +1.0 points [+0.3 to +1.8] and +1.1 points [+0.4 to +2.0]"
+ },
+ {
+  "issue": 3,
+  "name": "Too much sent to the big model",
+  "status": "partly",
+  "before": "Easy work sent to the big model by a random split",
+  "after": "Agent runs: -3.2 points [-6.5 to +0.4]. Agent steps: -1.4 points [-2.6 to -0.4]"
+ },
+ {
+  "issue": 4,
+  "name": "Drift: models change",
+  "status": "solved",
+  "before": "223 requests on the bad model (plain counting)",
+  "after": "31 requests"
+ },
+ {
+  "issue": 5,
+  "name": "Slow providers",
+  "status": "solved",
+  "before": "Slowest 5% take 0.68 s",
+  "after": "0.37 s, with 5.0% extra calls"
+ },
+ {
+  "issue": 6,
+  "name": "The first message hides the difficulty",
+  "status": "not yet",
+  "before": "Deciding on the first message",
+  "after": "Deciding later: +0.2 points [-0.6 to +0.8]"
+ },
+ {
+  "issue": 7,
+  "name": "Overthinking",
+  "status": "solved",
+  "before": "1609 tokens, 79% right (high effort)",
+  "after": "208 tokens, 81% right (minimal), 47 questions"
+ },
+ {
+  "issue": 8,
+  "name": "Opposite questions match in the cache",
+  "status": "solved",
+  "before": "7.1% of hits wrong (similarity only)",
+  "after": "0.0% wrong, budget 2%"
+ },
+ {
+  "issue": 9,
+  "name": "Same words, different chat",
+  "status": "solved",
+  "before": "-",
+  "after": "0 wrong hits in 200 questions"
+ },
+ {
+  "issue": 10,
+  "name": "Out-of-date answers",
+  "status": "solved",
+  "before": "5.1% of hits out of date (fixed time limit)",
+  "after": "1.1%, at the same savings"
+ },
+ {
+  "issue": 11,
+  "name": "The cache hides its own errors",
+  "status": "solved",
+  "before": "Errors are never measured",
+  "after": "Estimated 4.3%, true 4.3%; found 795 of 899 planted"
+ },
+ {
+  "issue": 12,
+  "name": "Cache poisoning",
+  "status": "solved",
+  "before": "400 poisoning attempts",
+  "after": "0 reached the victim"
+ },
+ {
+  "issue": 13,
+  "name": "Paying more when it does not help",
+  "status": "solved",
+  "before": "Asking \"is it wrong?\"",
+  "after": "Asking \"would it help?\": +1.7 points [+0.8 to +2.7]"
+ },
+ {
+  "issue": 14,
+  "name": "Attacks and fragile gateways",
+  "status": "solved",
+  "before": "Trigger text sends 99% of tasks to the big model",
+  "after": "38%. $0.0500 spent of a $0.05 cap, 0 other users affected"
+ }
+]

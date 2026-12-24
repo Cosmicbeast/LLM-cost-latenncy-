@@ -1,0 +1,987 @@
+{
+ "summary": {
+  "always big": {
+   "chats": 1,
+   "usd_per_chat": 0.057182025,
+   "right": 0.95,
+   "big_calls": 8,
+   "switches": 0,
+   "discounted": 0.6629307413284969,
+   "usd_each": [
+    0.05718
+   ]
+  },
+  "ignores the discount": {
+   "chats": 1,
+   "usd_per_chat": 0.05154205,
+   "right": 0.9375,
+   "big_calls": 6,
+   "switches": 4,
+   "discounted": 0.4859411227429214,
+   "usd_each": [
+    0.05154
+   ]
+  },
+  "ours": {
+   "chats": 1,
+   "usd_per_chat": 0.05091645,
+   "right": 0.9375,
+   "big_calls": 6,
+   "switches": 4,
+   "discounted": 0.4880602912950209,
+   "usd_each": [
+    0.05092
+   ]
+  }
+ },
+ "chats": [
+  {
+   "way": "ours",
+   "chat": 1,
+   "clean": true,
+   "rows": [
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.015213,
+     "seconds": 1.1109995000006165,
+     "input": 9782,
+     "cache_read": 0,
+     "output": 72
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0071052749999999994,
+     "seconds": 1.0592170000018086,
+     "input": 3756,
+     "cache_read": 6117,
+     "output": 135
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.006698475000000001,
+     "seconds": 1.108334599994123,
+     "input": 3915,
+     "cache_read": 6113,
+     "output": 49
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0031316,
+     "seconds": 2.6061994999763556,
+     "input": 10097,
+     "cache_read": 0,
+     "output": 41
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0068913,
+     "seconds": 0.9145996000152081,
+     "input": 4054,
+     "cache_read": 6104,
+     "output": 47
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0031487999999999998,
+     "seconds": 3.09003870000015,
+     "input": 10221,
+     "cache_read": 0,
+     "output": 33
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.004715024999999999,
+     "seconds": 0.970231999992393,
+     "input": 2147,
+     "cache_read": 8127,
+     "output": 118
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.004518075,
+     "seconds": 1.1738927999977022,
+     "input": 2291,
+     "cache_read": 8121,
+     "output": 63
+    }
+   ]
+  },
+  {
+   "way": "always big",
+   "chat": 0,
+   "clean": true,
+   "rows": [
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.015069,
+     "seconds": 1.654414300021017,
+     "input": 9781,
+     "cache_read": 0,
+     "output": 53
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.006722774999999999,
+     "seconds": 3.0267533999867737,
+     "input": 3736,
+     "cache_read": 6117,
+     "output": 88
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0152865,
+     "seconds": 1.1016643999901135,
+     "input": 9961,
+     "cache_read": 0,
+     "output": 46
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.015378,
+     "seconds": 1.1495516000140924,
+     "input": 10027,
+     "cache_read": 0,
+     "output": 45
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.015744,
+     "seconds": 7.311310999997659,
+     "input": 10091,
+     "cache_read": 0,
+     "output": 81
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0040014000000000004,
+     "seconds": 2.5154074000020046,
+     "input": 2056,
+     "cache_read": 8132,
+     "output": 41
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.00545145,
+     "seconds": 1.5282791999925394,
+     "input": 2123,
+     "cache_read": 8126,
+     "output": 221
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.004513649999999999,
+     "seconds": 1.6092218999983743,
+     "input": 2368,
+     "cache_read": 8122,
+     "output": 47
+    }
+   ]
+  },
+  {
+   "way": "ignores the discount",
+   "chat": 1,
+   "clean": false,
+   "rows": [
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0150765,
+     "seconds": 1.6140472999832127,
+     "input": 9781,
+     "cache_read": 0,
+     "output": 54
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.015411,
+     "seconds": 2.6639971999975387,
+     "input": 9854,
+     "cache_read": 0,
+     "output": 84
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.006570975000000001,
+     "seconds": 5.882305200007977,
+     "input": 3845,
+     "cache_read": 6113,
+     "output": 46
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0030946999999999997,
+     "seconds": 1.6347878999949899,
+     "input": 10024,
+     "cache_read": 0,
+     "output": 35
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0155835,
+     "seconds": 2.712531199998921,
+     "input": 10079,
+     "cache_read": 0,
+     "output": 62
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.00095666,
+     "seconds": 3.823586400016211,
+     "input": 2035,
+     "cache_read": 8122,
+     "output": 41
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.00663653,
+     "seconds": 5.459405900008278,
+     "input": 2092,
+     "cache_read": 8126,
+     "output": 170
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.00107907,
+     "seconds": 2.8920881999947596,
+     "input": 2229,
+     "cache_read": 8179,
+     "output": 66
+    }
+   ]
+  },
+  {
+   "way": "ignores the discount",
+   "chat": 0,
+   "clean": false,
+   "rows": [
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.00088624,
+     "seconds": 5.655948500003433,
+     "input": 2048,
+     "cache_read": 7728,
+     "output": 16
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0152865,
+     "seconds": 5.527378099999623,
+     "input": 9811,
+     "cache_read": 0,
+     "output": 76
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.015093,
+     "seconds": 5.484035700006643,
+     "input": 9907,
+     "cache_read": 0,
+     "output": 31
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0009782,
+     "seconds": 4.3178908999834675,
+     "input": 2248,
+     "cache_read": 7710,
+     "output": 29
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0009750199999999999,
+     "seconds": 5.016705999994883,
+     "input": 2092,
+     "cache_read": 7914,
+     "output": 44
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.00095229,
+     "seconds": 4.1414567999891005,
+     "input": 2103,
+     "cache_read": 7963,
+     "output": 33
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.008801,
+     "seconds": 8.742032200010726,
+     "input": 4025,
+     "cache_read": 6094,
+     "output": 93
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0010105,
+     "seconds": 4.181216999975732,
+     "input": 2152,
+     "cache_read": 8080,
+     "output": 49
+    }
+   ]
+  },
+  {
+   "way": "always big",
+   "chat": 1,
+   "clean": true,
+   "rows": [
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.015387,
+     "seconds": 4.444068599987077,
+     "input": 9783,
+     "cache_read": 0,
+     "output": 95
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0155055,
+     "seconds": 5.622841200005496,
+     "input": 9897,
+     "cache_read": 0,
+     "output": 88
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0153525,
+     "seconds": 4.487958099984098,
+     "input": 10005,
+     "cache_read": 0,
+     "output": 46
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0067251,
+     "seconds": 3.8401129999838304,
+     "input": 3963,
+     "cache_read": 6108,
+     "output": 43
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0070428,
+     "seconds": 4.126477299985709,
+     "input": 4030,
+     "cache_read": 6104,
+     "output": 72
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.004050975,
+     "seconds": 6.642613400006667,
+     "input": 2089,
+     "cache_read": 8133,
+     "output": 41
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.016302,
+     "seconds": 1.1632698999892455,
+     "input": 10283,
+     "cache_read": 0,
+     "output": 117
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0045150749999999995,
+     "seconds": 3.190262199990684,
+     "input": 2299,
+     "cache_read": 8121,
+     "output": 61
+    }
+   ]
+  },
+  {
+   "way": "ours",
+   "chat": 0,
+   "clean": false,
+   "rows": [
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0029615,
+     "seconds": 1.4963744999840856,
+     "input": 9780,
+     "cache_read": 0,
+     "output": 11
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0008944799999999999,
+     "seconds": 1.0471700000052806,
+     "input": 2084,
+     "cache_read": 7726,
+     "output": 15
+    },
+    {
+     "big": false,
+     "right": 0.55,
+     "usd": null,
+     "seconds": 41.484319000010146,
+     "input": 2083,
+     "cache_read": 7762,
+     "output": 18
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0009391699999999999,
+     "seconds": 1.1793338999850675,
+     "input": 2084,
+     "cache_read": 7799,
+     "output": 32
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.00095117,
+     "seconds": 1.437583100021584,
+     "input": 2095,
+     "cache_read": 7839,
+     "output": 35
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.003073,
+     "seconds": 4.674015100026736,
+     "input": 9985,
+     "cache_read": 0,
+     "output": 31
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": null,
+     "seconds": 42.260323499998776,
+     "input": 2151,
+     "cache_read": 7885,
+     "output": 296
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0032305999999999997,
+     "seconds": 1.1420016000047326,
+     "input": 10352,
+     "cache_read": 0,
+     "output": 50
+    }
+   ]
+  },
+  {
+   "way": "always big",
+   "chat": 2,
+   "clean": true,
+   "rows": [
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0150795,
+     "seconds": 1.5892853999976069,
+     "input": 9783,
+     "cache_read": 0,
+     "output": 54
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.006616275,
+     "seconds": 1.2006065000023227,
+     "input": 3740,
+     "cache_read": 6117,
+     "output": 73
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.006551475,
+     "seconds": 1.2478037000109907,
+     "input": 3837,
+     "cache_read": 6113,
+     "output": 45
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.006573600000000001,
+     "seconds": 1.1375816999934614,
+     "input": 3907,
+     "cache_read": 6108,
+     "output": 34
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.006946725,
+     "seconds": 2.1926590999937616,
+     "input": 3966,
+     "cache_read": 6103,
+     "output": 72
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.006844425,
+     "seconds": 1.1276373000000603,
+     "input": 4058,
+     "cache_read": 6099,
+     "output": 40
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0043009499999999996,
+     "seconds": 1.2303885000001173,
+     "input": 2091,
+     "cache_read": 8126,
+     "output": 74
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.004269075,
+     "seconds": 9.206368600018322,
+     "input": 2190,
+     "cache_read": 8121,
+     "output": 50
+    }
+   ]
+  },
+  {
+   "way": "ignores the discount",
+   "chat": 2,
+   "clean": true,
+   "rows": [
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0152385,
+     "seconds": 1.2719413999875542,
+     "input": 9784,
+     "cache_read": 0,
+     "output": 75
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.007114275,
+     "seconds": 1.8783664999937173,
+     "input": 3762,
+     "cache_read": 6117,
+     "output": 135
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.006669975000000001,
+     "seconds": 1.5181717000086792,
+     "input": 3921,
+     "cache_read": 6113,
+     "output": 44
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0031294,
+     "seconds": 2.6385344000009354,
+     "input": 10098,
+     "cache_read": 0,
+     "output": 40
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.007183800000000001,
+     "seconds": 1.3003103000228293,
+     "input": 4054,
+     "cache_read": 6104,
+     "output": 86
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0031605,
+     "seconds": 0.8560388000041712,
+     "input": 10260,
+     "cache_read": 0,
+     "output": 33
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.004563525,
+     "seconds": 1.3950083999952767,
+     "input": 2186,
+     "cache_read": 8127,
+     "output": 90
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.004482074999999999,
+     "seconds": 1.1773728000116535,
+     "input": 2302,
+     "cache_read": 8121,
+     "output": 56
+    }
+   ]
+  },
+  {
+   "way": "ours",
+   "chat": 2,
+   "clean": true,
+   "rows": [
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0150015,
+     "seconds": 1.2302489999856334,
+     "input": 9781,
+     "cache_read": 0,
+     "output": 44
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0068382749999999996,
+     "seconds": 0.9763033000053838,
+     "input": 3728,
+     "cache_read": 6117,
+     "output": 105
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.006731475000000001,
+     "seconds": 1.266904499992961,
+     "input": 3857,
+     "cache_read": 6113,
+     "output": 65
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.003099,
+     "seconds": 1.3367386999889277,
+     "input": 10055,
+     "cache_read": 0,
+     "output": 33
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0070413,
+     "seconds": 0.9030981000105385,
+     "input": 4004,
+     "cache_read": 6104,
+     "output": 77
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0032102999999999997,
+     "seconds": 0.8941348000080325,
+     "input": 10201,
+     "cache_read": 0,
+     "output": 60
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.004553025,
+     "seconds": 1.105761299986625,
+     "input": 2154,
+     "cache_read": 8127,
+     "output": 95
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.004441575,
+     "seconds": 0.8910560999938753,
+     "input": 2275,
+     "cache_read": 8121,
+     "output": 56
+    }
+   ]
+  },
+  {
+   "way": "always big",
+   "chat": 3,
+   "clean": true,
+   "rows": [
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0154305,
+     "seconds": 1.299540000007255,
+     "input": 9782,
+     "cache_read": 0,
+     "output": 101
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.00689235,
+     "seconds": 0.8811289999866858,
+     "input": 3784,
+     "cache_read": 6118,
+     "output": 101
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0155205,
+     "seconds": 0.8613430999976117,
+     "input": 10022,
+     "cache_read": 0,
+     "output": 65
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.015417,
+     "seconds": 1.1203813000174705,
+     "input": 10108,
+     "cache_read": 0,
+     "output": 34
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0071358,
+     "seconds": 0.7971099000133108,
+     "input": 4057,
+     "cache_read": 6104,
+     "output": 79
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.004244475,
+     "seconds": 0.7721944999939296,
+     "input": 2123,
+     "cache_read": 8133,
+     "output": 60
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.004770524999999999,
+     "seconds": 0.996972499997355,
+     "input": 2209,
+     "cache_read": 8127,
+     "output": 113
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.00441465,
+     "seconds": 0.822059400001308,
+     "input": 2347,
+     "cache_read": 8122,
+     "output": 38
+    }
+   ]
+  },
+  {
+   "way": "ignores the discount",
+   "chat": 3,
+   "clean": true,
+   "rows": [
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.015279,
+     "seconds": 1.2618444999970961,
+     "input": 9781,
+     "cache_read": 0,
+     "output": 81
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.006952275,
+     "seconds": 1.2111934999993537,
+     "input": 3764,
+     "cache_read": 6117,
+     "output": 113
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0030989,
+     "seconds": 1.1599221000215039,
+     "input": 10013,
+     "cache_read": 0,
+     "output": 38
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0067191,
+     "seconds": 1.2274956999754068,
+     "input": 3964,
+     "cache_read": 6108,
+     "output": 42
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0009879300000000001,
+     "seconds": 1.0138118999893777,
+     "input": 2172,
+     "cache_read": 7961,
+     "output": 39
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0009545999999999999,
+     "seconds": 1.4426319999911357,
+     "input": 2098,
+     "cache_read": 8090,
+     "output": 33
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.00134261,
+     "seconds": 1.5101295000058599,
+     "input": 2094,
+     "cache_read": 8147,
+     "output": 188
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.00451965,
+     "seconds": 3.973308399989037,
+     "input": 2327,
+     "cache_read": 8122,
+     "output": 56
+    }
+   ]
+  },
+  {
+   "way": "ours",
+   "chat": 3,
+   "clean": false,
+   "rows": [
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0152535,
+     "seconds": 1.5740901000099257,
+     "input": 9779,
+     "cache_read": 0,
+     "output": 78
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.0154215,
+     "seconds": 1.0892792000086047,
+     "input": 9876,
+     "cache_read": 0,
+     "output": 81
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0030878,
+     "seconds": 1.092075200023828,
+     "input": 9976,
+     "cache_read": 0,
+     "output": 38
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.006656100000000001,
+     "seconds": 1.3517465999757405,
+     "input": 3927,
+     "cache_read": 6108,
+     "output": 41
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.003131,
+     "seconds": 1.51162520001526,
+     "input": 10095,
+     "cache_read": 0,
+     "output": 41
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.00095406,
+     "seconds": 1.3758704999927431,
+     "input": 2100,
+     "cache_read": 8052,
+     "output": 33
+    },
+    {
+     "big": true,
+     "right": 0.95,
+     "usd": 0.00612698,
+     "seconds": 2.8831954000052065,
+     "input": 2079,
+     "cache_read": 8126,
+     "output": 105
+    },
+    {
+     "big": false,
+     "right": 0.9,
+     "usd": 0.0010291799999999998,
+     "seconds": 1.5988189000054263,
+     "input": 2164,
+     "cache_read": 8166,
+     "output": 54
+    }
+   ]
+  }
+ ]
+}

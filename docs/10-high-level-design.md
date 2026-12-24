@@ -72,7 +72,7 @@ loss = money_factor * (money for the rest of the task + switch cost)
 | money | Expected tokens times the provider's price | Settings + session history |
 | switch cost | The history billed at full price instead of the discounted price | Sessions |
 | `P(wrong)` | Chance that this option fails this task | Estimator, corrected by Learn |
-| `V` | What a correct answer is worth in dollars | Set by the lab so quality stays within 1 point |
+| `V` | What a correct answer is worth: a multiple of the big model's price for the same work | Set by the lab so quality stays within 1 point |
 | `w` | What a second of waiting costs | Settings |
 | money_factor | Rises when spending runs ahead of the budget | Budget pacer |
 

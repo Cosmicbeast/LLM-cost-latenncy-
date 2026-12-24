@@ -1,25 +1,36 @@
-# Gateway settings. Any OpenAI-compatible backend works: Gemini, vLLM, Ollama and others.
+# Proxy settings. Any OpenAI-compatible provider works: Gemini, OpenRouter, OmniRoute, Ollama and others.
 
 [server]
 host = "127.0.0.1"          # any other address needs the GATEWAY_KEY environment variable
 port = 8080
 log = "logs/decisions.jsonl" # one line per request, never the prompt or the answer
 
-[backend]
+# --- Providers: one key each, from your own account. A provider without its key is switched off. ---
+
+[providers.gemini]
 base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
 api_key_env = "GEMINI_API_KEY"
 timeout_s = 600
 max_concurrent = 8          # calls in flight at once
 max_waiting = 100           # beyond this, callers get a 429 instead of a long queue
+day_starts_utc = 8          # hour when free daily calls start again (midnight in California, winter time)
 
-[cache]
-path = "logs/cache.sqlite"
-embedder = "BAAI/bge-small-en-v1.5"  # set to "" for exact matches only
-threshold = 0.99            # tested in phase2/
-ttl_hours = 24
+[providers.openrouter]
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+max_concurrent = 4
 
-# The model name callers use. Prices are paid-tier USD per 1M tokens, checked 2026-12-24.
+# OmniRoute runs on your computer and reaches many providers through one address.
+# Install it, connect providers with your own accounts, then remove the # signs and add a model below.
+# [providers.omniroute]
+# base_url = "http://127.0.0.1:20128/v1"
+# api_key_env = "OMNIROUTE_API_KEY"
+
+# --- Models: the names callers use. Prices are paid-tier USD per 1M tokens, checked 2026-12-24. ---
+
 [models."gemini-helium"]
+provider = "gemini"
+calls_per_day = 20          # free tier, reported by Gemini on 2026-12-24. Remove this line on a paid plan
 context_window = 1048576
 effort = "low"              # used when the caller does not ask for an effort level
 # "Before" cost: high effort wrote 2.50x the tokens of low effort in Phase 0
@@ -28,5 +39,59 @@ output_ratio_before = 2.50
 prices = { input = 1.50, cache_read = 0.075, output = 7.50 }
 
 [models."gemini-3.5-flash-lite"]
+provider = "gemini"
 context_window = 1048576
 prices = { input = 0.30, cache_read = 0.03, output = 2.50 }
+
+[models."glm-free"]
+provider = "openrouter"
+id = "z-ai/glm-5.3:free"    # the provider's own name for it
+context_window = 1048576
+prices = { input = 0.0, cache_read = 0.0, output = 0.0 }
+
+# --- Smart routing: used when a caller asks for the model "auto". ---
+
+[auto]
+baseline = "gemini-helium"  # what "before" is compared with
+worth = 10.0                # a correct answer is worth this many times the big model's price (lab/README.md)
+per_second_usd = 0.0        # what a second of waiting costs you
+expected_calls = 6          # typical calls per conversation
+answer_tokens = 500         # typical answer length
+# target_usd = 0.01         # average spending per request to steer towards
+# `head` says which trained estimate stands for the model until it has feedback of its own.
+options = [
+  { model = "gemini-3.5-flash-lite", effort = "minimal", head = "gpt-4.1-mini" },
+  { model = "gemini-helium", effort = "low", head = "claude-3.7-sonnet" },
+  { model = "glm-free", backup = true },  # only when the others fail
+]
+
+# --- Safety ---
+
+[limits]                    # per caller; dollars at the prices above, also on a free tier
+daily_usd = 5.00
+session_usd = 1.00
+growth_tokens = 200000      # largest step a conversation may grow by
+same_call = 5               # same tool call with the same result, in a row
+
+# Give each app or person a key and limits of their own:
+# [callers.my-agent]
+# key_env = "MY_AGENT_KEY"
+# daily_usd = 0.20
+
+[backups]                   # a second call when a provider is far slower than usual
+share = 0.05                # at most this share of requests
+least_wait_s = 1.0
+
+[sessions]
+prefix_ttl_s = 300          # how long a provider keeps the prefix discount
+wait_s = 10                 # wait at most this long for a rate limit, if switching would lose a long prefix
+
+[reuse]
+max_risk = 0.02             # highest accepted chance that a reused answer is wrong
+audit = 0.05                # share of reusable answers that are checked against the model instead
+
+[cache]
+path = "logs/cache.sqlite"
+embedder = "BAAI/bge-small-en-v1.5"  # set to "" for exact matches only
+threshold = 0.99            # tested in phase2/
+ttl_hours = 720             # upper limit; [reuse] usually stops much earlier

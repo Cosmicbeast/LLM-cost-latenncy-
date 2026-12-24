@@ -30,9 +30,10 @@ def run_gateway(port: int, backend_port: int, folder: str) -> None:
     from server import HERE, Gateway, build_app, load_config, open_cache
 
     config = load_config(HERE / "gateway.toml")
-    config["backend"].update(base_url=f"http://127.0.0.1:{backend_port}/v1", max_concurrent=1000, max_waiting=1000)
+    config["providers"]["gemini"].update(base_url=f"http://127.0.0.1:{backend_port}/v1", max_concurrent=1000, max_waiting=1000)
+    config["limits"] = {"daily_usd": 1e9, "session_usd": 1e9}
     config["server"]["log"], config["cache"]["path"] = f"{folder}/log.jsonl", f"{folder}/cache.sqlite"
-    uvicorn.run(build_app(Gateway(config, open_cache(config["cache"]))), host="127.0.0.1", port=port, log_level="error")
+    uvicorn.run(build_app(Gateway(config, open_cache(config["cache"]), {"GEMINI_API_KEY": "none"})), host="127.0.0.1", port=port, log_level="error")
 
 
 def free_port() -> int:

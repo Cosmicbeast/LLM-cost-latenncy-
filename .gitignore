@@ -224,7 +224,10 @@ __marimo__/
 
 # Downloaded test data (phase2/fetch_stream.py) and saved caches
 phase2/data/
-*.sqlite
+*.sqlite*
 
 # Gateway log and cache
 gateway/logs/
+
+# Recorded agent runs (lab/fetch.py)
+lab/data/

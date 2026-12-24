@@ -2,7 +2,7 @@
 
 In-depth design notes for the **LLM Cost & Latency Optimizer**. The top-level README gives the overview; these files go deeper on each part.
 
-> **Status:** planning. Everything here is a design or a hypothesis to test. Numbers in worked examples are illustrative, not measured.
+> **Status:** files 10 and 11 describe what is built, and win where they disagree with older files. Files 01 to 08 are the original plan; numbers in their worked examples are illustrative.
 
 | File | Topic |
 |---|---|
@@ -14,6 +14,10 @@ In-depth design notes for the **LLM Cost & Latency Optimizer**. The top-level RE
 | [06-evaluation.md](06-evaluation.md) | Protocol, metrics, statistics, ablations, reporting |
 | [07-research-notes.md](07-research-notes.md) | Annotated reading list and how each paper informs the design |
 | [08-roadmap.md](08-roadmap.md) | Phases, deliverables, exit criteria, risks |
+| [09-architecture-v2-draft.md](09-architecture-v2-draft.md) | Research for the current architecture: the 14 issues and who solved what |
+| [10-high-level-design.md](10-high-level-design.md) | **Current design (HLD):** the web proxy, its parts and rules |
+| [11-stories.md](11-stories.md) | **Current design (LLD):** ten stories with pass marks |
+| [12-check-and-results.md](12-check-and-results.md) | How to check the router, how each issue was solved, benchmark results |
 
 The `detail*.md` files are earlier notes and drafts. Where they disagree with the numbered files, the numbered files are correct.
 

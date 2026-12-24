@@ -1,35 +1,19 @@
 """The real gateway over real sockets, in front of a pretend model. Nothing is downloaded or billed."""
 
 import json
-import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
 import httpx2
 import numpy as np
 import pytest
-import uvicorn
 
 from cache import Cache
 from costs import Totals, cost, count_tokens
-from fake_backend import USAGE, FakeBackend
+from fake_backend import USAGE, FakeBackend, Running
 from server import HERE, Gateway, build_app, load_config
 
 URL = "/v1/chat/completions"
-
-
-class Running:
-    def __init__(self, app):
-        self.server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=0, log_level="critical"))
-        self.thread = threading.Thread(target=self.server.run, daemon=True)
-        self.thread.start()
-        while not self.server.started:
-            time.sleep(0.005)
-        self.port = self.server.servers[0].sockets[0].getsockname()[1]
-
-    def stop(self):
-        self.server.should_exit = True
-        self.thread.join(5)
 
 
 class Setup:
@@ -38,9 +22,10 @@ class Setup:
         self.fake = Running(self.model.app)
         config = load_config(HERE / "gateway.toml")
         config["server"]["log"] = str(folder / "log.jsonl")
-        config["backend"].update(base_url=f"http://127.0.0.1:{self.fake.port}/v1/", **backend)
+        config["providers"]["gemini"].update(base_url=f"http://127.0.0.1:{self.fake.port}/v1/", **backend)
+        config["reuse"]["audit"] = 0.0  # audits are random; they have their own tests
         self.cache = Cache(embed=embed, threshold=0.99)
-        self.gateway = Gateway(config, self.cache, api_key="backend-key", gateway_key=gateway_key)
+        self.gateway = Gateway(config, self.cache, {"GEMINI_API_KEY": "backend-key"}, gateway_key=gateway_key)
         self.front = Running(build_app(self.gateway))
         self.client = httpx2.Client(base_url=f"http://127.0.0.1:{self.front.port}", timeout=10)
         self.log = folder / "log.jsonl"
@@ -218,9 +203,15 @@ def test_backend_error_passes_through_once(start):
     assert s.ask().status_code == 200
 
 
+def test_errors_wrapped_in_a_list_are_unwrapped(start):
+    s = start()
+    s.model.wrap_errors, s.model.failures = True, [(503, {})]
+    assert s.ask().json()["error"]["message"] == "fake failure"
+
+
 def test_unreachable_backend(start):
     s = start()
-    s.gateway.url = "http://127.0.0.1:1/v1/chat/completions"
+    s.gateway.providers["gemini"].url = "http://127.0.0.1:1/v1/chat/completions"
     assert s.ask().status_code == 502
 
 
@@ -251,6 +242,8 @@ def test_limits_calls_in_flight(start):
     (b"{", {}, 400), (b"[]", {}, 400), (b'{"model":"gemini-helium","messages":["x"]}', {}, 400),
     (b'{"model":"nope","messages":[{"role":"user","content":"x"}]}', {}, 404),
     (b'{"model":["x"],"messages":[{"role":"user","content":"x"}]}', {}, 404),
+    (b'{"model":"gemini-helium","messages":[{"role":"user","content":5}]}', {}, 400),
+    (b'{"model":"gemini-helium","messages":[{"role":"assistant","tool_calls":[{"function":"x"}]}]}', {}, 400),
     (b"{}", {"content-type": "text/plain"}, 415), (b"{}", {"host": "evil.example"}, 400),
 ])
 def test_bad_requests_never_reach_the_model(start, content, headers, status):

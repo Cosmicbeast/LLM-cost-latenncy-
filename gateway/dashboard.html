@@ -65,7 +65,7 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 <header><div><h1 id="headline">Loading…</h1><p id="basis"></p></div></header>
 <main>
   <h2>Before and after</h2>
-  <p>Before is an estimate: high effort and no cache. After is what the calls really used, at paid prices.</p>
+  <p>Before is an estimate: high effort, no cache, and the big model where you asked for auto. After is what the calls really used, at paid prices.</p>
   <div class="swap" id="swap"></div>
   <table><thead><tr><th>Where the saving comes from</th><th>Saved</th></tr></thead><tbody id="saved"></tbody></table>
   <h2>How requests were answered</h2>
@@ -97,7 +97,7 @@ td:not(:first-child),th:not(:first-child){text-align:right}
       + (d.unknown_cost ? ` ${d.unknown_cost} with unknown cost, left out of the totals.` : '');
     $('swap').replaceChildren(card('', 'Before', usd(d.before_usd), 'estimate'), card('new', 'After', usd(d.after_usd), 'actual tokens'),
       card('cut', 'Saved', usd(saved), share));
-    $('saved').replaceChildren(row('Lower effort', usd(d.saved.effort ?? 0)), row('Cache', usd(d.saved.cache ?? 0)));
+    $('saved').replaceChildren(row('Lower effort', usd(d.saved.effort ?? 0)), row('Choosing the model (auto)', usd(d.saved.routing ?? 0)), row('Cache', usd(d.saved.cache ?? 0)));
     $('paths').replaceChildren(...Object.keys(names).filter(k => d.requests[k]).map(k => row(names[k], d.requests[k], took(d.median_s[k]))));
     $('recent').replaceChildren(...d.recent.map(r => row(new Date(r.at).toLocaleTimeString(), r.model, names[r.path], took(r.total_s), usd(r.before_usd), usd(r.cost_usd))));
   }
