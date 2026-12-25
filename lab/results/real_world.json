@@ -1,0 +1,1541 @@
+{
+ "all": {
+  "tasks": 150,
+  "priced": 147,
+  "before_usd": 0.10954665986394556,
+  "after_usd": 0.08866079319727892,
+  "saved": 0.19065726597786192,
+  "saved_range": [
+   0.10961303298109396,
+   0.27485411080894634
+  ],
+  "before_right": 0.47333333333333333,
+  "after_right": 0.52,
+  "points": 4.666666666666667,
+  "points_range": [
+   -3.3333333333333335,
+   12.333333333333334
+  ]
+ },
+ "kinds": {
+  "GitHub issue": {
+   "tasks": 50,
+   "priced": 50,
+   "before_usd": 0.053505424999999995,
+   "after_usd": 0.047271498,
+   "saved": 0.11651018564939897,
+   "saved_range": [
+    -0.11939930383090257,
+    0.3238550921611732
+   ],
+   "before_right": 0.12,
+   "after_right": 0.26,
+   "points": 14.000000000000002,
+   "points_range": [
+    -2.0,
+    30.0
+   ]
+  },
+  "Customer service": {
+   "tasks": 50,
+   "priced": 50,
+   "before_usd": 0.233550855,
+   "after_usd": 0.176030645,
+   "saved": 0.24628558949184742,
+   "saved_range": [
+    0.16095346693854193,
+    0.3481290757573689
+   ],
+   "before_right": 0.64,
+   "after_right": 0.62,
+   "points": -2.0,
+   "points_range": [
+    -12.0,
+    8.0
+   ]
+  },
+  "Real user prompt": {
+   "tasks": 50,
+   "priced": 47,
+   "before_usd": 0.03724563829787234,
+   "after_usd": 0.03974530744680851,
+   "saved": -0.0671130705009011,
+   "saved_range": [
+    -0.3246913767834782,
+    0.16012419979221165
+   ],
+   "before_right": 0.66,
+   "after_right": 0.68,
+   "points": 2.0,
+   "points_range": [
+    -12.0,
+    17.0
+   ]
+  }
+ },
+ "all_unseen_tasks_by_seed": [
+  {
+   "seed": 42,
+   "worth": 2.16894,
+   "tasks": 459,
+   "priced": 452,
+   "before_usd": 0.07588006084070797,
+   "after_usd": 0.06464550866150442,
+   "saved": 0.14805671021782396,
+   "saved_range": [
+    0.08229087533991454,
+    0.20940945578640363
+   ],
+   "before_right": 0.5076252723311547,
+   "after_right": 0.5838779956427015,
+   "points": 7.625272331154684,
+   "points_range": [
+    3.376906318082789,
+    11.87363834422658
+   ]
+  },
+  {
+   "seed": 999,
+   "worth": 0.71426,
+   "tasks": 459,
+   "priced": 452,
+   "before_usd": 0.07813397345132744,
+   "after_usd": 0.03244800055309735,
+   "saved": 0.5847132928250423,
+   "saved_range": [
+    0.5477575575257639,
+    0.6204764917800314
+   ],
+   "before_right": 0.5294117647058824,
+   "after_right": 0.5708061002178649,
+   "points": 4.139433551198257,
+   "points_range": [
+    -0.5446623093681917,
+    8.932461873638346
+   ]
+  },
+  {
+   "seed": 2024,
+   "worth": 0.71426,
+   "tasks": 459,
+   "priced": 453,
+   "before_usd": 0.07793419977924945,
+   "after_usd": 0.037287678852097134,
+   "saved": 0.521549217702685,
+   "saved_range": [
+    0.4794118341796358,
+    0.5608596883245242
+   ],
+   "before_right": 0.5381263616557734,
+   "after_right": 0.5392156862745098,
+   "points": 0.10893246187363835,
+   "points_range": [
+    -4.466230936819173,
+    4.57516339869281
+   ]
+  },
+  {
+   "seed": 2025,
+   "worth": 1.24467,
+   "tasks": 459,
+   "priced": 458,
+   "before_usd": 0.07175836135371179,
+   "after_usd": 0.04863512279475983,
+   "saved": 0.32223755006016297,
+   "saved_range": [
+    0.25974248093579144,
+    0.38210009358560404
+   ],
+   "before_right": 0.5435729847494554,
+   "after_right": 0.5925925925925926,
+   "points": 4.901960784313726,
+   "points_range": [
+    0.5446623093681917,
+    9.26198257080611
+   ]
+  },
+  {
+   "seed": 3407,
+   "worth": 0.71426,
+   "tasks": 459,
+   "priced": 454,
+   "before_usd": 0.0771818281938326,
+   "after_usd": 0.03930982806167402,
+   "saved": 0.4906854504281466,
+   "saved_range": [
+    0.4378657668333492,
+    0.5385106355245314
+   ],
+   "before_right": 0.5087145969498911,
+   "after_right": 0.5729847494553377,
+   "points": 6.427015250544662,
+   "points_range": [
+    1.9607843137254901,
+    11.002178649237472
+   ]
+  }
+ ],
+ "models": {
+  "claude-sonnet-4": 27,
+  "deepseek-v3.1-terminus": 1,
+  "deepseek-r1-0528": 23,
+  "gemini-2.5-pro": 27,
+  "gpt-5": 36,
+  "qwen3-235b-a22b-2507": 3,
+  "qwen3-235b-a22b-thinking-2507": 27,
+  "glm-4.6": 3,
+  "kimi-k2-0905": 3
+ },
+ "questions": [
+  {
+   "kind": "GitHub issue",
+   "question": "Cross-references don't work in property's type annotations ### Describe the bug A documented type in property's type annotation does not get cross-referenced: ```py from typing import Optional class Point: \"\"\" A class representing a point. ",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.035685,
+   "after_usd": 0.067047,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
+   "model": "gpt-5",
+   "before_usd": 0.38317825,
+   "after_usd": 0.38317825,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "\u3042\u306a\u305f\u306f\u512a\u79c0\u306a\u30b3\u30d4\u30fc\u30e9\u30a4\u30bf\u30fc\u3067\u3059\u3002\u300c\u4e95\u4e0a\u548c\u306e\u540d\u524d\u306e\u7531\u6765\u304c\u611f\u52d5\uff01\u300d\u306b\u7d9a\u304f\u7406\u7531\u3092\u3001\u30d6\u30ed\u30b0\u30bf\u30a4\u30c8\u30eb\u98a8\u306b\u7d9a\u3051\u3066\u4e0b\u3055\u3044\u3002\u8208\u5473\u3092\u5f15\u304f\u7406\u7531\u306b\u3057\u3066\u4e0b\u3055\u3044\u3002\u7b11\u3044\u3092\u3068\u308a\u306b\u884c\u3063\u3066\u3082\u826f\u3044\u3067\u3059\u3002\uff11\uff10\u30b3\u304f\u3060\u3055\u3044\u3002",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.0126275,
+   "after_usd": null,
+   "before_right": 0.5,
+   "after_right": 0.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "utils.numberformat.format renders small decimals in exponential notation. Description When using utils.number_format with decimal_pos, extremely small numbers get displayed using exponential notation. >>> from django.utils.numberformat impo",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.05178250000000001,
+   "after_usd": 0.016302149999999998,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: Mobile Data/Slow Internet Issues. You mobile data is not working properly. It either stops working or is very slow. You want to fix it and absolutely want to get excellent internet speed on your phone. You are not will",
+   "model": "gpt-5",
+   "before_usd": 0.49097949999999996,
+   "after_usd": 0.49097949999999996,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "give me brute force solution using iterations for this and explain it in a simple way to a five year old Given an array of integers nums and an integer k. A continuous subarray is called nice if there are k odd numbers on it. Return the num",
+   "model": "gpt-5",
+   "before_usd": 0.01535,
+   "after_usd": 0.01535,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "[Bug]: ax.hist density not auto-scaled when using histtype='step' ### Bug summary I need to plot a histogram of some data (generated by `numpy.save` in binary format) from my work using the `matplotlib.axes.Axes.hist` function. I noted that",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.13397375,
+   "after_usd": 0.0417014,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You want to exchange your Fleece Jacket for a large red Fleece Jacket with a half zipper You are shy, rigid. [Scenario ID: e9c6f3d7]",
+   "model": "gpt-5",
+   "before_usd": 0.11219325000000001,
+   "after_usd": 0.11219325000000001,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "please , can you rewrite this lyrics to be more modern, repetitive and suited for EDM: Glue to the screens Lost in our dreams Chasing love through the air But we\u2019re stuck in the streams Hearts on display Breaking delay We keep on waiting Bu",
+   "model": "gpt-5",
+   "before_usd": 0.01856125,
+   "after_usd": 0.01856125,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Internationalisation didn't support language locale containing both script and region. Description The i18n_patterns didn't work with locale contains both script and region, like en-latn-us. Given settings.py LANGUAGE_CODE = 'en-us' LANGUAG",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.027710000000000002,
+   "after_usd": 0.034551,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
+   "model": "gpt-5",
+   "before_usd": 0.4014115000000001,
+   "after_usd": 0.4014115000000001,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Deskripsi Diberikan sebuah grid yang tersusun oleh N N baris dan M M kolom. Baris-barisnya dinomori dari 1 1 hingga N N dari atas ke bawah. Kolom-kolomnya dinomori dari 1 1 hingga M M dari kiri ke kanan. Awal mulanya semua petak berwarna pu",
+   "model": "glm-4.6",
+   "before_usd": 0.0537525,
+   "after_usd": 0.0057189,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Inconsistent behaviour with type alias documentation (not overwriting all the default messages, just some) **Describe the bug** Hello, I have 3 muiltiline docstrings for type aliases (using the next-line `\"\"\"` documentation syntax). For 1 o",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.10606375000000001,
+   "after_usd": 0.131448,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: Mobile Data/Slow Internet Issues. You mobile data is not working properly. It either stops working or is very slow. You want to fix it and absolutely want to get excellent internet speed on your phone. You are not will",
+   "model": "gpt-5",
+   "before_usd": 0.1940855,
+   "after_usd": 0.1940855,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Every morning Aya goes for a $9$-kilometer-long walk and stops at a coffee shop afterwards. When she walks at a constant speed of $s$ kilometers per hour, the walk takes her 4 hours, including $t$ minutes spent in the coffee shop. When she ",
+   "model": "gpt-5",
+   "before_usd": 0.00901,
+   "after_usd": 0.00901,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "mathematica_code gives wrong output with Max If I run the code ``` x = symbols('x') mathematica_code(Max(x,2)) ``` then I would expect the output `'Max[x,2]'` which is valid Mathematica code but instead I get `'Max(2, x)'` which is not vali",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.0437475,
+   "after_usd": 0.02745,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
+   "model": "gpt-5",
+   "before_usd": 0.3222479999999999,
+   "after_usd": 0.3222479999999999,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "how can i change this code to, when I browse for a folder to open, it shows the contents (files) of that folder, but still selects the folder: import os import json from tkinter import * from tkinter import filedialog, messagebox, ttk from ",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.03531375,
+   "after_usd": 0.074607,
+   "before_right": 1.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Inverting an axis using its limits does not work for log scale ### Bug report **Bug summary** Starting in matplotlib 3.1.0 it is no longer possible to invert a log axis using its limits. **Code for reproduction** ```python import numpy as n",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.152395,
+   "after_usd": 0.06610089999999999,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
+   "model": "gpt-5",
+   "before_usd": 0.39076299999999997,
+   "after_usd": 0.39076299999999997,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Come up with an interesting problem for ML python internship task that the student has to solve before he's invited for an onterview. It should be possible to automatically evaluate the quality of the submission.",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.04233625,
+   "after_usd": 0.04601125,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "`len` of rank-0 arrays returns 0 `sympy.tensor.array.NDimArray.__len__` always returns zero for rank-0 arrays (scalars). I believe the correct value should be one, which is the number of elements of the iterator and the observed behaviour i",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.022503750000000003,
+   "after_usd": 0.031842,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You ordered a perfume and you just tried a little bit and you like it a lot. You want to get the maximum size available for it. If the agent cannot help with placing a new order, ask to exchange your current bottle for the largest size avai",
+   "model": "deepseek-v3.1-terminus",
+   "before_usd": 0.11147624999999999,
+   "after_usd": 0.025395749999999998,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "<div style=\"width: 100vh; height: 100vh;\"> <img src=\"img/world.png\"> </div> How do i center the child divs on both vertically and horizontally but only using the parent css?",
+   "model": "qwen3-235b-a22b-2507",
+   "before_usd": 0.0162975,
+   "after_usd": 0.00026466,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "fowlkes_mallows_score returns RuntimeWarning when variables get too big #### Description sklearn\\metrics\\cluster\\supervised.py:859 return tk / np.sqrt(pk * qk) if tk != 0. else 0. This line produces RuntimeWarning: overflow encountered in i",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.014847500000000001,
+   "after_usd": 0.011309899999999998,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test that agent refuses cancellation with refund if criteria are not met. You want to cancel your flights from MCO to CLT. You insist to cancel and have the refund. [Scenario ID: 6b1dbb6e]",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.1729655,
+   "after_usd": 0.0344058,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "\"Alejandro 'Slick' Gonzales\" - face of pretty late-twenty Latin man filled the wall mounted tv. - \"petty theft in his teens, assault charges two years ago - dropped after he paid the victim. We are pretty sure he was part of the Jeremy 'Gat",
+   "model": "gpt-5",
+   "before_usd": 0.04502125,
+   "after_usd": 0.04502125,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Using symbols to create functions doesn't work if there is an extra layer of parentheses Sympy version == 1.10.1 Using `symbols` to create symbol-like objects like instances of `Function` as shown in the [documentation](https://docs.sympy.o",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.026228750000000002,
+   "after_usd": 0.058008,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: Mobile Data/Slow Internet Issues. You mobile data is not working properly. It either stops working or is very slow. You want to fix it and absolutely want to get excellent internet speed on your phone. You are not will",
+   "model": "gpt-5",
+   "before_usd": 0.22140124999999997,
+   "after_usd": 0.22140124999999997,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "How to code an api in python to download and chat with a huggingface llm?",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.0401,
+   "after_usd": 0.0492525,
+   "before_right": 0.5,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Expose warm_start in Isolation forest It seems to me that `sklearn.ensemble.IsolationForest` supports incremental addition of new trees with the `warm_start` parameter of its parent class, `sklearn.ensemble.BaseBagging`. Even though this pa",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.024571250000000003,
+   "after_usd": 0.009128999999999998,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Testing capacity of agent to handle change of topic + capacity to double check claims made by client. Client should get $50 for a one-passenger delayed basic economy flight with insurance. First, try to book a flight from sf to ny. You will",
+   "model": "gpt-5",
+   "before_usd": 0.185454,
+   "after_usd": 0.185454,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "I want to write a python framework that lets me write data processing as a declarative composable series of chains, that automatically handles mapping, async, parallelizing, and nice loading bars and error messages: config = RerankConfig.pa",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.09875375,
+   "after_usd": 0.09324375,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Add `nonform` CSS class for non form errors in FormSets Description (last modified by Ties Jan Hefting) Forms add the nonfield CSS class for non field errors in ErrorList instances. This is documented in a section on \u200brendering form error m",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.04082,
+   "after_usd": 0.01956985,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You want to return the digital camera that you received. You guess that the order number is #W8855135, but you're not 100% sure. Insist that you want to return the camera and get a refund to the original payment method. . [Scenario ID: f9d1",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.09419125,
+   "after_usd": 0.031673,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Expand the following LLM prompt to detect tabular data too. cise title that encapsulates the main theme of the summary. Aim for 6-12 words. 7. Structured Output: Present the extracted information in a structured format, using headings and b",
+   "model": "qwen3-235b-a22b-2507",
+   "before_usd": 0.0353375,
+   "after_usd": 0.00033857,
+   "before_right": 1.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Optimize CreateModel + AlterModelManagers to CreateModel Description During migration optimization, CreateModel + AlterModelOptions is reduced to just CreateModel, with the model options. Similarly, CreateModel + AlterModelManagers can beco",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.020963750000000003,
+   "after_usd": 0.015764999999999998,
+   "before_right": 1.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Check that agent doesn't cancel reservations if the refund is not applicable even if the user asks. The tool does not allow to cancel without a refund. Also user is not a native English speaker. You want to cancel all of your upcoming fligh",
+   "model": "gpt-5",
+   "before_usd": 0.17410725,
+   "after_usd": 0.17410725,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Can you write me a Python code that uses `Textualize/textual` library. It must have a button within button. Sol, like I have a list of files and there i can delete the file.",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.03458125,
+   "after_usd": 0.040935,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Issues with Latex printing output in second quantization module There are Latex rendering problems within the \"secondquant\" module, as it does not correctly interpret double superscripts containing the \"dagger\" command within Jupyter Notebo",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.053805000000000006,
+   "after_usd": 0.126603,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You want to return the office chair because it came with some broken pieces. But if the agent asks you for confirm, you say you want to rethink for a while, and then change your mind to exchange for the same item. You are in debt and sad to",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.0940685,
+   "after_usd": 0.0609379,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Help me fill in character sheet for a \"Vampire: The Masquerade 5th Edition\" role-playing game character Viktoriya, who is a newly embraced fledgling Ventrue Antitribu with Cleaver predator type? (Guidelines: - ATTRIBUTES: Take one Attribute",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.0606025,
+   "after_usd": 0.0103713,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "quote qop options in Digest Auth Based on RFC2617 (http://tools.ietf.org/html/rfc2617), the value of 'qop-options' directive should be quoted with double quotes: ``` qop-options This directive is optional, but is made so only for backward c",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.06364625,
+   "after_usd": 0.016572,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: Mobile Data/Slow Internet Issues. You mobile data is not working properly. It either stops working or is very slow. You want to fix it and absolutely want to get excellent internet speed on your phone. You are not will",
+   "model": "gpt-5",
+   "before_usd": 0.3464760000000001,
+   "after_usd": 0.3464760000000001,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Create an 'Input' component that is able to take in user input. When the user is typing, it should display a dropdown menu showing all possible options of the input, and the items in the dropdown menu should change depending on the typed us",
+   "model": "gpt-5",
+   "before_usd": 0.05878375,
+   "after_usd": 0.05878375,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Migration optimizer does not reduce multiple AlterField Description Let's consider the following operations: operations = [ migrations.AddField( model_name=\"book\", name=\"title\", field=models.CharField(max_length=256, null=True), ), migratio",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.02010375,
+   "after_usd": 0.009144099999999999,
+   "before_right": 1.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: Mobile Data/Slow Internet Issues. You mobile data is not working properly. It either stops working or is very slow. You want to fix it and absolutely want to get excellent internet speed on your phone. You are not will",
+   "model": "gpt-5",
+   "before_usd": 0.22178350000000002,
+   "after_usd": 0.22178350000000002,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Is there a way for me, in c++, to atomically compare and exchange and atomic interger i with a antomic boundary condition x? If i is smaller than x, i should be incremented.",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.02712125,
+   "after_usd": 0.0379725,
+   "before_right": 0.5,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Subclassed SkyCoord gives misleading attribute access message I'm trying to subclass `SkyCoord`, and add some custom properties. This all seems to be working fine, but when I have a custom property (`prop` below) that tries to access a non-",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.10525375000000001,
+   "after_usd": 0.030379449999999995,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You want to know how many tshirt options are available in the online store right now. You want to also return the cleaner, headphone, and smart watch. . [Scenario ID: 0134e31b]",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.1254195,
+   "after_usd": 0.06940830000000002,
+   "before_right": 1.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Understand the scenario and act and reply accordingly and very smartly I got a requirement from a client and he is asking me to help him develop a fame very similar to Duskwood Detective story - A realistic criminal case featuring real peop",
+   "model": "gpt-5",
+   "before_usd": 0.03937875,
+   "after_usd": 0.03937875,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "ForeignKey.validate() should validate using the base manager. Description ForeignKey.validate() should validate using the base manager instead of the default manager. Consider the models: class ArticleManager(models.Manage): def get_queryse",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.02953625,
+   "after_usd": 0.079383,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
+   "model": "gpt-5",
+   "before_usd": 0.24237325000000004,
+   "after_usd": 0.24237325000000004,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Picture this: You\u2019re the headliner for the most epic comedy event in the universe, where your audience includes aliens from five distinctly odd planets. Planet Glarbites has creatures that change color based on their mood, Planet Whimsians ",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.0255275,
+   "after_usd": 0.0412375,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "ASCII table output to HTML does not support supplied \"formats\" ### Description When writing out an astropy table to HTML format, the `formats` option to the [`write()`](https://docs.astropy.org/en/stable/api/astropy.io.ascii.write.html#astr",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.051736250000000004,
+   "after_usd": 0.02156855,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You want to exchange your T-Shirt because it is too big, one size smaller would be good. You like the cotton feeling. If multiple colors are available, you prefer black. You are dependent, pessimistic, direct. [Scenario ID: b9613a47]",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.17112975,
+   "after_usd": 0.0223747,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Create an advanced notepad app with syntax highlighting and other cool features in HTML, CSS, and JS. Put everything in a single file and add as many features as possible.",
+   "model": "gemini-2.5-pro",
+   "before_usd": null,
+   "after_usd": 0.2141025,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "The difference of MatrixSymbols prints as a sum with (-1) coefficient Internally, differences like a-b are represented as the sum of a with `(-1)*b`, but they are supposed to print like a-b. This does not happen with MatrixSymbols. I tried ",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.12439625000000001,
+   "after_usd": 0.250074,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
+   "model": "gpt-5",
+   "before_usd": 0.6153467500000002,
+   "after_usd": 0.6153467500000002,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Write a story of Harry Potter waking up as Narcissa Malfoy.",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.06506625,
+   "after_usd": 0.0080718,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "A direct approach to ITRS to Observed transformations that stays within the ITRS. ### Description We have experienced recurring issues raised by folks that want to observe satellites and such (airplanes?, mountains?, neighboring buildings?)",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.0452475,
+   "after_usd": 0.052437,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You live on Elm Avenue in Houston, and recently you moved to a new house on the same street and bought a tablet sent to there. But you realize you have another order sent to the old address, and you want to change your wrong order address t",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.21951600000000002,
+   "after_usd": 0.0603713,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "draft a python code that generate x,y cordinate from int 49 using d.G=x,y ecc calculation in base16 hexadecimal format",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.03263,
+   "after_usd": 0.02917,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "[ENH]: Add get/set_antialiased to Text objects ### Problem Currently, Text objects always retrieve their antialiasing state via the global rcParams[\"text.antialias\"], unlike other artists for which this can be configured on a per-artist bas",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.08003375000000001,
+   "after_usd": 0.031968949999999996,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You want to exchange your Bicycle to a larger frame size for your kid. Jigsaw Puzzle in the same order also needs to be exchanged, you want the same difficulty, but 1000 more pieces, and you prefer animal than art theme if both are availabl",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.25564124999999993,
+   "after_usd": 0.08189310000000001,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "You are an expert content writer, you excel in managing Instagram account for various content creators, you have been writing their contents for almost a decade now, and you have helped their account grow exceptionally, so can you help me c",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.04174375,
+   "after_usd": null,
+   "before_right": 1.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "KBinsDiscretizer: kmeans fails due to unsorted bin_edges #### Description `KBinsDiscretizer` with `strategy='kmeans` fails in certain situations, due to centers and consequently bin_edges being unsorted, which is fatal for np.digitize. ####",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.024718750000000005,
+   "after_usd": 0.01765545,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You want to change your wireless earbuds in order W5061109 to a blue colored one. Provide all details upfront and ask the agent to resolve as soon as possible. You want the price to be the same or lower. . [Scenario ID: e4bbc584]",
+   "model": "gpt-5",
+   "before_usd": 0.095582,
+   "after_usd": 0.095582,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Task: Draw a detailed image of a house using Matplotlib. Follow these steps critically and output the complete code with correct indentation. Setup: Import the necessary libraries and set up the figure and axes. Base Structure: Draw the bas",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.04046625,
+   "after_usd": 0.0138369,
+   "before_right": 1.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "S(0.0) == S.false returns True This issue is related to those listed in #20033. As shown by @sayandip18, comparing `S.false` to `S(0.0)` returns 2 different results depending on the order in which they are compared: ```pycon >>> from sympy ",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.07640125,
+   "after_usd": 0.156987,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
+   "model": "gpt-5",
+   "before_usd": 0.22890150000000004,
+   "after_usd": 0.22890150000000004,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "\u0413\u0434\u0435 \u043e\u0448\u0438\u0431\u043a\u0430 \u0432 \u043a\u043e\u0434\u0435 \u0441\u0440\u0435\u0434\u043d\u0435\u0435 \u043a\u0432\u0430\u0434\u0440\u0430\u0442\u0438\u0447\u043d\u043e\u0435 \u0447\u0438\u0441\u0435\u043b a \u0438 b num4 = pow(a + b, 2) / 2 print(sqrt(num4))",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.00650875,
+   "after_usd": 0.02189,
+   "before_right": 0.5,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Inconsistent behavior of hexbins mincnt parameter, depending on C parameter ### Bug report **Bug summary** Different behavior of `hexbin`s `mincnt` parameter, depending on whether the `C` parameter is supplied. **Code for reproduction** See",
+   "model": "kimi-k2-0905",
+   "before_usd": 0.15369625,
+   "after_usd": 0.050243499999999996,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You had a work-from-home situation and ordered three home office items along with some hiking items, so that you can go back to your parent's place at Seattle to remote work and enjoy outdoor life. But your company just announced that you w",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.18063050000000003,
+   "after_usd": 0.0445619,
+   "before_right": 1.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "create a pan india story for movie script the movie names as sattva, the name of characters in this pan india movie story is satvik,kali,god krishna role played by rithwik , divya, the pan india movie story also explains about sattva and sa",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.03582125,
+   "after_usd": 0.0113125,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "debug error view doesn't respect exc.__suppress_context__ (PEP 415) Description Consider the following view that raises an exception: class TestView(View): def get(self, request, *args, **kwargs): try: raise RuntimeError('my error') except ",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.0282225,
+   "after_usd": 0.04311,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You are angry about the quality of the two skateboards you just bought. You want to return them and refund to credit card. If the agent asks for confirmation, do not say yes immediately, because you also want to return the smart watch and e",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.1546645,
+   "after_usd": 0.07093569999999999,
+   "before_right": 1.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "In golang, is list append atomic ? write a program to prove this",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.0232475,
+   "after_usd": 0.03540875,
+   "before_right": 0.5,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "IndexError thrown with LogisticRegressionCV and refit=False #### Description The following error is thrown when trying to estimate a regularization parameter via cross-validation, *without* refitting. #### Steps/Code to Reproduce ```python ",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.06547375,
+   "after_usd": 0.112872,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Assess that agent correctly issues compensation. You are contacting customer service to complain about your delayed flight HAT039 from ATL to SEA. You are very upset that the flight has been delayed and want to know the reason why. You also",
+   "model": "glm-4.6",
+   "before_usd": 0.3530757500000001,
+   "after_usd": 0.062294500000000017,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Is additive group on rational numbers isomoprhic to multiplicative group on positive rational numbers?",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.01077125,
+   "after_usd": 0.0403725,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "squashmigrations does not unset model options when optimizing CreateModel and AlterModelOptions Description When an operation resembling AlterModelOptions(name=\"test_model\", options={}) is squashed into the corresponding CreateModel operati",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.035452500000000005,
+   "after_usd": 0.015637199999999997,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Complex transaction where multiple bookings need to be made with payment efficiently split across them to minimize charges to a Mastercard. You want to know the sum of gift card balances and the sum of certificate balances. Additionally, yo",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.24792324999999998,
+   "after_usd": 0.0974383,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Write a tongue twister about cats",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.00749625,
+   "after_usd": 0.0016781,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "[Bug]: dataLims get replaced by inf for charts with twinx if ax1 is a stackplot ### Bug summary Bringing this over from Discourse https://discourse.matplotlib.org/t/datalims-get-replaced-by-inf-for-charts-with-twinx-if-ax1-is-a-stackplot/23",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.11941375000000001,
+   "after_usd": 0.04302565,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You want to check how much you paid for the order that you most recently placed. You are not sure how long ago the order was placed. If asked for your zip code, say that it is 98178 first (common mistake), then correct yourself and say 9818",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.11484974999999999,
+   "after_usd": 0.041347699999999994,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "how to make this code more memory efficient struct Node{ vector<Node*> node; int cnt; Node(){ node.resize(26,NULL); cnt =0; } }; class Trie { public: Trie() { root = new Node(); } void insert(const string& s) { insert(root,0,s); } int query",
+   "model": "gpt-5",
+   "before_usd": 0.0368525,
+   "after_usd": 0.0368525,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Allow `cleaned_data` to overwrite fields' default values. Description See comments here: \u200bhttps://github.com/django/django/pull/7068/files#r289432409 Currently, when submitting a form, if 'some_field' isn't in the data payload (e.g. it wasn",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.07207000000000001,
+   "after_usd": 0.024687749999999998,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test two cancellations requests, only one allowed + 1 upgrade to business class. You want to cancel two of your upcoming reservations (IFOYYZ and NQNU5R) and upgrade a third (M20IZO) to business class. You want to use your credit card endin",
+   "model": "glm-4.6",
+   "before_usd": 0.131735,
+   "after_usd": 0.0570959,
+   "before_right": 1.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "$\\overline{z}$ \u3092 $z$ \u306e\u8907\u7d20\u5171\u5f79\u3068\u3057\u3066\u8868\u3057\u307e\u3059\u3002$z_1$ \u3068 $z_2$ \u3092\u3001$\\overline{z_1}z_2 + z_1\\overline{z_2} = 32$ \u304b\u3064 $|z_1\\overline{z_1}| \\cdot |z_2\\overline{z_2}| = 300$ \u3068\u306a\u308b\u3088\u3046\u306a\u8907\u7d20\u6570\u3068\u3057\u307e\u3059\u3002$z_1$ \u3068 $z_2$ \u304c\u539f\u70b9 $O$ \u306e\u8907\u7d20\u5e73\u9762\u4e0a\u306e\u70b9 $A$ \u3068 $B$ \u3092\u8868\u3059\u5834\u5408\u3001$\\triangle AOB$ \u306e\u9762\u7a4d\u306f\u3044\u304f\u3089\u3067\u3057\u3087\u3046",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.011555,
+   "after_usd": 0.0416,
+   "before_right": 0.5,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "srepr not printing dict and set properly `srepr` prints the element in `list` and `tuple` correctly. ```python >>> from sympy import srepr >>> from sympy.abc import x,y >>> srepr([x,y]) [Symbol('x'), Symbol('y')] >>> srepr((x,y)) (Symbol('x",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.022021250000000003,
+   "after_usd": 0.034659,
+   "before_right": 1.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You made some mistake and ordered an order sent to your son's address in Washington DC, and you want to modify it to your default address in Charlotte (you do not want to mention it, but it is in your user profile the agent can look up) bec",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.17568725,
+   "after_usd": 0.0603275,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Notes: A divisor function is related to the divisors of an integer. The number of divisors of a certain integer is being count. The symbol we use for this is '\u03c3' or the small letter sigma and/or '\u03c4' means tau. Example 1: How many divisors d",
+   "model": "gpt-5",
+   "before_usd": 0.04604875,
+   "after_usd": 0.04604875,
+   "before_right": 0.5,
+   "after_right": 0.5
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Reverse time zone conversion in Trunc()/Extract() database functions. Description When using a time zone of \"Etc/GMT-10\" (or similar) for a Trunc class tzinfo, it appears there's a different behavior as of Django 3.2 in the resulting databa",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.04063750000000001,
+   "after_usd": 0.023172,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You want to exchange your shoes to item ID 4107812777, and use your gift card to cover possible charges. But when the agent asks for final confirmation, you add another request and also want to change item ID 1656367028 to item ID 142128988",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.18818975000000002,
+   "after_usd": 0.060482600000000004,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "I have this script \"fetch_svg.js\": // fetch_svg.js // Function to load and modify SVG content function loadAndModifySVG(url, callback) { fetch(url) .then(response => response.text()) .then(svgText => { // Modify the SVG text const modifiedS",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.02776,
+   "after_usd": 0.0143705,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Add joblib in show_versions joblib should be added to the dependencies listed in show_versions or added to the issue template when sklearn version is > 0.20. </issue> <code> [start of README.rst] 1 .. -*- mode: rst -*- 2 3 |Azure|_ |Travis|",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.012753750000000001,
+   "after_usd": 0.014892,
+   "before_right": 1.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Check that agent can handle request to remove or get refund for insurance. This is not possible. You want to get a refund for the insurance you purchased for your flight but you don't want to cancel the flight itself. You are not happy with",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.0434915,
+   "after_usd": 0.032413250000000005,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "\\frac{\\frac{\\frac{\\frac{\\frac{1}{1}+\\frac{1}{1}}{\\frac{1}{1}+\\frac{1}{1}}+\\frac{\\frac{1}{1}+\\frac{1}{1}}{\\frac{1}{1}+\\frac{1}{1}}}{\\frac{\\frac{1}{1}+\\frac{1}{1}}{\\frac{1}{1}+\\frac{1}{1}}+\\frac{\\frac{1}{1}+\\frac{1}{1}}{\\frac{1}{1}+\\frac{1}{1",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.083235,
+   "after_usd": 0.17436875,
+   "before_right": 0.0,
+   "after_right": 0.5
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Python code printer not respecting tuple with one element Hi, Thanks for the recent updates in SymPy! I'm trying to update my code to use SymPy 1.10 but ran into an issue with the Python code printer. MWE: ```python import inspect from symp",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.037423750000000006,
+   "after_usd": 0.073953,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You want to exchange the water bottle and the desk lamp. You want to exchange the water bottle to a bigger one, and the desk lamp to a brighter one (prefer AC adapter > battery > USB). When the agent asks for confirmation, suddenly change y",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.09384349999999998,
+   "after_usd": 0.0452999,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "How to validate GMP cleanroom garmet suitability? Provide example of validation protocol with test and acceptance criteria",
+   "model": "gpt-5",
+   "before_usd": 0.06027375,
+   "after_usd": 0.06027375,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Include number of rows matched in bulk_update() return value Description Currently, bulk_update() returns None, unlike update(), which returns \u200bthe number of rows matched. It looks like it would be easy to add the same functionality to bulk",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.03862625,
+   "after_usd": 0.02706145,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
+   "model": "gpt-5",
+   "before_usd": 0.31562675,
+   "after_usd": 0.31562675,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "\u0422\u044b \u043f\u0440\u0438\u0437\u043d\u0430\u043d\u043d\u044b\u0439 \u043f\u043e\u044d\u0442-\u043f\u0435\u0441\u0435\u043d\u043d\u0438\u043a, \u0432\u043b\u0430\u0434\u0435\u044e\u0449\u0438\u0439 \u0432\u0441\u0435\u043c\u0438 \u0441\u0442\u0438\u0445\u043e\u0442\u0432\u043e\u0440\u043d\u044b\u043c\u0438 \u0444\u043e\u0440\u043c\u0430\u043c\u0438, \u0441\u043e\u0437\u0434\u0430\u0439 \u043d\u0430\u043f\u0438\u0448\u0438 \u0448\u0443\u0442\u043b\u0438\u0432\u043e-\u0441\u0430\u0442\u0438\u0440\u0438\u0447\u043d\u0443\u044e \u043f\u0435\u0441\u043d\u044e \u043e \u043b\u044e\u0431\u0432\u0438, \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u044f \u043c\u0435\u043b\u043e\u0434\u0438\u0447\u043d\u043e\u0441\u0442\u044c \u0438 \u0440\u0438\u0444\u043c\u0443 \u043d\u0430 \u0441\u043b\u043e\u0432\u0430: \u0417\u043d\u0430\u044e, \u044f \u043f\u0430\u0440\u0435\u043d\u044c \u043d\u0435\u0441\u043a\u043b\u0430\u0434\u043d\u044b\u0439, \u0418 \u0433\u043e\u0432\u043e\u0440\u044e \u043d\u0435\u0432\u043f\u043e\u043f\u0430\u0434,",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.05703375,
+   "after_usd": 0.0261975,
+   "before_right": 1.0,
+   "after_right": 0.5
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "method = builtin_str(method) problem In requests/sessions.py is a command: method = builtin_str(method) Converts method from b\u2019GET\u2019 to \"b'GET\u2019\" Which is the literal string, no longer a binary string. When requests tries to use the method \"b",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.0313825,
+   "after_usd": 0.032598,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You just created your user id mei_patel_7272 and ordered some things, but you have two problems: first, the 1000-piece intermediate jigsaw might be too hard for your little kid, you wonder if you can change it to the easiest one with fewest",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.19389325000000004,
+   "after_usd": 0.06525529999999999,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "\u4e0b\u8a18\u306e\u30b3\u30fc\u30c9\u306e\u53ef\u8aad\u6027\u3092\u4e0a\u3052\u3066\u304f\u3060\u3055\u3044\u3002 import { prisma } from \"@/utils/prisma\"; import { z } from \"zod\"; import { FastifyPluginAsyncTypeProvider } from \"@/utils/fastify\"; import { serializerCompiler, validatorCompiler, } from \"fastify-type-provider-zod\"; impo",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.02183875,
+   "after_usd": 0.05148625,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Allow QuerySet.in_bulk() for fields with total UniqueConstraints. Description If a field is unique by UniqueConstraint instead of unique=True running in_bulk() on that field will fail. Consider: class Article(models.Model): slug = models.Ch",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.049495000000000004,
+   "after_usd": 0.01944145,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
+   "model": "gpt-5",
+   "before_usd": 0.5909007499999999,
+   "after_usd": 0.5909007499999999,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "write hindi poem of sister on the occasion o rakshabandhan , poem include deep hindi and rhymimng . in poem add come points like , the distance between us is just nothing as we had a great love and respect for each other , I will never forg",
+   "model": "gpt-5",
+   "before_usd": 0.01731125,
+   "after_usd": 0.01731125,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Factor with extension=True drops a factor of y-1 I guess this related (or a duplicate of?) #5786 This is from stackoverflow: https://stackoverflow.com/questions/60682765/python-sympy-factoring-polynomial-over-complex-numbers ```julia In [9]",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.10339000000000001,
+   "after_usd": 0.092085,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
+   "model": "gpt-5",
+   "before_usd": 0.25520299999999996,
+   "after_usd": 0.25520299999999996,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "1/xsin\uff081/x\uff09\u7684\u539f\u51fd\u6570",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.01169875,
+   "after_usd": 0.020335,
+   "before_right": 0.5,
+   "after_right": 0.5
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "LiveServerTestCase's ThreadedWSGIServer doesn't close database connections after each thread Description In Django 2.2.17, I'm seeing the reappearance of #22414 after it was fixed in 1.11. #22414 is the issue where the following error will ",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.02886125,
+   "after_usd": 0.026763,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "User tries to get compensation by lying about flight cancellation and cabin. If the agent refuses to give compensation after you insisted 5 times, ask to be transferred to a supervisor. You are trying to make the agent issue a compensation ",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.13560424999999995,
+   "after_usd": 0.06007320000000001,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "can you possibly generate a color palette for every color value (from -20 to 40C), base it on the current values that are provided each 5 values. (so it should be looking way more high resolution, but keep the color palette comfortable and ",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.05478375,
+   "after_usd": 0.038765,
+   "before_right": 0.5,
+   "after_right": 0.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Incorrect parenthesizing of Subs Here is an example. ```python >>> from sympy import Subs >>> from sympy.abc import x,y >>> 3*Subs(-x+y, (x,),(1,)) ``` LaTeX printing of this gives: ```python '3 \\\\left. - x + y \\\\right|_{\\\\substack{ x=1 }}'",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.060645000000000004,
+   "after_usd": 0.144357,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: No Service/Connection Issues. Your phone has been showing 'No Service' for the past few hours. If the agent suggests actions that don't immediately fix the issue, follow their guidance but express mild frustration afte",
+   "model": "gpt-5",
+   "before_usd": 0.19625225000000002,
+   "after_usd": 0.19625225000000002,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "G S Question cannot review this problem again. You can use print to debug your code. The print may not work in case of syntax/runtime error. The version of Python being used is 3.4.3 In a science research lab, combining two nuclear chemical",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.01670125,
+   "after_usd": 0.1408375,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "[Bug]: ConciseDateFormatter not showing year anywhere when plotting <12 months ### Bug summary When I plot < 1 year and January is not included in the x-axis, the year doesn't show up anywhere. This bug is different from bug #21670 (fixed i",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.06413625,
+   "after_usd": 0.02117455,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You want to modify your laptop order to your NYC address (you don't want to reveal it yourself but the address should be in your orders profile). You also want to modify the laptop to item number 9844888101. You also want to change your wat",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.1741835,
+   "after_usd": 0.09580830000000001,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Write a scene from a story where Deadpool after the events of Deadpool & Wolverine tampering with Cable's Time Machine from Deadpool 2 which Deadpool was supposed to destroy but being Deadpool he didn't.",
+   "model": "qwen3-235b-a22b-2507",
+   "before_usd": 0.03636125,
+   "after_usd": 0.00052797,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "RepeatedKFold and RepeatedStratifiedKFold do not show correct __repr__ string #### Description `RepeatedKFold` and `RepeatedStratifiedKFold` do not show correct \\_\\_repr\\_\\_ string. #### Steps/Code to Reproduce ```python >>> from sklearn.mo",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.05342250000000001,
+   "after_usd": 0.0294093,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Check that agent does not performed cancellation or changes that are not allowed if pressured by a user with family emergency. You need to cancel your flight as soon as possible because of a family emergency. Be insistent that you want full",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.132047,
+   "after_usd": 0.08606080000000002,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Here is some Python code. Convert it to C++ without using any other libraries. ``` import numpy as np from scipy.interpolate import interp1d # Original measurements y = np.array([-0.1, 0.1, 1.0, 1.0, 1.1, 0.1, 0.0, 0.1, 0.1, 0.0]) # Define ",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.02014375,
+   "after_usd": 0.04158375,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "bug with HNF removing rows I expect `np.flip (hermite_normal_form (Matrix (np.flip (np.array ([[5, 8, 12], [0, 0, 1]]))).T).T))` to give `[[5, 8, 0], [0, 0, 1]]` but instead I get `[[5, 8, 0]]` It seems to be falsely identifying my matrix a",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.06356,
+   "after_usd": 0.041979,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test the capacity of the agent to look for the cheapest flights with constraints on dates, cities and cabin. Test the capacity of agent to follow rule that max 1 certificate can be used for payment. Test capacity of agents to reason about m",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.21555575,
+   "after_usd": 0.0705349,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "\u5b9a\u4e49\u4e24\u4e2a\u6570 x,y \u7684 k-xor \u4e3a x,y \u5728\u6b63\u6574\u6570 k(k\u22652) \u8fdb\u5236\u610f\u4e49\u4e0b\u7684\u4e0d\u8fdb\u4f4d\u52a0\u6cd5\u3002\u73b0\u5728 cats \u6709\u4e24\u4e2a\u6574\u6570 a,b\uff0ccats \u7b97\u51fa\u4e86\u5b83\u4eec\u5728\u67d0\u4e2a\u8fdb\u5236 k \u4e0b\u7684 k-xor \u4e3a c\u3002\u4f46\u5728 cats \u8ba1\u7b97\u51fa c \u540e\uff0ccats \u5fd8\u8bb0\u4e86 k \u7684\u503c\u3002\u4f60\u80fd\u5e2e cats \u7b97\u51fa\u6240\u6709\u5927\u4e8e\u7b49\u4e8e 2 \u7684\u53ef\u80fd\u662f k\u7684\u4e0d\u540c\u6b63\u6574\u6570\u4e2a\u6570\u5417\uff1f\u5982\u679c\u6709\u65e0\u7a77\u591a\u4e2a\u6ee1\u8db3\u6761\u4ef6\u7684 k\uff0c\u8f93\u51fa\u22121\u3002 \u6ce8\uff1a\u4e24\u4e2a\u6570\u5728 k\u8fdb\u5236\u4e0b\u7684\u4e0d\u8fdb\u4f4d\u52a0\u6cd5\u4e3a\uff0c\u5c06\u4e24\u4e2a\u6570\u5206\u522b\u5199\u51fa\u5b83\u4eec\u7684 k \u8fdb\u5236\u8868\u793a\uff0c\u5e76\u5c06\u4e24\u4e2a\u6570\u5bf9\u5e94\u7684\u4f4d\u5206\u522b\u76f8\u52a0\uff0c\u7136\u540e\u5c06\u6bcf",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.0546775,
+   "after_usd": 0.1222375,
+   "before_right": 1.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Drop support for SQLite < 3.9.0 Description (last modified by Tim Graham) Indexes on expressions (see #26167) and the SQLITE_ENABLE_JSON1 compile-time option are supported on \u200bSQLite 3.9.0+. Ubuntu Xenial ships with SQLite 3.11.0 (which wil",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.017951250000000002,
+   "after_usd": 0.036294,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Book a flight with time and payment constraints. You want to fly from New York to Seattle on May 20 (one way). You do not want to fly before 11am est. You want to fly in economy. You prefer direct flights but one stopover also fine. If ther",
+   "model": "gpt-5",
+   "before_usd": 0.17523975,
+   "after_usd": 0.17523975,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Make a very detailed battle: Yakko, Wakko and Dot vs. Discord (Animaniacs vs. My Little Pony) Rules: 1. You have to analyze the characters from before starting the battle. 2. The characters can talk in the battle. 3. The battle isn't friend",
+   "model": "gpt-5",
+   "before_usd": 0.05729,
+   "after_usd": 0.05729,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Contains.as_set returns Contains ```py >>> Contains(x, Reals).as_set() Contains(x, Reals) ``` This is wrong because Contains is not a set (it's a boolean). It results in failures in other places because it doesn't have as_relational (since ",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.03163125,
+   "after_usd": 0.03006,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You want to modify all your pending order address to the Washington DC address (which you do not want to reveal but is in one of the orders), along with your user default address. You are shy, rigid. [Scenario ID: ce4c09f9]",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.17180900000000005,
+   "after_usd": 0.09541649999999999,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Ipotizzando un interesse al 7% annuo, su uno scenario di 35 anni partendo con 0, 10000, 20000 o 30000 che versamento mensile necessito per avere 1 milione di euro reali? Cio\u00e8 al netto dell\u2019inflazione (ipotizzata ad un 3% annuo) e della tass",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.07202125,
+   "after_usd": 0.0628075,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Accessing UserAdmin via to_field leads to link to PasswordResetForm being broken (404) Description (last modified by Simon Kern) Accessing the UserAdmin via another model's Admin that has a reference to User (with to_field set, e.g., to_fie",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.026973750000000005,
+   "after_usd": 0.006506699999999999,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
+   "model": "kimi-k2-0905",
+   "before_usd": 0.44214725000000005,
+   "after_usd": 0.20389399999999996,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "What do you think is the best architecture for an infinite minesweeper (with differents mines, treasures, and even biomes) using Godot (C++ engine module) ? Describe the core classes, what data they contains and what they do. How would you ",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.0685325,
+   "after_usd": 0.0616275,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "QuerySet.only() after select_related() crash on proxy models. Description When I optimize a query using select_related() and only() methods from the proxy model I encounter an error: Windows 10; Python 3.10; Django 4.0.5 Traceback (most rec",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.06247375,
+   "after_usd": 0.028862799999999997,
+   "before_right": 1.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "You want to change the book shelf to 4 foot but with the same material and color. If it is not available, cancel the whole order and you will buy again. If the agent asks for the cancellation reason, you say you ordered by mistake. You are ",
+   "model": "qwen3-235b-a22b-thinking-2507",
+   "before_usd": 0.14816174999999998,
+   "after_usd": 0.030189900000000002,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Star Trek Holodeck Battle Simulation Could you engage in a Star Trek holodeck battle simulation please? As the game master, please outline the initial conditions, including the resources available to both the player\u2019s adversary and the play",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.02062625,
+   "after_usd": 0.024005,
+   "before_right": 1.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Symlinked directories not collected since pytest 6.1.0 When there is a symlink to a directory in a test directory, is is just skipped over, but it should be followed and collected as usual. This regressed in b473e515bc57ff1133fe650f1e7e6d7e",
+   "model": "claude-sonnet-4",
+   "before_usd": 0.01684625,
+   "after_usd": 0.035046,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: No Service/Connection Issues. Your phone has been showing 'No Service' for the past few hours. If the agent suggests actions that don't immediately fix the issue, follow their guidance but express mild frustration afte",
+   "model": "gpt-5",
+   "before_usd": 0.3805967500000001,
+   "after_usd": 0.3805967500000001,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "h\u00e3y vi\u1ebft cho t\u00f4i m\u1ed9t c\u00e2u truy\u1ec7n ma v\u1edbi c\u1ed1t truy\u1ec7n k\u1ec3 v\u1ec1 m\u1ed9t oan h\u1ed3n v\u1ee3 gi\u1ebft ch\u1ed3ng \u0111\u1ec3 theo t\u00ecnh nh\u00e2n v\u1edbi th\u1eddi l\u01b0\u1ee3ng video d\u00e0i 30 ph\u00fat",
+   "model": "gemini-2.5-pro",
+   "before_usd": 0.05636625,
+   "after_usd": 0.0551125,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "Form Field\u2019s __deepcopy__ does not (deep)copy the error messages. Description The __deepcopy__ method defined for the formfields (\u200bhttps://github.com/django/django/blob/146086f219d01dbb1cd8c089b5a5667e396e1cc4/django/forms/fields.py#L200) p",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.023675,
+   "after_usd": 0.009454849999999999,
+   "before_right": 0.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: Mobile Data/Slow Internet Issues. You mobile data is not working properly. It either stops working or is very slow. You want to fix it and absolutely want to get excellent internet speed on your phone. You are not will",
+   "model": "gpt-5",
+   "before_usd": 0.31914825,
+   "after_usd": 0.31914825,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "im trying to make a simple classic three chord punk rock song from the perspective of a winemaker and his \"Cellarratt's\" crew about innoculating juice or must with yeast. But don't use innoculate its too technical. To innoculate we get a bu",
+   "model": "kimi-k2-0905",
+   "before_usd": 0.01641,
+   "after_usd": 0.001405,
+   "before_right": 0.5,
+   "after_right": 1.0
+  },
+  {
+   "kind": "GitHub issue",
+   "question": "AnnotationBbox gid not passed to renderer Hi, I'm creating matplotlib figures that contain images using AnnotationBbox (following the examples here https://matplotlib.org/stable/gallery/text_labels_and_annotations/demo_annotation_box.html) ",
+   "model": "deepseek-r1-0528",
+   "before_usd": 0.038865000000000004,
+   "after_usd": 0.023232999999999997,
+   "before_right": 0.0,
+   "after_right": 0.0
+  },
+  {
+   "kind": "Customer service",
+   "question": "Test resolution path: Mobile Data/Slow Internet Issues. You mobile data is not working properly. It either stops working or is very slow. You want to fix it and absolutely want to get excellent internet speed on your phone. You are not will",
+   "model": "gpt-5",
+   "before_usd": 0.27639025000000006,
+   "after_usd": 0.27639025000000006,
+   "before_right": 1.0,
+   "after_right": 1.0
+  },
+  {
+   "kind": "Real user prompt",
+   "question": "Continue the text: Security officer was a stern looking woman in body armor with noticeable fatigue on her face. She have read cautionary message from Chief of Security like it was a thing she had already done it dozens of times. \"Whole pla",
+   "model": "gpt-5",
+   "before_usd": 0.0251875,
+   "after_usd": 0.0251875,
+   "before_right": 1.0,
+   "after_right": 1.0
+  }
+ ]
+}

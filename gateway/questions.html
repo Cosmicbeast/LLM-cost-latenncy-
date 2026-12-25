@@ -38,6 +38,7 @@ h2{font-size:22px;margin-block:36px 2px}
 .plot{display:flex;align-items:center;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .bar{height:14px;min-width:2px;border-radius:0 4px 4px 0;background:var(--base);flex:none}
 .new .bar{background:var(--blue)}
+.more{margin-top:16px;background:none;color:var(--ink)}
 .cut{align-self:center;text-align:right;font-size:14px;color:var(--soft)}
 .cut strong{display:block;font-size:22px;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
 .how{grid-column:1/-1;color:var(--soft);font-size:14px}
@@ -61,10 +62,20 @@ main{padding-bottom:56px}
     <p class="note">After is what the call really used, at paid prices. Before is an estimate: the same question on the big model at high effort. Ask the same question twice to see a saved answer.</p>
     <div id="yours"></div>
   </section>
-  <section id="testedpart" hidden>
-    <h2>Test questions</h2>
-    <p class="note">Both costs are measured with real Gemini calls. Before is the big model at high effort, after is the same model at low effort.</p>
-    <div id="tested"></div>
+  <section hidden>
+    <h2>Real-world tasks</h2>
+    <p class="note">GitHub issues (SWE-bench), customer service (tau2) and prompts from real users (Arena-Hard). Before is GPT-5 for every task, after is the model our router picked. Answers and costs were recorded by LLMRouterBench.</p>
+    <div id="real_world"></div>
+  </section>
+  <section hidden>
+    <h2>Exam questions, small model</h2>
+    <p class="note">Real Gemini calls to gemini-3.5-flash-lite. Before is high effort, after is minimal effort.</p>
+    <div id="small"></div>
+  </section>
+  <section hidden>
+    <h2>Exam questions, big model</h2>
+    <p class="note">Real Gemini calls to gemini-helium. Before is high effort, after is low effort. Grows by about 8 questions a day.</p>
+    <div id="big"></div>
   </section>
 </main>
 <script>
@@ -76,17 +87,18 @@ main{padding-bottom:56px}
     const n = before ? Math.round(100 * (after / before - 1)) : 0;
     return n ? [Math.abs(n) + '%', n < 0 ? 'less' : 'more'] : ['0%', 'same cost'];
   };
-  const verdict = right => right == null ? '' : right ? ', \u2713 right' : ', \u2715 wrong';
+  const verdict = right => right == null ? '' : right === 0.5 ? ', = tie' : right ? ', \u2713 right' : ', \u2715 wrong';
 
+  const FEW = 10;
   // All bars in one list share one scale, so a longer bar always means a dearer question.
-  function draw(place, rows) {
+  function draw(place, rows, all = false) {
     const known = rows.filter(r => r.before_usd != null && r.after_usd != null);
     const max = Math.max(...known.flatMap(r => [r.before_usd, r.after_usd]), 1e-9);
     const line = (cls, name, cost, right) => {
       const bar = el('div', 'bar'); bar.style.width = 65 * cost / max + '%'; bar.hidden = !cost;
       return el('div', 'line ' + cls, el('span', '', name), el('div', 'plot', bar, el('span', '', usd(cost) + verdict(right))));
     };
-    const cards = rows.map(r => {
+    const cards = (all ? rows : rows.slice(0, FEW)).map(r => {
       const text = r.question.length > 180 ? r.question.slice(0, 180) + '\u2026' : r.question;
       const card = el('div', 'row', el('div', 'q', text));
       if (r.answer) { const a = el('div', 'answer', r.answer); a.tabIndex = 0; card.append(a); }
@@ -94,7 +106,8 @@ main{padding-bottom:56px}
         const [size, word] = change(r.before_usd, r.after_usd);
         card.append(el('div', '', line('', 'Before', r.before_usd, r.before_right), line('new', 'After', r.after_usd, r.after_right)),
           el('div', 'cut', el('strong', '', size), word));
-      } else card.append(el('div', 'how', 'The cost of this answer is unknown.'));
+      } else card.append(el('div', 'how', r.kind ? 'One of the recorded calls failed, so this is not in the cost total.' : 'The cost of this answer is unknown.'));
+      if (r.kind) card.append(el('div', 'how', `${r.kind}, answered by ${r.model}`));
       if (r.how) card.append(el('div', 'how', r.how));
       return card;
     });
@@ -102,7 +115,15 @@ main{padding-bottom:56px}
     const total = key => known.reduce((sum, r) => sum + r[key], 0);
     const [size, word] = change(total('before_usd'), total('after_usd'));
     const legend = el('div', 'legend', el('span', '', el('i', ''), 'Before'), el('span', 'new', el('i', ''), 'After'));
-    place.replaceChildren(el('p', 'sum', `Total for ${known.length} question${known.length === 1 ? '' : 's'}: ${usd(total('before_usd'))} before, ${usd(total('after_usd'))} after (${size} ${word})`), legend, ...cards);
+    if (cards.length < rows.length) {
+      const more = el('button', 'more', `Show all ${rows.length} questions`);
+      more.onclick = () => { draw(place, rows, true); place.children[FEW + 2 + scored]?.scrollIntoView({ block: 'center' }); };
+      cards.push(more);
+    }
+    const right = key => rows.reduce((sum, r) => sum + Number(r[key]), 0);
+    const scored = rows[0].before_right == null ? 0 : 1;
+    const score = scored ? [el('p', 'sum', `Right answers: ${right('before_right')} before, ${right('after_right')} after, of ${rows.length}`)] : [];
+    place.replaceChildren(el('p', 'sum', `Total for ${known.length} question${known.length === 1 ? '' : 's'}: ${usd(total('before_usd'))} before, ${usd(total('after_usd'))} after (${size} ${word})`), ...score, legend, ...cards);
   }
 
   const yours = [];
@@ -130,7 +151,7 @@ main{padding-bottom:56px}
     } finally { $('send').disabled = false; }
   };
   draw($('yours'), yours);
-  fetch('/questions/tested').then(r => r.json()).then(rows => { if (rows.length) { $('testedpart').hidden = false; draw($('tested'), rows); } }).catch(() => {});
+  fetch('/questions/tested').then(r => r.json()).then(lists => { for (const [name, rows] of Object.entries(lists)) if (rows.length) { $(name).parentElement.hidden = false; draw($(name), rows); } }).catch(() => {});
 }
 </script>
 </body>

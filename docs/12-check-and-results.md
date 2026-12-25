@@ -79,6 +79,23 @@ The other rows are the [published numbers](https://ynulihao.github.io/LLMRouterB
 - **It tests the estimator and the cost rule** on single questions, after training them on the benchmark's own training part. It does not test chats, prompt caching, the answer cache or attacks.
 - Our copy of the data gives GPT-5 65.87%; the paper says 65.96%. Six of ten datasets differ slightly, probably because the data was updated.
 - Settings were compared on training data only, and the first choice was kept.
+- **Failed calls cost $0 in the public data,** for every model. The table follows the benchmark's rules. If each failed call is given its model's average price instead, we save 28.3% rather than 31.4%.
+
+## 150 real-world tasks
+
+`uv run lab/real_world.py` compares GPT-5 for every task with our router, on 50 unseen tasks of each kind. The answers and costs were recorded by LLMRouterBench. You can see every task at <http://127.0.0.1:8080/questions>.
+
+| Tasks | GPT-5, per task | Our router | Saved (95% range) | Right answers | Change in points (95% range) |
+|---|---|---|---|---|---|
+| **All 150** | $0.1095 | $0.0887 | **19%** (11 to 27) | 47.3% to 52.0% | +4.7 (-3.3 to +12.3) |
+| GitHub issues (SWE-bench) | $0.0535 | $0.0473 | 12% (-12 to 32) | 12% to 26% | +14 (-2 to +30) |
+| Customer service (tau2) | $0.2336 | $0.1760 | 25% (16 to 35) | 64% to 62% | -2 (-12 to +8) |
+| Real user prompts (Arena-Hard) | $0.0372 | $0.0397 | -7% (-32 to 16) | 66% to 68% | +2 (-12 to +17) |
+
+- The saving is clear for all tasks together and for customer service. For real user prompts there is none.
+- It depends on the setting chosen in training. With the benchmark's five ways to split the data, all 459 unseen tasks saved 15%, 58%, 52%, 32% and 49%. The 150 tasks come from the first split, which was fixed beforehand and turned out to be the lowest.
+- The router was trained on other tasks of the same kinds. This is not the estimate that `auto` uses in the proxy.
+- Tasks with a failed call (3 of 150) are left out of the cost.
 
 ## Other free benchmarks
 

@@ -296,12 +296,18 @@ def test_questions_page_can_find_the_cost_of_each_answer(start):
         assert record["path"] == path and record["before_usd"] > record["cost_usd"]
 
 
-def test_tested_questions_need_both_answers(tmp_path):
-    assert measured_questions(tmp_path) == []
-    (tmp_path / "results" / "gemini").mkdir(parents=True)
-    (tmp_path / "questions.jsonl").write_text('{"id": "1", "question": "one"}\n{"id": "2", "question": "two"}\n', encoding="utf-8")
+def test_measured_questions_need_both_answers(tmp_path):
+    assert measured_questions(tmp_path) == {"real_world": [], "small": [], "big": []}
+    (tmp_path / "phase0" / "results" / "gemini").mkdir(parents=True)
+    (tmp_path / "lab" / "results").mkdir(parents=True)
+    (tmp_path / "phase0" / "questions.jsonl").write_text('{"id": "1", "question": "one"}\n{"id": "2", "question": "two"}\n', encoding="utf-8")
     row = {"status": "ok", "correct": True}
     rows = [{**row, "question_id": "1", "arm": "A", "cost_usd": 0.02}, {**row, "question_id": "1", "arm": "A-low", "cost_usd": 0.01, "correct": False},
             {**row, "question_id": "2", "arm": "A", "cost_usd": 0.02}, {**row, "question_id": "2", "arm": "A-low", "status": "error"}]
-    (tmp_path / "results" / "gemini" / "records.jsonl").write_text("\n".join(map(json.dumps, rows)) + '\n{"cut', encoding="utf-8")
-    assert measured_questions(tmp_path) == [{"question": "one", "before_usd": 0.02, "after_usd": 0.01, "before_right": True, "after_right": False}]
+    (tmp_path / "phase0" / "results" / "gemini" / "records.jsonl").write_text("\n".join(map(json.dumps, rows)) + '\n{"cut', encoding="utf-8")
+    rows = [{"id": "2", "effort": "high", "right": True, "cost_usd": 0.004}, {"id": "2", "effort": "minimal", "right": True, "cost_usd": 0.001},
+            {"id": "1", "effort": "high", "right": True, "cost_usd": 0.004}]
+    (tmp_path / "lab" / "results" / "live_effort.jsonl").write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+    found = measured_questions(tmp_path)
+    assert found["big"] == [{"question": "one", "before_usd": 0.02, "after_usd": 0.01, "before_right": True, "after_right": False}]
+    assert found["small"] == [{"question": "two", "before_usd": 0.004, "after_usd": 0.001, "before_right": True, "after_right": True}]
