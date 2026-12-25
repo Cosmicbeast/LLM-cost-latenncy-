@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-25",
+ "checks": [
+  {
+   "check": "reuse",
+   "status": "passed",
+   "note": "second time from the cache in 4 ms, another user did not get it",
+   "seconds": 1.6
+  },
+  {
+   "check": "streaming",
+   "status": "passed",
+   "note": "14 parts, ended properly",
+   "seconds": 2.0
+  },
+  {
+   "check": "tools",
+   "status": "passed",
+   "note": "the tool was called and its result was used",
+   "seconds": 1.9
+  },
+  {
+   "check": "structured",
+   "status": "passed",
+   "note": "answered in the asked JSON shape",
+   "seconds": 0.8
+  },
+  {
+   "check": "cut_off",
+   "status": "passed",
+   "note": "a cut-off answer is not saved",
+   "seconds": 17.5
+  },
+  {
+   "check": "wrong_key",
+   "status": "passed",
+   "note": "clear error 400",
+   "seconds": 0.3
+  },
+  {
+   "check": "big_model_used_up",
+   "status": "passed",
+   "note": "3-turn chat on `auto` was answered by the small model, nothing was lost",
+   "seconds": 2.4
+  },
+  {
+   "check": "costs",
+   "status": "passed",
+   "seconds": 0,
+   "note": "11 of 11 real answers have a cost, $0.00141 at list prices"
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 An experiment to find out which techniques really make LLM apps cheaper and faster **without making the answers worse**: **semantic caching**, **model routing**, and **confidence-based fallback**.
 
-> **Status:** Phase 0 is running, with early results only ([phase0/](phase0/README.md)). The Phase 2 cache is built and tested offline: it saved 11.6% on real search queries ([phase2/](phase2/README.md)).
+> **Status:** Phase 0 is running: 15 questions are done and at least 150 are needed ([phase0/](phase0/README.md)). The Phase 2 cache is built and tested offline: it saved 11.6% on real search queries ([phase2/](phase2/README.md)).
 >
 > **The web proxy is built** ([gateway/](gateway/README.md)): it reuses answers, picks the model per task, and survives outages and attacks. Of the 14 known issues, 11 reached their pass mark, 2 did partly and 1 did not ([results](lab/README.md)). On the public [LLMRouterBench](https://github.com/ynulihao/LLMRouterBench) it saves 31.4% at GPT-5's accuracy, level with the best published router (our own scoring, [not yet verified](docs/12-check-and-results.md)). Design: [HLD](docs/10-high-level-design.md) and [stories](docs/11-stories.md).
 
@@ -91,14 +91,17 @@ flowchart LR
 ## Roadmap
 
 - [ ] Define the benchmark dataset and quality rubric
-- [ ] Run the four simple tests ([Phase 0](#first-step-phase-0))
+- [ ] Run the four simple tests ([Phase 0](#first-step-phase-0)): 15 of 50 questions so far, about 8 more per day on the free tier. 150 are needed
 - [x] Implement the gateway and telemetry ([gateway/](gateway/README.md))
 - [x] Build and test exact and semantic caching offline ([phase2/](phase2/README.md))
 - [x] Connect the cache to the gateway
-- [ ] Check the gateway against the real API
-- [ ] Add model routing, choosing a model per conversation rather than per message
-- [ ] Add confidence scoring and fallback to the large model
-- [ ] Compare against vLLM Semantic Router, then publish reproducible benchmark results
+- [x] Check the gateway against the real Gemini API (`lab/live_proxy.py`)
+- [x] Add model routing that counts the price of switching models inside a conversation
+- [x] Add answer checks and fallback to the large model, only when it is likely to help
+- [x] Prepare the LLMRouterBench submission (`lab/package.py`)
+- [ ] Submit it, and wait for the maintainers to verify it
+- [ ] Check the gateway against OpenRouter (needs a valid key)
+- [ ] Compare against vLLM Semantic Router (needs a computer with about 12 GB of free memory)
 
 ## License
 

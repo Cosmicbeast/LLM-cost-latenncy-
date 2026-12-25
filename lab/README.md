@@ -7,6 +7,7 @@ uv run lab/fetch.py          # once: recorded agent runs, about 300 MB downloade
 uv run lab/prove.py --open   # about 2 minutes, no model calls
 uv run --env-file .env lab/live.py   # issue 7: about 100 free Gemini calls, 7 minutes
 uv run --env-file .env lab/live_chat.py   # issue 1 on real Gemini: about 100 free calls, up to 10 minutes
+uv run --env-file .env lab/live_proxy.py   # the proxy's features on real Gemini: about 15 free calls, 1 minute
 uv run lab/routerbench.py    # public benchmark, 1 minute; see ../docs/12-check-and-results.md for the data
 uv run lab/train.py          # only after changing the features
 ```
@@ -57,9 +58,10 @@ Each setting was chosen on half of the tasks and scored on the other half.
 ## Honest notes
 
 - **Issue 6:** waiting until just before the agent changes something did not beat deciding at the start. The labelled steps do show a gain from reading the history (+1.1 points), but that was not the planned test.
+- **Issue 6, second attempt, also failed:** a small model (`gemini-3.5-flash-lite`, low effort) read the rules, the chat and the planned change of 278 runs. Result: -0.03 points [-1.2 to +1.2] over deciding on the first message (`lab/judge.py`). It recognised failing runs worse (AUC 0.58; 0.5 is guessing) than our estimate from the first message (0.74). A stronger judge was not tested.
 - **Issue 1 is a narrow pass:** pricing switches saved only 1.5% more than ignoring them. There is little more to win: even perfect hindsight adds 1 to 4 points ([details](../docs/12-check-and-results.md#issue-1-in-detail-prompt-caching-and-switching)).
 - **Issue 4:** the learning speed (0.05) was chosen in the same simulation that tests it. All speeds from 0.03 to 0.15 passed.
 - **Issue 7** used 47 multiple-choice questions, not agent tasks. Less thinking wrote 87% fewer tokens and scored +2.1 points, but the range (-4.3 to +10.6) still allows a loss of 4 points.
 - **Issue 11:** "same answer" is exact in the simulation. With a real model, two right answers can be worded differently. The proxy then compares numbers, negation and meaning, which has not been measured.
 - **`worth = 10`** in `gateway.toml` comes from GPT-4.1 mini and Claude 3.7 Sonnet, where both halves of the tasks gave this value. The other two pairs gave very different values, so set it again once you have your own feedback.
-- **vLLM Semantic Router** has not been run side by side. That needs Docker and is the natural next comparison.
+- **vLLM Semantic Router** has not been run side by side. It needs about 12 GB of memory for its default model ([its requirements](https://vllm-sr.ai/docs/installation/)), more than Docker has on this computer (7.4 GB).

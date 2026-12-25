@@ -9,7 +9,8 @@
 | 3. Public benchmark | `uv run lab/routerbench.py` | +4.6% accuracy over GPT-5 alone, 31.4% saved at the same accuracy |
 | 4. Start the proxy | `uv run --env-file .env gateway/server.py` | Dashboard at <http://127.0.0.1:8080> |
 | 5. Use it | Point your app at `http://127.0.0.1:8080/v1`, model `auto` | Normal answers. The header `x-gateway-model` names the model |
-| 6. Real caching | `uv run --env-file .env lab/live_chat.py --more` | Real discounts and costs for three ways of routing. About 100 free calls, up to 10 minutes. Adds to earlier results |
+| 6. Real API | `uv run --env-file .env lab/live_proxy.py` | Every check passed. About 15 free calls, 1 minute. The check for a used-up big model is skipped while it has free calls |
+| 7. Real caching | `uv run --env-file .env lab/live_chat.py --more` | Real discounts and costs for three ways of routing. About 100 free calls, up to 10 minutes. Adds to earlier results |
 
 **Is it routing well in daily use?** Look at `gateway/logs/decisions.jsonl` (one line per request, no prompts):
 
@@ -33,7 +34,7 @@ Status is from [the scorecard](../lab/README.md). "Idea from" means that we buil
 | 3 | Too much on the big model | Partly | One estimate per model and task. The big model must be worth its price | [Routers are Often Misguided](https://arxiv.org/abs/2610.02762), [Route-To-Reason](https://arxiv.org/abs/2505.19435) |
 | 4 | Models change over time | Solved | Feedback corrects the estimates, and old feedback fades | [ParetoBandit](https://arxiv.org/abs/2604.00136) |
 | 5 | Slow providers | Solved | A second call when the first is unusually slow, for at most 5% of requests | Known practice, no paper |
-| 6 | First message hides the difficulty | **Not yet** | Decides again on every turn, but that did not beat deciding once | [Handoff Curves](https://arxiv.org/abs/2610.15993), [SWE-Router](https://arxiv.org/abs/2607.00053) |
+| 6 | First message hides the difficulty | **Not yet** | Decides again on every turn, but that did not beat deciding once. A small model as judge did not help either | [Handoff Curves](https://arxiv.org/abs/2610.15993), [SWE-Router](https://arxiv.org/abs/2607.00053) |
 | 7 | Overthinking | Solved | Thinking effort is part of the choice | [Route-To-Reason](https://arxiv.org/abs/2505.19435) |
 | 8 | Opposite questions match | Solved | Differences in numbers, names, negation and direction block a match | [SafeCache](https://arxiv.org/abs/2611.10418) |
 | 9 | Same words, different chat | Solved | The whole history is part of the cache key | Known practice, no paper |
@@ -73,7 +74,7 @@ Joining all of this under one cost rule is our own idea.
 
 The other rows are the [published numbers](https://ynulihao.github.io/LLMRouterBench/?track=cost).
 
-- **Not verified yet.** We computed our own row. It counts once the maintainers have checked a submission. `uv run lab/routerbench.py --export` writes the file they need.
+- **Not verified yet.** We computed our own row. It counts once the maintainers have checked a submission. `uv run lab/routerbench.py --export` and then `uv run lab/package.py` check all 392,385 decisions and write `submission.zip` and a draft `issue.md` to `lab/data/submission/`. Unpacked in another folder, the package gave exactly the same decisions.
 - **It is a tie with Avengers-Pro, not a clear win.** Avengers-Pro is also better at very low budgets: 57.3% accuracy for $4.40, where our cheapest setting gives 51.8% for $8.19.
 - **It tests the estimator and the cost rule** on single questions, after training them on the benchmark's own training part. It does not test chats, prompt caching, the answer cache or attacks.
 - Our copy of the data gives GPT-5 65.87%; the paper says 65.96%. Six of ten datasets differ slightly, probably because the data was updated.

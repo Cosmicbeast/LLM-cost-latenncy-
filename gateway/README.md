@@ -75,6 +75,10 @@ On this computer (2026-12-24, with another test running):
 
 Most of it is the embedding step, and 100 per second is about the limit of this computer. This test is a hard case, because every question looks alike. Set `embedder = ""` to use exact matches only.
 
+## Checked on the real Gemini API
+
+`uv run --env-file .env lab/live_proxy.py` makes about 15 free calls. On 2026-12-25 all of these passed: answers from the cache, separate users, streaming, tool calls, JSON output, cut-off answers, a wrong key, and costs. When `gemini-helium` had no free calls left, a 3-turn chat on `auto` went on with the small model.
+
 ## Not done yet
 
 - **`auto` borrows its estimates** from GPT-4.1 mini and Claude 3.7 Sonnet, because no free labelled data exists for the Gemini models. Feedback corrects this over time.

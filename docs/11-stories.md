@@ -160,3 +160,15 @@ Sessions.save(session, messages, model, usage)
 TwinRouterBench was in the approved plan for issues 2 and 3 ([section 5](09-architecture-v2-draft.md#5-testing-without-spending-money)), but was missing from the first version of this table. It was added back after the recorded runs had been scored, so for these two issues both results are shown.
 
 For issues measured on recorded data, "beats" means that the whole 95% range is above zero.
+
+### Second attempt at issue 6 (rules written on 2026-12-25, before the first result)
+
+The first attempt used word counts and simple signals from the chat, and gained nothing. The new idea is a **judge**: just before the agent changes something, a small model reads the rules, the chat and the planned change, and says how likely it is that this is right (`lab/judge.py`).
+
+- **Data:** the first try of `gpt-4.1-mini` on each of the 278 tasks. The big model is `claude-3.7-sonnet` or `o4-mini`, and both count equally.
+- **Score:** a ridge regression on three numbers (the estimate from the first message, the estimate from the later chat, the judge's answer). Every prediction is for a task that it has not seen.
+- **Cost:** the judge's own cost at list price is added to every run, also where nothing is changed.
+- **Pass mark, unchanged:** at the same budget it beats deciding on the first message, and the whole 95% range is above zero.
+- **One attempt:** the prompt, the data and the score are not adjusted after seeing the result.
+
+**Result (2026-12-25): failed.** -0.03 points [-1.2 to +1.2] compared with deciding on the first message. Issue 6 stays "not yet".
