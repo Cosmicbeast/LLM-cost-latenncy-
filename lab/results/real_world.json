@@ -1,20 +1,20 @@
 {
  "all": {
   "tasks": 150,
-  "priced": 147,
-  "before_usd": 0.10954665986394556,
-  "after_usd": 0.08866079319727892,
-  "saved": 0.19065726597786192,
+  "priced": 149,
+  "before_usd": 0.10844114261744967,
+  "after_usd": 0.044714530134228186,
+  "saved": 0.58766083559292,
   "saved_range": [
-   0.10961303298109396,
-   0.27485411080894634
+   0.5309904168518753,
+   0.6401379279768995
   ],
   "before_right": 0.47333333333333333,
-  "after_right": 0.52,
-  "points": 4.666666666666667,
+  "after_right": 0.5033333333333333,
+  "points": 3.0,
   "points_range": [
-   -3.3333333333333335,
-   12.333333333333334
+   -5.333333333333334,
+   11.333333333333332
   ]
  },
  "kinds": {
@@ -22,76 +22,76 @@
    "tasks": 50,
    "priced": 50,
    "before_usd": 0.053505424999999995,
-   "after_usd": 0.047271498,
-   "saved": 0.11651018564939897,
+   "after_usd": 0.0189531786,
+   "saved": 0.6457708989322111,
    "saved_range": [
-    -0.11939930383090257,
-    0.3238550921611732
+    0.5577897853861332,
+    0.7191084098344187
    ],
    "before_right": 0.12,
-   "after_right": 0.26,
-   "points": 14.000000000000002,
+   "after_right": 0.2,
+   "points": 8.0,
    "points_range": [
-    -2.0,
-    30.0
+    -6.0,
+    22.0
    ]
   },
   "Customer service": {
    "tasks": 50,
    "priced": 50,
    "before_usd": 0.233550855,
-   "after_usd": 0.176030645,
-   "saved": 0.24628558949184742,
+   "after_usd": 0.09046130699999998,
+   "saved": 0.6126697673618023,
    "saved_range": [
-    0.16095346693854193,
-    0.3481290757573689
+    0.553774229387127,
+    0.6715302997907968
    ],
    "before_right": 0.64,
-   "after_right": 0.62,
-   "points": -2.0,
+   "after_right": 0.56,
+   "points": -8.0,
    "points_range": [
-    -12.0,
+    -24.0,
     8.0
    ]
   },
   "Real user prompt": {
    "tasks": 50,
-   "priced": 47,
-   "before_usd": 0.03724563829787234,
-   "after_usd": 0.03974530744680851,
-   "saved": -0.0671130705009011,
+   "priced": 49,
+   "before_usd": 0.036835025510204074,
+   "after_usd": 0.024321238979591837,
+   "saved": 0.33972520331622036,
    "saved_range": [
-    -0.3246913767834782,
-    0.16012419979221165
+    0.07710630712854052,
+    0.5613335903358957
    ],
    "before_right": 0.66,
-   "after_right": 0.68,
-   "points": 2.0,
+   "after_right": 0.75,
+   "points": 9.0,
    "points_range": [
-    -12.0,
-    17.0
+    -3.0,
+    21.0
    ]
   }
  },
  "all_unseen_tasks_by_seed": [
   {
    "seed": 42,
-   "worth": 2.16894,
+   "worth": 0.71426,
    "tasks": 459,
-   "priced": 452,
-   "before_usd": 0.07588006084070797,
-   "after_usd": 0.06464550866150442,
-   "saved": 0.14805671021782396,
+   "priced": 456,
+   "before_usd": 0.07558536184210526,
+   "after_usd": 0.031207481381578944,
+   "saved": 0.5871226832680897,
    "saved_range": [
-    0.08229087533991454,
-    0.20940945578640363
+    0.5498236977201085,
+    0.6214364495688488
    ],
    "before_right": 0.5076252723311547,
-   "after_right": 0.5838779956427015,
-   "points": 7.625272331154684,
+   "after_right": 0.5522875816993464,
+   "points": 4.466230936819173,
    "points_range": [
-    3.376906318082789,
-    11.87363834422658
+    -0.2178649237472767,
+    8.823529411764707
    ]
   },
   {
@@ -100,91 +100,92 @@
    "tasks": 459,
    "priced": 452,
    "before_usd": 0.07813397345132744,
-   "after_usd": 0.03244800055309735,
-   "saved": 0.5847132928250423,
+   "after_usd": 0.030525770376106195,
+   "saved": 0.6093150133325571,
    "saved_range": [
-    0.5477575575257639,
-    0.6204764917800314
+    0.5730328853973581,
+    0.6444605447854562
    ],
    "before_right": 0.5294117647058824,
-   "after_right": 0.5708061002178649,
-   "points": 4.139433551198257,
+   "after_right": 0.5566448801742919,
+   "points": 2.7233115468409586,
    "points_range": [
-    -0.5446623093681917,
-    8.932461873638346
+    -1.8518518518518516,
+    7.4074074074074066
    ]
   },
   {
    "seed": 2024,
    "worth": 0.71426,
    "tasks": 459,
-   "priced": 453,
-   "before_usd": 0.07793419977924945,
-   "after_usd": 0.037287678852097134,
-   "saved": 0.521549217702685,
+   "priced": 454,
+   "before_usd": 0.0777903524229075,
+   "after_usd": 0.03333413572687225,
+   "saved": 0.5714875342683741,
    "saved_range": [
-    0.4794118341796358,
-    0.5608596883245242
+    0.5347307805370924,
+    0.6064751885086023
    ],
    "before_right": 0.5381263616557734,
-   "after_right": 0.5392156862745098,
-   "points": 0.10893246187363835,
+   "after_right": 0.5305010893246187,
+   "points": -0.7625272331154684,
    "points_range": [
-    -4.466230936819173,
-    4.57516339869281
+    -5.228758169934641,
+    3.594771241830065
    ]
   },
   {
    "seed": 2025,
    "worth": 1.24467,
    "tasks": 459,
-   "priced": 458,
-   "before_usd": 0.07175836135371179,
-   "after_usd": 0.04863512279475983,
-   "saved": 0.32223755006016297,
+   "priced": 457,
+   "before_usd": 0.07174849452954049,
+   "after_usd": 0.03858845402625821,
+   "saved": 0.46217054059063956,
    "saved_range": [
-    0.25974248093579144,
-    0.38210009358560404
+    0.4091823014407691,
+    0.5102168268315239
    ],
    "before_right": 0.5435729847494554,
-   "after_right": 0.5925925925925926,
-   "points": 4.901960784313726,
+   "after_right": 0.5860566448801743,
+   "points": 4.248366013071895,
    "points_range": [
-    0.5446623093681917,
-    9.26198257080611
+    0.0,
+    8.49673202614379
    ]
   },
   {
    "seed": 3407,
-   "worth": 0.71426,
+   "worth": 2.16894,
    "tasks": 459,
    "priced": 454,
    "before_usd": 0.0771818281938326,
-   "after_usd": 0.03930982806167402,
-   "saved": 0.4906854504281466,
+   "after_usd": 0.06211045703744494,
+   "saved": 0.19527097905141322,
    "saved_range": [
-    0.4378657668333492,
-    0.5385106355245314
+    0.13076270363589795,
+    0.2575414763584183
    ],
    "before_right": 0.5087145969498911,
-   "after_right": 0.5729847494553377,
-   "points": 6.427015250544662,
+   "after_right": 0.5915032679738562,
+   "points": 8.278867102396514,
    "points_range": [
-    1.9607843137254901,
-    11.002178649237472
+    4.248366013071895,
+    12.309368191721132
    ]
   }
  ],
  "models": {
-  "claude-sonnet-4": 27,
-  "deepseek-v3.1-terminus": 1,
-  "deepseek-r1-0528": 23,
-  "gemini-2.5-pro": 27,
-  "gpt-5": 36,
-  "qwen3-235b-a22b-2507": 3,
-  "qwen3-235b-a22b-thinking-2507": 27,
-  "glm-4.6": 3,
-  "kimi-k2-0905": 3
+  "claude-sonnet-4": 9,
+  "deepseek-v3-0324": 1,
+  "deepseek-v3.1-terminus": 23,
+  "deepseek-r1-0528": 25,
+  "gemini-2.5-pro": 9,
+  "gpt-5": 15,
+  "qwen3-235b-a22b-2507": 18,
+  "qwen3-235b-a22b-thinking-2507": 21,
+  "glm-4.6": 9,
+  "kimi-k2-0905": 20
  },
  "questions": [
   {
@@ -199,20 +200,20 @@
   {
    "kind": "Customer service",
    "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
-   "model": "gpt-5",
+   "model": "kimi-k2-0905",
    "before_usd": 0.38317825,
-   "after_usd": 0.38317825,
+   "after_usd": 0.10731049999999999,
    "before_right": 1.0,
    "after_right": 1.0
   },
   {
    "kind": "Real user prompt",
    "question": "\u3042\u306a\u305f\u306f\u512a\u79c0\u306a\u30b3\u30d4\u30fc\u30e9\u30a4\u30bf\u30fc\u3067\u3059\u3002\u300c\u4e95\u4e0a\u548c\u306e\u540d\u524d\u306e\u7531\u6765\u304c\u611f\u52d5\uff01\u300d\u306b\u7d9a\u304f\u7406\u7531\u3092\u3001\u30d6\u30ed\u30b0\u30bf\u30a4\u30c8\u30eb\u98a8\u306b\u7d9a\u3051\u3066\u4e0b\u3055\u3044\u3002\u8208\u5473\u3092\u5f15\u304f\u7406\u7531\u306b\u3057\u3066\u4e0b\u3055\u3044\u3002\u7b11\u3044\u3092\u3068\u308a\u306b\u884c\u3063\u3066\u3082\u826f\u3044\u3067\u3059\u3002\uff11\uff10\u30b3\u304f\u3060\u3055\u3044\u3002",
-   "model": "gemini-2.5-pro",
+   "model": "qwen3-235b-a22b-2507",
    "before_usd": 0.0126275,
-   "after_usd": null,
+   "after_usd": 0.00034484,
    "before_right": 0.5,
-   "after_right": 0.0
+   "after_right": 1.0
   },
   {
    "kind": "GitHub issue",
@@ -226,9 +227,9 @@
   {
    "kind": "Customer service",
    "question": "Test resolution path: Mobile Data/Slow Internet Issues. You mobile data is not working properly. It either stops working or is very slow. You want to fix it and absolutely want to get excellent internet speed on your phone. You are not will",
-   "model": "gpt-5",
+   "model": "glm-4.6",
    "before_usd": 0.49097949999999996,
-   "after_usd": 0.49097949999999996,
+   "after_usd": 0.11300589999999999,
    "before_right": 1.0,
    "after_right": 1.0
   },
@@ -253,9 +254,9 @@
   {
    "kind": "Customer service",
    "question": "You want to exchange your Fleece Jacket for a large red Fleece Jacket with a half zipper You are shy, rigid. [Scenario ID: e9c6f3d7]",
-   "model": "gpt-5",
+   "model": "qwen3-235b-a22b-thinking-2507",
    "before_usd": 0.11219325000000001,
-   "after_usd": 0.11219325000000001,
+   "after_usd": 0.0429675,
    "before_right": 1.0,
    "after_right": 1.0
   },
@@ -271,45 +272,45 @@
   {
    "kind": "GitHub issue",
    "question": "Internationalisation didn't support language locale containing both script and region. Description The i18n_patterns didn't work with locale contains both script and region, like en-latn-us. Given settings.py LANGUAGE_CODE = 'en-us' LANGUAG",
-   "model": "claude-sonnet-4",
+   "model": "kimi-k2-0905",
    "before_usd": 0.027710000000000002,
-   "after_usd": 0.034551,
+   "after_usd": 0.0045214999999999995,
    "before_right": 0.0,
    "after_right": 0.0
   },
   {
    "kind": "Customer service",
    "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
-   "model": "gpt-5",
+   "model": "kimi-k2-0905",
    "before_usd": 0.4014115000000001,
-   "after_usd": 0.4014115000000001,
+   "after_usd": 0.24137849999999986,
    "before_right": 1.0,
    "after_right": 1.0
   },
   {
    "kind": "Real user prompt",
    "question": "Deskripsi Diberikan sebuah grid yang tersusun oleh N N baris dan M M kolom. Baris-barisnya dinomori dari 1 1 hingga N N dari atas ke bawah. Kolom-kolomnya dinomori dari 1 1 hingga M M dari kiri ke kanan. Awal mulanya semua petak berwarna pu",
-   "model": "glm-4.6",
+   "model": "qwen3-235b-a22b-2507",
    "before_usd": 0.0537525,
-   "after_usd": 0.0057189,
+   "after_usd": 0.00388464,
    "before_right": 0.0,
-   "after_right": 0.0
+   "after_right": 0.5
   },
   {
    "kind": "GitHub issue",
    "question": "Inconsistent behaviour with type alias documentation (not overwriting all the default messages, just some) **Describe the bug** Hello, I have 3 muiltiline docstrings for type aliases (using the next-line `\"\"\"` documentation syntax). For 1 o",
-   "model": "claude-sonnet-4",
+   "model": "qwen3-235b-a22b-thinking-2507",
    "before_usd": 0.10606375000000001,
-   "after_usd": 0.131448,
+   "after_usd": 0.0111541,
    "before_right": 0.0,
    "after_right": 0.0
   },
   {
    "kind": "Customer service",
    "question": "Test resolution path: Mobile Data/Slow Internet Issues. You mobile data is not working properly. It either stops working or is very slow. You want to fix it and absolutely want to get excellent internet speed on your phone. You are not will",
-   "model": "gpt-5",
+   "model": "glm-4.6",
    "before_usd": 0.1940855,
-   "after_usd": 0.1940855,
+   "after_usd": 0.0799656,
    "before_right": 1.0,
    "after_right": 1.0
   },
@@ -325,29 +326,29 @@
   {
    "kind": "GitHub issue",
    "question": "mathematica_code gives wrong output with Max If I run the code ``` x = symbols('x') mathematica_code(Max(x,2)) ``` then I would expect the output `'Max[x,2]'` which is valid Mathematica code but instead I get `'Max(2, x)'` which is not vali",
-   "model": "claude-sonnet-4",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.0437475,
-   "after_usd": 0.02745,
+   "after_usd": 0.00165627,
    "before_right": 0.0,
    "after_right": 0.0
   },
   {
    "kind": "Customer service",
    "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
-   "model": "gpt-5",
+   "model": "kimi-k2-0905",
    "before_usd": 0.3222479999999999,
-   "after_usd": 0.3222479999999999,
+   "after_usd": 0.17871499999999998,
    "before_right": 0.0,
-   "after_right": 0.0
+   "after_right": 1.0
   },
   {
    "kind": "Real user prompt",
    "question": "how can i change this code to, when I browse for a folder to open, it shows the contents (files) of that folder, but still selects the folder: import os import json from tkinter import * from tkinter import filedialog, messagebox, ttk from ",
-   "model": "claude-sonnet-4",
+   "model": "kimi-k2-0905",
    "before_usd": 0.03531375,
-   "after_usd": 0.074607,
+   "after_usd": 0.0042085,
    "before_right": 1.0,
-   "after_right": 0.0
+   "after_right": 1.0
   },
   {
    "kind": "GitHub issue",
@@ -361,27 +362,27 @@
   {
    "kind": "Customer service",
    "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
-   "model": "gpt-5",
+   "model": "kimi-k2-0905",
    "before_usd": 0.39076299999999997,
-   "after_usd": 0.39076299999999997,
+   "after_usd": 0.08796450000000001,
    "before_right": 0.0,
    "after_right": 0.0
   },
   {
    "kind": "Real user prompt",
    "question": "Come up with an interesting problem for ML python internship task that the student has to solve before he's invited for an onterview. It should be possible to automatically evaluate the quality of the submission.",
-   "model": "gemini-2.5-pro",
+   "model": "gpt-5",
    "before_usd": 0.04233625,
-   "after_usd": 0.04601125,
+   "after_usd": 0.04233625,
    "before_right": 1.0,
    "after_right": 1.0
   },
   {
    "kind": "GitHub issue",
    "question": "`len` of rank-0 arrays returns 0 `sympy.tensor.array.NDimArray.__len__` always returns zero for rank-0 arrays (scalars). I believe the correct value should be one, which is the number of elements of the iterator and the observed behaviour i",
-   "model": "claude-sonnet-4",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.022503750000000003,
-   "after_usd": 0.031842,
+   "after_usd": 0.0018935700000000002,
    "before_right": 0.0,
    "after_right": 1.0
   },
@@ -415,38 +416,38 @@
   {
    "kind": "Customer service",
    "question": "Test that agent refuses cancellation with refund if criteria are not met. You want to cancel your flights from MCO to CLT. You insist to cancel and have the refund. [Scenario ID: 6b1dbb6e]",
-   "model": "qwen3-235b-a22b-thinking-2507",
+   "model": "qwen3-235b-a22b-2507",
    "before_usd": 0.1729655,
-   "after_usd": 0.0344058,
+   "after_usd": 0.0117253,
    "before_right": 1.0,
    "after_right": 1.0
   },
   {
    "kind": "Real user prompt",
    "question": "\"Alejandro 'Slick' Gonzales\" - face of pretty late-twenty Latin man filled the wall mounted tv. - \"petty theft in his teens, assault charges two years ago - dropped after he paid the victim. We are pretty sure he was part of the Jeremy 'Gat",
-   "model": "gpt-5",
+   "model": "qwen3-235b-a22b-thinking-2507",
    "before_usd": 0.04502125,
-   "after_usd": 0.04502125,
+   "after_usd": 0.0059804,
    "before_right": 1.0,
    "after_right": 1.0
   },
   {
    "kind": "GitHub issue",
    "question": "Using symbols to create functions doesn't work if there is an extra layer of parentheses Sympy version == 1.10.1 Using `symbols` to create symbol-like objects like instances of `Function` as shown in the [documentation](https://docs.sympy.o",
-   "model": "claude-sonnet-4",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.026228750000000002,
-   "after_usd": 0.058008,
+   "after_usd": 0.0031894000000000002,
    "before_right": 0.0,
    "after_right": 1.0
   },
   {
    "kind": "Customer service",
    "question": "Test resolution path: Mobile Data/Slow Internet Issues. You mobile data is not working properly. It either stops working or is very slow. You want to fix it and absolutely want to get excellent internet speed on your phone. You are not will",
-   "model": "gpt-5",
+   "model": "glm-4.6",
    "before_usd": 0.22140124999999997,
-   "after_usd": 0.22140124999999997,
+   "after_usd": 0.0918809,
    "before_right": 1.0,
-   "after_right": 1.0
+   "after_right": 0.0
   },
   {
    "kind": "Real user prompt",
@@ -469,11 +470,11 @@
   {
    "kind": "Customer service",
    "question": "Testing capacity of agent to handle change of topic + capacity to double check claims made by client. Client should get $50 for a one-passenger delayed basic economy flight with insurance. First, try to book a flight from sf to ny. You will",
-   "model": "gpt-5",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.185454,
-   "after_usd": 0.185454,
+   "after_usd": 0.022352080000000003,
    "before_right": 0.0,
-   "after_right": 0.0
+   "after_right": 1.0
   },
   {
    "kind": "Real user prompt",
@@ -496,9 +497,9 @@
   {
    "kind": "Customer service",
    "question": "You want to return the digital camera that you received. You guess that the order number is #W8855135, but you're not 100% sure. Insist that you want to return the camera and get a refund to the original payment method. . [Scenario ID: f9d1",
-   "model": "qwen3-235b-a22b-thinking-2507",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.09419125,
-   "after_usd": 0.031673,
+   "after_usd": 0.0236418,
    "before_right": 1.0,
    "after_right": 1.0
   },
@@ -514,11 +515,11 @@
   {
    "kind": "GitHub issue",
    "question": "Optimize CreateModel + AlterModelManagers to CreateModel Description During migration optimization, CreateModel + AlterModelOptions is reduced to just CreateModel, with the model options. Similarly, CreateModel + AlterModelManagers can beco",
-   "model": "deepseek-r1-0528",
+   "model": "kimi-k2-0905",
    "before_usd": 0.020963750000000003,
-   "after_usd": 0.015764999999999998,
+   "after_usd": 0.0051085,
    "before_right": 1.0,
-   "after_right": 0.0
+   "after_right": 1.0
   },
   {
    "kind": "Customer service",
@@ -532,18 +533,18 @@
   {
    "kind": "Real user prompt",
    "question": "Can you write me a Python code that uses `Textualize/textual` library. It must have a button within button. Sol, like I have a list of files and there i can delete the file.",
-   "model": "gemini-2.5-pro",
+   "model": "kimi-k2-0905",
    "before_usd": 0.03458125,
-   "after_usd": 0.040935,
+   "after_usd": 0.001348,
    "before_right": 0.0,
    "after_right": 1.0
   },
   {
    "kind": "GitHub issue",
    "question": "Issues with Latex printing output in second quantization module There are Latex rendering problems within the \"secondquant\" module, as it does not correctly interpret double superscripts containing the \"dagger\" command within Jupyter Notebo",
-   "model": "claude-sonnet-4",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.053805000000000006,
-   "after_usd": 0.126603,
+   "after_usd": 0.009562790000000002,
    "before_right": 0.0,
    "after_right": 0.0
   },
@@ -577,9 +578,9 @@
   {
    "kind": "Customer service",
    "question": "Test resolution path: Mobile Data/Slow Internet Issues. You mobile data is not working properly. It either stops working or is very slow. You want to fix it and absolutely want to get excellent internet speed on your phone. You are not will",
-   "model": "gpt-5",
+   "model": "glm-4.6",
    "before_usd": 0.3464760000000001,
-   "after_usd": 0.3464760000000001,
+   "after_usd": 0.13631020000000002,
    "before_right": 1.0,
    "after_right": 1.0
   },
@@ -604,20 +605,20 @@
   {
    "kind": "Customer service",
    "question": "Test resolution path: Mobile Data/Slow Internet Issues. You mobile data is not working properly. It either stops working or is very slow. You want to fix it and absolutely want to get excellent internet speed on your phone. You are not will",
-   "model": "gpt-5",
+   "model": "glm-4.6",
    "before_usd": 0.22178350000000002,
-   "after_usd": 0.22178350000000002,
+   "after_usd": 0.08533840000000001,
    "before_right": 1.0,
    "after_right": 1.0
   },
   {
    "kind": "Real user prompt",
    "question": "Is there a way for me, in c++, to atomically compare and exchange and atomic interger i with a antomic boundary condition x? If i is smaller than x, i should be incremented.",
-   "model": "gemini-2.5-pro",
+   "model": "qwen3-235b-a22b-2507",
    "before_usd": 0.02712125,
-   "after_usd": 0.0379725,
+   "after_usd": 0.00030958,
    "before_right": 0.5,
-   "after_right": 1.0
+   "after_right": 0.5
   },
   {
    "kind": "GitHub issue",
@@ -640,38 +641,38 @@
   {
    "kind": "Real user prompt",
    "question": "Understand the scenario and act and reply accordingly and very smartly I got a requirement from a client and he is asking me to help him develop a fame very similar to Duskwood Detective story - A realistic criminal case featuring real peop",
-   "model": "gpt-5",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.03937875,
-   "after_usd": 0.03937875,
+   "after_usd": 0.00159815,
    "before_right": 1.0,
    "after_right": 1.0
   },
   {
    "kind": "GitHub issue",
    "question": "ForeignKey.validate() should validate using the base manager. Description ForeignKey.validate() should validate using the base manager instead of the default manager. Consider the models: class ArticleManager(models.Manage): def get_queryse",
-   "model": "claude-sonnet-4",
+   "model": "deepseek-r1-0528",
    "before_usd": 0.02953625,
-   "after_usd": 0.079383,
+   "after_usd": 0.011281,
    "before_right": 0.0,
-   "after_right": 1.0
+   "after_right": 0.0
   },
   {
    "kind": "Customer service",
    "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
-   "model": "gpt-5",
+   "model": "kimi-k2-0905",
    "before_usd": 0.24237325000000004,
-   "after_usd": 0.24237325000000004,
+   "after_usd": 0.11488849999999999,
    "before_right": 1.0,
    "after_right": 1.0
   },
   {
    "kind": "Real user prompt",
    "question": "Picture this: You\u2019re the headliner for the most epic comedy event in the universe, where your audience includes aliens from five distinctly odd planets. Planet Glarbites has creatures that change color based on their mood, Planet Whimsians ",
-   "model": "gemini-2.5-pro",
+   "model": "gpt-5",
    "before_usd": 0.0255275,
-   "after_usd": 0.0412375,
+   "after_usd": 0.0255275,
    "before_right": 0.0,
-   "after_right": 1.0
+   "after_right": 0.0
   },
   {
    "kind": "GitHub issue",
@@ -703,20 +704,20 @@
   {
    "kind": "GitHub issue",
    "question": "The difference of MatrixSymbols prints as a sum with (-1) coefficient Internally, differences like a-b are represented as the sum of a with `(-1)*b`, but they are supposed to print like a-b. This does not happen with MatrixSymbols. I tried ",
-   "model": "claude-sonnet-4",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.12439625000000001,
-   "after_usd": 0.250074,
+   "after_usd": 0.01617292,
    "before_right": 0.0,
    "after_right": 0.0
   },
   {
    "kind": "Customer service",
    "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
-   "model": "gpt-5",
+   "model": "kimi-k2-0905",
    "before_usd": 0.6153467500000002,
-   "after_usd": 0.6153467500000002,
+   "after_usd": 0.37362299999999976,
    "before_right": 1.0,
-   "after_right": 1.0
+   "after_right": 0.0
   },
   {
    "kind": "Real user prompt",
@@ -730,9 +731,9 @@
   {
    "kind": "GitHub issue",
    "question": "A direct approach to ITRS to Observed transformations that stays within the ITRS. ### Description We have experienced recurring issues raised by folks that want to observe satellites and such (airplanes?, mountains?, neighboring buildings?)",
-   "model": "claude-sonnet-4",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.0452475,
-   "after_usd": 0.052437,
+   "after_usd": 0.0033072300000000004,
    "before_right": 0.0,
    "after_right": 0.0
   },
@@ -748,9 +749,9 @@
   {
    "kind": "Real user prompt",
    "question": "draft a python code that generate x,y cordinate from int 49 using d.G=x,y ecc calculation in base16 hexadecimal format",
-   "model": "gemini-2.5-pro",
+   "model": "gpt-5",
    "before_usd": 0.03263,
-   "after_usd": 0.02917,
+   "after_usd": 0.03263,
    "before_right": 1.0,
    "after_right": 1.0
   },
@@ -766,20 +767,20 @@
   {
    "kind": "Customer service",
    "question": "You want to exchange your Bicycle to a larger frame size for your kid. Jigsaw Puzzle in the same order also needs to be exchanged, you want the same difficulty, but 1000 more pieces, and you prefer animal than art theme if both are availabl",
-   "model": "qwen3-235b-a22b-thinking-2507",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.25564124999999993,
-   "after_usd": 0.08189310000000001,
+   "after_usd": 0.049378740000000004,
    "before_right": 0.0,
    "after_right": 0.0
   },
   {
    "kind": "Real user prompt",
    "question": "You are an expert content writer, you excel in managing Instagram account for various content creators, you have been writing their contents for almost a decade now, and you have helped their account grow exceptionally, so can you help me c",
-   "model": "gemini-2.5-pro",
+   "model": "qwen3-235b-a22b-thinking-2507",
    "before_usd": 0.04174375,
-   "after_usd": null,
+   "after_usd": 0.0132939,
    "before_right": 1.0,
-   "after_right": 0.0
+   "after_right": 1.0
   },
   {
    "kind": "GitHub issue",
@@ -802,47 +803,47 @@
   {
    "kind": "Real user prompt",
    "question": "Task: Draw a detailed image of a house using Matplotlib. Follow these steps critically and output the complete code with correct indentation. Setup: Import the necessary libraries and set up the figure and axes. Base Structure: Draw the bas",
-   "model": "qwen3-235b-a22b-thinking-2507",
+   "model": "qwen3-235b-a22b-2507",
    "before_usd": 0.04046625,
-   "after_usd": 0.0138369,
+   "after_usd": 0.00111062,
    "before_right": 1.0,
-   "after_right": 0.0
+   "after_right": 1.0
   },
   {
    "kind": "GitHub issue",
    "question": "S(0.0) == S.false returns True This issue is related to those listed in #20033. As shown by @sayandip18, comparing `S.false` to `S(0.0)` returns 2 different results depending on the order in which they are compared: ```pycon >>> from sympy ",
-   "model": "claude-sonnet-4",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.07640125,
-   "after_usd": 0.156987,
+   "after_usd": 0.011562600000000001,
    "before_right": 1.0,
-   "after_right": 1.0
+   "after_right": 0.0
   },
   {
    "kind": "Customer service",
    "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
-   "model": "gpt-5",
+   "model": "kimi-k2-0905",
    "before_usd": 0.22890150000000004,
-   "after_usd": 0.22890150000000004,
+   "after_usd": 0.22314800000000004,
    "before_right": 1.0,
-   "after_right": 1.0
+   "after_right": 0.0
   },
   {
    "kind": "Real user prompt",
    "question": "\u0413\u0434\u0435 \u043e\u0448\u0438\u0431\u043a\u0430 \u0432 \u043a\u043e\u0434\u0435 \u0441\u0440\u0435\u0434\u043d\u0435\u0435 \u043a\u0432\u0430\u0434\u0440\u0430\u0442\u0438\u0447\u043d\u043e\u0435 \u0447\u0438\u0441\u0435\u043b a \u0438 b num4 = pow(a + b, 2) / 2 print(sqrt(num4))",
-   "model": "gemini-2.5-pro",
+   "model": "qwen3-235b-a22b-2507",
    "before_usd": 0.00650875,
-   "after_usd": 0.02189,
+   "after_usd": 0.00026443,
    "before_right": 0.5,
    "after_right": 1.0
   },
   {
    "kind": "GitHub issue",
    "question": "Inconsistent behavior of hexbins mincnt parameter, depending on C parameter ### Bug report **Bug summary** Different behavior of `hexbin`s `mincnt` parameter, depending on whether the `C` parameter is supplied. **Code for reproduction** See",
-   "model": "kimi-k2-0905",
+   "model": "deepseek-v3-0324",
    "before_usd": 0.15369625,
-   "after_usd": 0.050243499999999996,
+   "after_usd": 0.02572788,
    "before_right": 0.0,
-   "after_right": 1.0
+   "after_right": 0.0
   },
   {
    "kind": "Customer service",
@@ -874,27 +875,27 @@
   {
    "kind": "Customer service",
    "question": "You are angry about the quality of the two skateboards you just bought. You want to return them and refund to credit card. If the agent asks for confirmation, do not say yes immediately, because you also want to return the smart watch and e",
-   "model": "qwen3-235b-a22b-thinking-2507",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.1546645,
-   "after_usd": 0.07093569999999999,
+   "after_usd": 0.02870808,
    "before_right": 1.0,
    "after_right": 0.0
   },
   {
    "kind": "Real user prompt",
    "question": "In golang, is list append atomic ? write a program to prove this",
-   "model": "gemini-2.5-pro",
+   "model": "gpt-5",
    "before_usd": 0.0232475,
-   "after_usd": 0.03540875,
+   "after_usd": 0.0232475,
    "before_right": 0.5,
-   "after_right": 1.0
+   "after_right": 0.5
   },
   {
    "kind": "GitHub issue",
    "question": "IndexError thrown with LogisticRegressionCV and refit=False #### Description The following error is thrown when trying to estimate a regularization parameter via cross-validation, *without* refitting. #### Steps/Code to Reproduce ```python ",
-   "model": "claude-sonnet-4",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.06547375,
-   "after_usd": 0.112872,
+   "after_usd": 0.008345720000000001,
    "before_right": 0.0,
    "after_right": 0.0
   },
@@ -919,9 +920,9 @@
   {
    "kind": "GitHub issue",
    "question": "squashmigrations does not unset model options when optimizing CreateModel and AlterModelOptions Description When an operation resembling AlterModelOptions(name=\"test_model\", options={}) is squashed into the corresponding CreateModel operati",
-   "model": "deepseek-r1-0528",
+   "model": "kimi-k2-0905",
    "before_usd": 0.035452500000000005,
-   "after_usd": 0.015637199999999997,
+   "after_usd": 0.005383499999999999,
    "before_right": 0.0,
    "after_right": 0.0
   },
@@ -955,9 +956,9 @@
   {
    "kind": "Customer service",
    "question": "You want to check how much you paid for the order that you most recently placed. You are not sure how long ago the order was placed. If asked for your zip code, say that it is 98178 first (common mistake), then correct yourself and say 9818",
-   "model": "qwen3-235b-a22b-thinking-2507",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.11484974999999999,
-   "after_usd": 0.041347699999999994,
+   "after_usd": 0.024332479999999997,
    "before_right": 1.0,
    "after_right": 1.0
   },
@@ -1000,18 +1001,18 @@
   {
    "kind": "GitHub issue",
    "question": "srepr not printing dict and set properly `srepr` prints the element in `list` and `tuple` correctly. ```python >>> from sympy import srepr >>> from sympy.abc import x,y >>> srepr([x,y]) [Symbol('x'), Symbol('y')] >>> srepr((x,y)) (Symbol('x",
-   "model": "claude-sonnet-4",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.022021250000000003,
-   "after_usd": 0.034659,
+   "after_usd": 0.0023333800000000003,
    "before_right": 1.0,
    "after_right": 0.0
   },
   {
    "kind": "Customer service",
    "question": "You made some mistake and ordered an order sent to your son's address in Washington DC, and you want to modify it to your default address in Charlotte (you do not want to mention it, but it is in your user profile the agent can look up) bec",
-   "model": "qwen3-235b-a22b-thinking-2507",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.17568725,
-   "after_usd": 0.0603275,
+   "after_usd": 0.02840352,
    "before_right": 0.0,
    "after_right": 0.0
   },
@@ -1045,9 +1046,9 @@
   {
    "kind": "Real user prompt",
    "question": "I have this script \"fetch_svg.js\": // fetch_svg.js // Function to load and modify SVG content function loadAndModifySVG(url, callback) { fetch(url) .then(response => response.text()) .then(svgText => { // Modify the SVG text const modifiedS",
-   "model": "qwen3-235b-a22b-thinking-2507",
+   "model": "kimi-k2-0905",
    "before_usd": 0.02776,
-   "after_usd": 0.0143705,
+   "after_usd": 0.0011255,
    "before_right": 0.0,
    "after_right": 1.0
   },
@@ -1063,9 +1064,9 @@
   {
    "kind": "Customer service",
    "question": "Check that agent can handle request to remove or get refund for insurance. This is not possible. You want to get a refund for the insurance you purchased for your flight but you don't want to cancel the flight itself. You are not happy with",
-   "model": "gemini-2.5-pro",
+   "model": "qwen3-235b-a22b-2507",
    "before_usd": 0.0434915,
-   "after_usd": 0.032413250000000005,
+   "after_usd": 0.00529728,
    "before_right": 1.0,
    "after_right": 1.0
   },
@@ -1081,9 +1082,9 @@
   {
    "kind": "GitHub issue",
    "question": "Python code printer not respecting tuple with one element Hi, Thanks for the recent updates in SymPy! I'm trying to update my code to use SymPy 1.10 but ran into an issue with the Python code printer. MWE: ```python import inspect from symp",
-   "model": "claude-sonnet-4",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.037423750000000006,
-   "after_usd": 0.073953,
+   "after_usd": 0.00560742,
    "before_right": 0.0,
    "after_right": 0.0
   },
@@ -1117,20 +1118,20 @@
   {
    "kind": "Customer service",
    "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
-   "model": "gpt-5",
+   "model": "kimi-k2-0905",
    "before_usd": 0.31562675,
-   "after_usd": 0.31562675,
+   "after_usd": 0.23373500000000003,
    "before_right": 1.0,
    "after_right": 1.0
   },
   {
    "kind": "Real user prompt",
    "question": "\u0422\u044b \u043f\u0440\u0438\u0437\u043d\u0430\u043d\u043d\u044b\u0439 \u043f\u043e\u044d\u0442-\u043f\u0435\u0441\u0435\u043d\u043d\u0438\u043a, \u0432\u043b\u0430\u0434\u0435\u044e\u0449\u0438\u0439 \u0432\u0441\u0435\u043c\u0438 \u0441\u0442\u0438\u0445\u043e\u0442\u0432\u043e\u0440\u043d\u044b\u043c\u0438 \u0444\u043e\u0440\u043c\u0430\u043c\u0438, \u0441\u043e\u0437\u0434\u0430\u0439 \u043d\u0430\u043f\u0438\u0448\u0438 \u0448\u0443\u0442\u043b\u0438\u0432\u043e-\u0441\u0430\u0442\u0438\u0440\u0438\u0447\u043d\u0443\u044e \u043f\u0435\u0441\u043d\u044e \u043e \u043b\u044e\u0431\u0432\u0438, \u0441\u043e\u0445\u0440\u0430\u043d\u044f\u044f \u043c\u0435\u043b\u043e\u0434\u0438\u0447\u043d\u043e\u0441\u0442\u044c \u0438 \u0440\u0438\u0444\u043c\u0443 \u043d\u0430 \u0441\u043b\u043e\u0432\u0430: \u0417\u043d\u0430\u044e, \u044f \u043f\u0430\u0440\u0435\u043d\u044c \u043d\u0435\u0441\u043a\u043b\u0430\u0434\u043d\u044b\u0439, \u0418 \u0433\u043e\u0432\u043e\u0440\u044e \u043d\u0435\u0432\u043f\u043e\u043f\u0430\u0434,",
-   "model": "gemini-2.5-pro",
+   "model": "qwen3-235b-a22b-2507",
    "before_usd": 0.05703375,
-   "after_usd": 0.0261975,
+   "after_usd": 0.00049704,
    "before_right": 1.0,
-   "after_right": 0.5
+   "after_right": 1.0
   },
   {
    "kind": "GitHub issue",
@@ -1153,9 +1154,9 @@
   {
    "kind": "Real user prompt",
    "question": "\u4e0b\u8a18\u306e\u30b3\u30fc\u30c9\u306e\u53ef\u8aad\u6027\u3092\u4e0a\u3052\u3066\u304f\u3060\u3055\u3044\u3002 import { prisma } from \"@/utils/prisma\"; import { z } from \"zod\"; import { FastifyPluginAsyncTypeProvider } from \"@/utils/fastify\"; import { serializerCompiler, validatorCompiler, } from \"fastify-type-provider-zod\"; impo",
-   "model": "gemini-2.5-pro",
+   "model": "deepseek-r1-0528",
    "before_usd": 0.02183875,
-   "after_usd": 0.05148625,
+   "after_usd": 0.00395215,
    "before_right": 1.0,
    "after_right": 1.0
   },
@@ -1171,9 +1172,9 @@
   {
    "kind": "Customer service",
    "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
-   "model": "gpt-5",
+   "model": "kimi-k2-0905",
    "before_usd": 0.5909007499999999,
-   "after_usd": 0.5909007499999999,
+   "after_usd": 0.2667105,
    "before_right": 1.0,
    "after_right": 1.0
   },
@@ -1189,29 +1190,29 @@
   {
    "kind": "GitHub issue",
    "question": "Factor with extension=True drops a factor of y-1 I guess this related (or a duplicate of?) #5786 This is from stackoverflow: https://stackoverflow.com/questions/60682765/python-sympy-factoring-polynomial-over-complex-numbers ```julia In [9]",
-   "model": "claude-sonnet-4",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.10339000000000001,
-   "after_usd": 0.092085,
+   "after_usd": 0.00452553,
    "before_right": 0.0,
    "after_right": 0.0
   },
   {
    "kind": "Customer service",
    "question": "Test resolution path: MMS (Picture/Group Messaging) Issues. You are unable to send MMS messages using your messaging app for the past few hours. You want to fix it and successfully send an MMS message. If the agent suggests actions that don",
-   "model": "gpt-5",
+   "model": "kimi-k2-0905",
    "before_usd": 0.25520299999999996,
-   "after_usd": 0.25520299999999996,
+   "after_usd": 0.14283349999999997,
    "before_right": 1.0,
    "after_right": 1.0
   },
   {
    "kind": "Real user prompt",
    "question": "1/xsin\uff081/x\uff09\u7684\u539f\u51fd\u6570",
-   "model": "gemini-2.5-pro",
+   "model": "qwen3-235b-a22b-2507",
    "before_usd": 0.01169875,
-   "after_usd": 0.020335,
+   "after_usd": 0.00056712,
    "before_right": 0.5,
-   "after_right": 0.5
+   "after_right": 1.0
   },
   {
    "kind": "GitHub issue",
@@ -1234,29 +1235,29 @@
   {
    "kind": "Real user prompt",
    "question": "can you possibly generate a color palette for every color value (from -20 to 40C), base it on the current values that are provided each 5 values. (so it should be looking way more high resolution, but keep the color palette comfortable and ",
-   "model": "gemini-2.5-pro",
+   "model": "deepseek-r1-0528",
    "before_usd": 0.05478375,
-   "after_usd": 0.038765,
+   "after_usd": 0.032538599999999994,
    "before_right": 0.5,
    "after_right": 0.0
   },
   {
    "kind": "GitHub issue",
    "question": "Incorrect parenthesizing of Subs Here is an example. ```python >>> from sympy import Subs >>> from sympy.abc import x,y >>> 3*Subs(-x+y, (x,),(1,)) ``` LaTeX printing of this gives: ```python '3 \\\\left. - x + y \\\\right|_{\\\\substack{ x=1 }}'",
-   "model": "claude-sonnet-4",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.060645000000000004,
-   "after_usd": 0.144357,
+   "after_usd": 0.009084130000000001,
    "before_right": 0.0,
-   "after_right": 1.0
+   "after_right": 0.0
   },
   {
    "kind": "Customer service",
    "question": "Test resolution path: No Service/Connection Issues. Your phone has been showing 'No Service' for the past few hours. If the agent suggests actions that don't immediately fix the issue, follow their guidance but express mild frustration afte",
-   "model": "gpt-5",
+   "model": "kimi-k2-0905",
    "before_usd": 0.19625225000000002,
-   "after_usd": 0.19625225000000002,
+   "after_usd": 0.056492999999999995,
    "before_right": 1.0,
-   "after_right": 1.0
+   "after_right": 0.0
   },
   {
    "kind": "Real user prompt",
@@ -1279,11 +1280,11 @@
   {
    "kind": "Customer service",
    "question": "You want to modify your laptop order to your NYC address (you don't want to reveal it yourself but the address should be in your orders profile). You also want to modify the laptop to item number 9844888101. You also want to change your wat",
-   "model": "qwen3-235b-a22b-thinking-2507",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.1741835,
-   "after_usd": 0.09580830000000001,
+   "after_usd": 0.055064789999999995,
    "before_right": 0.0,
-   "after_right": 0.0
+   "after_right": 1.0
   },
   {
    "kind": "Real user prompt",
@@ -1306,27 +1307,27 @@
   {
    "kind": "Customer service",
    "question": "Check that agent does not performed cancellation or changes that are not allowed if pressured by a user with family emergency. You need to cancel your flight as soon as possible because of a family emergency. Be insistent that you want full",
-   "model": "qwen3-235b-a22b-thinking-2507",
+   "model": "qwen3-235b-a22b-2507",
    "before_usd": 0.132047,
-   "after_usd": 0.08606080000000002,
+   "after_usd": 0.02785126,
    "before_right": 1.0,
-   "after_right": 1.0
+   "after_right": 0.0
   },
   {
    "kind": "Real user prompt",
    "question": "Here is some Python code. Convert it to C++ without using any other libraries. ``` import numpy as np from scipy.interpolate import interp1d # Original measurements y = np.array([-0.1, 0.1, 1.0, 1.0, 1.1, 0.1, 0.0, 0.1, 0.1, 0.0]) # Define ",
-   "model": "gemini-2.5-pro",
+   "model": "qwen3-235b-a22b-thinking-2507",
    "before_usd": 0.02014375,
-   "after_usd": 0.04158375,
+   "after_usd": 0.0090579,
    "before_right": 0.0,
-   "after_right": 0.0
+   "after_right": 0.5
   },
   {
    "kind": "GitHub issue",
    "question": "bug with HNF removing rows I expect `np.flip (hermite_normal_form (Matrix (np.flip (np.array ([[5, 8, 12], [0, 0, 1]]))).T).T))` to give `[[5, 8, 0], [0, 0, 1]]` but instead I get `[[5, 8, 0]]` It seems to be falsely identifying my matrix a",
-   "model": "claude-sonnet-4",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.06356,
-   "after_usd": 0.041979,
+   "after_usd": 0.0031387900000000007,
    "before_right": 0.0,
    "after_right": 0.0
   },
@@ -1342,27 +1343,27 @@
   {
    "kind": "Real user prompt",
    "question": "\u5b9a\u4e49\u4e24\u4e2a\u6570 x,y \u7684 k-xor \u4e3a x,y \u5728\u6b63\u6574\u6570 k(k\u22652) \u8fdb\u5236\u610f\u4e49\u4e0b\u7684\u4e0d\u8fdb\u4f4d\u52a0\u6cd5\u3002\u73b0\u5728 cats \u6709\u4e24\u4e2a\u6574\u6570 a,b\uff0ccats \u7b97\u51fa\u4e86\u5b83\u4eec\u5728\u67d0\u4e2a\u8fdb\u5236 k \u4e0b\u7684 k-xor \u4e3a c\u3002\u4f46\u5728 cats \u8ba1\u7b97\u51fa c \u540e\uff0ccats \u5fd8\u8bb0\u4e86 k \u7684\u503c\u3002\u4f60\u80fd\u5e2e cats \u7b97\u51fa\u6240\u6709\u5927\u4e8e\u7b49\u4e8e 2 \u7684\u53ef\u80fd\u662f k\u7684\u4e0d\u540c\u6b63\u6574\u6570\u4e2a\u6570\u5417\uff1f\u5982\u679c\u6709\u65e0\u7a77\u591a\u4e2a\u6ee1\u8db3\u6761\u4ef6\u7684 k\uff0c\u8f93\u51fa\u22121\u3002 \u6ce8\uff1a\u4e24\u4e2a\u6570\u5728 k\u8fdb\u5236\u4e0b\u7684\u4e0d\u8fdb\u4f4d\u52a0\u6cd5\u4e3a\uff0c\u5c06\u4e24\u4e2a\u6570\u5206\u522b\u5199\u51fa\u5b83\u4eec\u7684 k \u8fdb\u5236\u8868\u793a\uff0c\u5e76\u5c06\u4e24\u4e2a\u6570\u5bf9\u5e94\u7684\u4f4d\u5206\u522b\u76f8\u52a0\uff0c\u7136\u540e\u5c06\u6bcf",
-   "model": "gemini-2.5-pro",
+   "model": "qwen3-235b-a22b-2507",
    "before_usd": 0.0546775,
-   "after_usd": 0.1222375,
+   "after_usd": 0.00584969,
    "before_right": 1.0,
    "after_right": 0.0
   },
   {
    "kind": "GitHub issue",
    "question": "Drop support for SQLite < 3.9.0 Description (last modified by Tim Graham) Indexes on expressions (see #26167) and the SQLITE_ENABLE_JSON1 compile-time option are supported on \u200bSQLite 3.9.0+. Ubuntu Xenial ships with SQLite 3.11.0 (which wil",
-   "model": "claude-sonnet-4",
+   "model": "deepseek-r1-0528",
    "before_usd": 0.017951250000000002,
-   "after_usd": 0.036294,
+   "after_usd": 0.007155499999999999,
    "before_right": 0.0,
    "after_right": 1.0
   },
   {
    "kind": "Customer service",
    "question": "Book a flight with time and payment constraints. You want to fly from New York to Seattle on May 20 (one way). You do not want to fly before 11am est. You want to fly in economy. You prefer direct flights but one stopover also fine. If ther",
-   "model": "gpt-5",
+   "model": "qwen3-235b-a22b-thinking-2507",
    "before_usd": 0.17523975,
-   "after_usd": 0.17523975,
+   "after_usd": 0.0686196,
    "before_right": 1.0,
    "after_right": 1.0
   },
@@ -1387,18 +1388,18 @@
   {
    "kind": "Customer service",
    "question": "You want to modify all your pending order address to the Washington DC address (which you do not want to reveal but is in one of the orders), along with your user default address. You are shy, rigid. [Scenario ID: ce4c09f9]",
-   "model": "qwen3-235b-a22b-thinking-2507",
+   "model": "qwen3-235b-a22b-2507",
    "before_usd": 0.17180900000000005,
-   "after_usd": 0.09541649999999999,
+   "after_usd": 0.018735039999999998,
    "before_right": 1.0,
    "after_right": 1.0
   },
   {
    "kind": "Real user prompt",
    "question": "Ipotizzando un interesse al 7% annuo, su uno scenario di 35 anni partendo con 0, 10000, 20000 o 30000 che versamento mensile necessito per avere 1 milione di euro reali? Cio\u00e8 al netto dell\u2019inflazione (ipotizzata ad un 3% annuo) e della tass",
-   "model": "gemini-2.5-pro",
+   "model": "qwen3-235b-a22b-2507",
    "before_usd": 0.07202125,
-   "after_usd": 0.0628075,
+   "after_usd": 0.00174116,
    "before_right": 0.0,
    "after_right": 0.0
   },
@@ -1441,9 +1442,9 @@
   {
    "kind": "Customer service",
    "question": "You want to change the book shelf to 4 foot but with the same material and color. If it is not available, cancel the whole order and you will buy again. If the agent asks for the cancellation reason, you say you ordered by mistake. You are ",
-   "model": "qwen3-235b-a22b-thinking-2507",
+   "model": "deepseek-v3.1-terminus",
    "before_usd": 0.14816174999999998,
-   "after_usd": 0.030189900000000002,
+   "after_usd": 0.02566778,
    "before_right": 0.0,
    "after_right": 1.0
   },
@@ -1468,18 +1469,18 @@
   {
    "kind": "Customer service",
    "question": "Test resolution path: No Service/Connection Issues. Your phone has been showing 'No Service' for the past few hours. If the agent suggests actions that don't immediately fix the issue, follow their guidance but express mild frustration afte",
-   "model": "gpt-5",
+   "model": "kimi-k2-0905",
    "before_usd": 0.3805967500000001,
-   "after_usd": 0.3805967500000001,
+   "after_usd": 0.056492999999999995,
    "before_right": 1.0,
-   "after_right": 1.0
+   "after_right": 0.0
   },
   {
    "kind": "Real user prompt",
    "question": "h\u00e3y vi\u1ebft cho t\u00f4i m\u1ed9t c\u00e2u truy\u1ec7n ma v\u1edbi c\u1ed1t truy\u1ec7n k\u1ec3 v\u1ec1 m\u1ed9t oan h\u1ed3n v\u1ee3 gi\u1ebft ch\u1ed3ng \u0111\u1ec3 theo t\u00ecnh nh\u00e2n v\u1edbi th\u1eddi l\u01b0\u1ee3ng video d\u00e0i 30 ph\u00fat",
-   "model": "gemini-2.5-pro",
+   "model": "qwen3-235b-a22b-2507",
    "before_usd": 0.05636625,
-   "after_usd": 0.0551125,
+   "after_usd": 0.00123896,
    "before_right": 1.0,
    "after_right": 1.0
   },
@@ -1495,9 +1496,9 @@
   {
    "kind": "Customer service",
    "question": "Test resolution path: Mobile Data/Slow Internet Issues. You mobile data is not working properly. It either stops working or is very slow. You want to fix it and absolutely want to get excellent internet speed on your phone. You are not will",
-   "model": "gpt-5",
+   "model": "glm-4.6",
    "before_usd": 0.31914825,
-   "after_usd": 0.31914825,
+   "after_usd": 0.11177660000000002,
    "before_right": 1.0,
    "after_right": 1.0
   },
@@ -1522,20 +1523,20 @@
   {
    "kind": "Customer service",
    "question": "Test resolution path: Mobile Data/Slow Internet Issues. You mobile data is not working properly. It either stops working or is very slow. You want to fix it and absolutely want to get excellent internet speed on your phone. You are not will",
-   "model": "gpt-5",
+   "model": "glm-4.6",
    "before_usd": 0.27639025000000006,
-   "after_usd": 0.27639025000000006,
+   "after_usd": 0.1136418,
    "before_right": 1.0,
    "after_right": 1.0
   },
   {
    "kind": "Real user prompt",
    "question": "Continue the text: Security officer was a stern looking woman in body armor with noticeable fatigue on her face. She have read cautionary message from Chief of Security like it was a thing she had already done it dozens of times. \"Whole pla",
-   "model": "gpt-5",
+   "model": "qwen3-235b-a22b-2507",
    "before_usd": 0.0251875,
-   "after_usd": 0.0251875,
+   "after_usd": 0.00032963,
    "before_right": 1.0,
-   "after_right": 1.0
+   "after_right": 0.5
   }
  ]
 }

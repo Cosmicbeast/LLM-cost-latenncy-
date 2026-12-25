@@ -4,7 +4,7 @@
 
 50 tasks each from SWE-bench (GitHub issues), tau2 (customer service) and Arena-Hard (prompts from real users), as recorded by
 LLMRouterBench. The router never saw these tasks. How much a right answer is worth is chosen on its training tasks alone:
-the cheapest setting that is at least as accurate as GPT-5 there.
+the cheapest setting that is at least as accurate as GPT-5 there. A model that is expected to cost more than GPT-5 is never picked.
 """
 
 import json
@@ -16,14 +16,15 @@ import numpy as np
 from routerbench import BEST, HERE, MODELS, SEEDS, WORTH, Bench, features, guesses
 
 KINDS = {"swe-bench": "GitHub issue", "tau2": "Customer service", "arenahard": "Real user prompt"}
-EACH, SHOWN = 50, SEEDS[0]
+EACH, SHOWN, FOLDS = 50, SEEDS[0], 4
 RESULT = HERE / "results" / "real_world.json"
 
 
 def pick(bench: Bench, X, train: np.ndarray, test: np.ndarray, worths: list[float]) -> list[np.ndarray]:
     right, dollars = guesses(X[train], X[test], bench.score[train], bench.cost[train])
-    missing = np.isnan(bench.score[test])
-    return [np.where(missing, -np.inf, w * right - dollars).argmax(1) for w in worths]
+    # GPT-5 itself always stays allowed, so there is always a choice.
+    barred = np.isnan(bench.score[test]) | (dollars > dollars[:, [BEST]])
+    return [np.where(barred, -np.inf, w * right - dollars).argmax(1) for w in worths]
 
 
 def accuracy(bench: Bench, rows: np.ndarray, picked: np.ndarray) -> float:
@@ -35,14 +36,14 @@ def accuracy(bench: Bench, rows: np.ndarray, picked: np.ndarray) -> float:
 def one_seed(seed: int) -> dict:
     bench, rng = Bench(), np.random.default_rng(seed)
     train, test = bench.split(seed)
-    # Set one fifth of the training tasks aside to choose the setting. The same prompt never lands on both sides.
+    # Every training task is predicted once by a router that has not seen it. The same prompt never lands on both sides.
     names: dict[str, int] = {}
     group = np.array([names.setdefault(bench.rows[i]["prompt"], len(names)) for i in train])
-    aside = rng.permutation(len(names))[group] < len(names) / 5
-    fit_on, tune_on = train[~aside], train[aside]
-    tune_on = tune_on[np.isin(bench.dataset[tune_on], list(KINDS))]
+    fold, ours = rng.permutation(len(names))[group] % FOLDS, np.isin(bench.dataset[train], list(KINDS))
+    parts = [(train[fold != f], train[(fold == f) & ours]) for f in range(FOLDS)]
+    tune_on = np.concatenate([use_on for _, use_on in parts])
     goal = accuracy(bench, tune_on, np.full(len(tune_on), BEST))
-    picks = pick(bench, features(bench, fit_on), fit_on, tune_on, WORTH)
+    picks = [np.concatenate(p) for p in zip(*(pick(bench, features(bench, fit_on), fit_on, use_on, WORTH) for fit_on, use_on in parts))]
     worth = next((w for w, p in zip(WORTH, picks) if accuracy(bench, tune_on, p) >= goal), WORTH[-1])
 
     test = test[np.isin(bench.dataset[test], list(KINDS))]

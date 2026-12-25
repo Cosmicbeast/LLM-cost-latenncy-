@@ -87,15 +87,16 @@ The other rows are the [published numbers](https://ynulihao.github.io/LLMRouterB
 
 | Tasks | GPT-5, per task | Our router | Saved (95% range) | Right answers | Change in points (95% range) |
 |---|---|---|---|---|---|
-| **All 150** | $0.1095 | $0.0887 | **19%** (11 to 27) | 47.3% to 52.0% | +4.7 (-3.3 to +12.3) |
-| GitHub issues (SWE-bench) | $0.0535 | $0.0473 | 12% (-12 to 32) | 12% to 26% | +14 (-2 to +30) |
-| Customer service (tau2) | $0.2336 | $0.1760 | 25% (16 to 35) | 64% to 62% | -2 (-12 to +8) |
-| Real user prompts (Arena-Hard) | $0.0372 | $0.0397 | -7% (-32 to 16) | 66% to 68% | +2 (-12 to +17) |
+| **All 150** | $0.1084 | $0.0447 | **59%** (53 to 64) | 47.3% to 50.3% | +3 (-5 to +11) |
+| GitHub issues (SWE-bench) | $0.0535 | $0.0190 | 65% (56 to 72) | 12% to 20% | +8 (-6 to +22) |
+| Customer service (tau2) | $0.2336 | $0.0905 | 61% (55 to 67) | 64% to 56% | -8 (-24 to +8) |
+| Real user prompts (Arena-Hard) | $0.0368 | $0.0243 | 34% (8 to 56) | 66% to 75% | +9 (-3 to +21) |
 
-- The saving is clear for all tasks together and for customer service. For real user prompts there is none.
-- It depends on the setting chosen in training. With the benchmark's five ways to split the data, all 459 unseen tasks saved 15%, 58%, 52%, 32% and 49%. The 150 tasks come from the first split, which was fixed beforehand and turned out to be the lowest.
+- **49% is the fairer number.** With the benchmark's five ways to split the data, all 459 unseen tasks saved 59%, 61%, 57%, 46% and 20%, on average 49%, with +3.8 points on average.
+- **Second version.** The first saved 19% on these 150 tasks and 41% on average over the five splits (+4.6 points), and it cost more than GPT-5 on 36 tasks. Two changes were decided before the second run: a model that is expected to cost more than GPT-5 is never picked, and the setting is chosen on all training tasks instead of one fifth. It is now dearer on 11 tasks. The same tasks were used for both versions, so a fresh set could give a slightly lower number.
+- Customer service may have lost quality: 4 fewer of 50 tasks were solved. That is too few to be sure.
 - The router was trained on other tasks of the same kinds. This is not the estimate that `auto` uses in the proxy.
-- Tasks with a failed call (3 of 150) are left out of the cost.
+- Tasks with a failed call (1 of 150) are left out of the cost.
 
 ## Other free benchmarks
 

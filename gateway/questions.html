@@ -65,16 +65,17 @@ main{padding-bottom:56px}
   <section hidden>
     <h2>Real-world tasks</h2>
     <p class="note">GitHub issues (SWE-bench), customer service (tau2) and prompts from real users (Arena-Hard). Before is GPT-5 for every task, after is the model our router picked. Answers and costs were recorded by LLMRouterBench.</p>
+    <p class="note">✓ right: the bug fix passed the tests, the customer's task was completed, or a judge preferred the answer. ✕ wrong: it did not. The mark is about the model's answer, not about you or the cost.</p>
     <div id="real_world"></div>
   </section>
   <section hidden>
     <h2>Exam questions, small model</h2>
-    <p class="note">Real Gemini calls to gemini-3.5-flash-lite. Before is high effort, after is minimal effort.</p>
+    <p class="note">Real Gemini calls to gemini-3.5-flash-lite. Before is high effort, after is minimal effort. ✓ right means that the model chose the official answer of the exam.</p>
     <div id="small"></div>
   </section>
   <section hidden>
     <h2>Exam questions, big model</h2>
-    <p class="note">Real Gemini calls to gemini-helium. Before is high effort, after is low effort. Grows by about 8 questions a day.</p>
+    <p class="note">Real Gemini calls to gemini-helium. Before is high effort, after is low effort. ✓ right means that the model chose the official answer. Grows by about 8 questions a day.</p>
     <div id="big"></div>
   </section>
 </main>
