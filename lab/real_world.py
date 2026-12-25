@@ -1,12 +1,14 @@
 """150 real-world tasks: GPT-5 for everything (before) against our router (after). No model calls: answers and costs are recorded.
 
     uv run lab/real_world.py
+    uv run lab/real_world.py --seeds 1 2 3 4 5   # other random splits; prints them and saves nothing
 
 50 tasks each from SWE-bench (GitHub issues), tau2 (customer service) and Arena-Hard (prompts from real users), as recorded by
 LLMRouterBench. The router never saw these tasks. How much a right answer is worth is chosen on its training tasks alone:
 the cheapest setting that is at least as accurate as GPT-5 there. A model that is expected to cost more than GPT-5 is never picked.
 """
 
+import argparse
 import json
 import re
 from concurrent.futures import ProcessPoolExecutor
@@ -69,9 +71,26 @@ def title(prompt: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<!--.*?-->", " ", text, flags=re.S)).strip()[:240]
 
 
+def line(name: str, c: dict) -> None:
+    print(f"{name:18} {c['tasks']:4} tasks  ${c['before_usd']:.4f} -> ${c['after_usd']:.4f}  saved {c['saved']:.0%} [{c['saved_range'][0]:.0%} to {c['saved_range'][1]:.0%}]"
+          f"  right {c['before_right']:.1%} -> {c['after_right']:.1%}  {c['points']:+.1f} points [{c['points_range'][0]:+.1f} to {c['points_range'][1]:+.1f}]")
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--seeds", type=int, nargs="+")
+    seeds = parser.parse_args().seeds
     with ProcessPoolExecutor(3) as pool:
-        runs = list(pool.map(one_seed, SEEDS))
+        runs = list(pool.map(one_seed, seeds or SEEDS))
+    if seeds:
+        bench, found = Bench(), []
+        for r in runs:
+            found.append(compare(bench, r["test"], r["picked"]))
+            line(f"split {r['seed']}, {r['worth']}", found[-1])
+        for k, name in KINDS.items():
+            parts = [compare(bench, r["test"][m], r["picked"][m]) for r in runs for m in [bench.dataset[r["test"]] == k]]
+            print(f"{name:18} average saved {np.mean([p['saved'] for p in parts]):.0%}, {np.mean([p['points'] for p in parts]):+.1f} points")
+        return print(f"Average            saved {np.mean([c['saved'] for c in found]):.0%}, {np.mean([c['points'] for c in found]):+.1f} points")
     bench, shown = Bench(), next(r for r in runs if r["seed"] == SHOWN)
     rng, rows, picked = np.random.default_rng(0), [], []
     for kind in KINDS:
@@ -89,8 +108,6 @@ def main() -> None:
                       for i, m in (pair for one_of_each in zip(*np.split(np.c_[rows, picked], len(KINDS))) for pair in one_of_each)],
     }
     RESULT.write_text(json.dumps(result, indent=1), encoding="utf-8")
-    line = lambda name, c: print(f"{name:18} {c['tasks']:4} tasks  ${c['before_usd']:.4f} -> ${c['after_usd']:.4f}  saved {c['saved']:.0%} [{c['saved_range'][0]:.0%} to {c['saved_range'][1]:.0%}]"
-                                 f"  right {c['before_right']:.1%} -> {c['after_right']:.1%}  {c['points']:+.1f} points [{c['points_range'][0]:+.1f} to {c['points_range'][1]:+.1f}]")
     line("150 tasks", result["all"])
     for name, c in result["kinds"].items():
         line(name, c)

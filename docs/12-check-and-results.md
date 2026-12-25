@@ -94,7 +94,8 @@ The other rows are the [published numbers](https://ynulihao.github.io/LLMRouterB
 
 - **49% is the fairer number.** With the benchmark's five ways to split the data, all 459 unseen tasks saved 59%, 61%, 57%, 46% and 20%, on average 49%, with +3.8 points on average.
 - **Second version.** The first saved 19% on these 150 tasks and 41% on average over the five splits (+4.6 points), and it cost more than GPT-5 on 36 tasks. Two changes were decided before the second run: a model that is expected to cost more than GPT-5 is never picked, and the setting is chosen on all training tasks instead of one fifth. It is now dearer on 11 tasks. The same tasks were used for both versions, so a fresh set could give a slightly lower number.
-- Customer service may have lost quality: 4 fewer of 50 tasks were solved. That is too few to be sure.
+- **Repeated on five new random splits** (`--seeds 1 2 3 4 5`): 47% to 59% saved, 55% on average, with +3.9 points. The savings were not luck. The splits share tasks with each other, so they are not five independent tests.
+- **Customer service gets worse:** -13 points on average over the new splits, while saving 55%. GitHub issues gain 14 points and real user prompts 3. The setting only protects the average of the three, so for customer service alone, GPT-5 is still the safer choice.
 - The router was trained on other tasks of the same kinds. This is not the estimate that `auto` uses in the proxy.
 - Tasks with a failed call (1 of 150) are left out of the cost.
 
