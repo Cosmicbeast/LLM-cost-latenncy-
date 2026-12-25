@@ -12,6 +12,7 @@ from cache import Cache
 from costs import Totals, cost, count_tokens
 from fake_backend import USAGE, FakeBackend, Running
 from server import HERE, Gateway, build_app, load_config
+from tested import measured_questions
 
 URL = "/v1/chat/completions"
 
@@ -284,3 +285,23 @@ def test_token_counts():
     assert count_tokens({"prompt_tokens": 5, "completion_tokens": 7}) == {"input": 5, "cache_read": 0, "output": 7}
     assert count_tokens(USAGE)["output"] == 110
     assert cost({"input": 1e6, "cache_read": 0, "output": 1e6}, {"input": 1, "cache_read": 1, "output": 2}, 2) == 5
+
+
+def test_questions_page_can_find_the_cost_of_each_answer(start):
+    s = start()
+    assert "What does each question cost?" in s.client.get("/questions").text
+    for path in ("model", "cache_exact"):
+        answer = s.ask()
+        record = next(r for r in s.client.get("/stats").json()["recent"] if r["id"] == answer.headers["x-gateway-id"])
+        assert record["path"] == path and record["before_usd"] > record["cost_usd"]
+
+
+def test_tested_questions_need_both_answers(tmp_path):
+    assert measured_questions(tmp_path) == []
+    (tmp_path / "results" / "gemini").mkdir(parents=True)
+    (tmp_path / "questions.jsonl").write_text('{"id": "1", "question": "one"}\n{"id": "2", "question": "two"}\n', encoding="utf-8")
+    row = {"status": "ok", "correct": True}
+    rows = [{**row, "question_id": "1", "arm": "A", "cost_usd": 0.02}, {**row, "question_id": "1", "arm": "A-low", "cost_usd": 0.01, "correct": False},
+            {**row, "question_id": "2", "arm": "A", "cost_usd": 0.02}, {**row, "question_id": "2", "arm": "A-low", "status": "error"}]
+    (tmp_path / "results" / "gemini" / "records.jsonl").write_text("\n".join(map(json.dumps, rows)) + '\n{"cut', encoding="utf-8")
+    assert measured_questions(tmp_path) == [{"question": "one", "before_usd": 0.02, "after_usd": 0.01, "before_right": True, "after_right": False}]

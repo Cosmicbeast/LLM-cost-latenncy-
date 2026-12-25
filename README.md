@@ -91,7 +91,7 @@ flowchart LR
 ## Roadmap
 
 - [ ] Define the benchmark dataset and quality rubric
-- [ ] Run the four simple tests ([Phase 0](#first-step-phase-0)): 15 of 50 questions so far, about 8 more per day on the free tier. 150 are needed
+- [ ] Run the four simple tests ([Phase 0](#first-step-phase-0)): 15 of 150 questions so far, about 8 more per day on the free tier
 - [x] Implement the gateway and telemetry ([gateway/](gateway/README.md))
 - [x] Build and test exact and semantic caching offline ([phase2/](phase2/README.md))
 - [x] Connect the cache to the gateway

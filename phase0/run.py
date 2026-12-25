@@ -153,15 +153,25 @@ async def run_all(provider, config: dict, questions: list[dict], path: Path) -> 
     return stopped
 
 
+def questions_hash(questions: list[dict]) -> str:
+    return hashlib.sha256(json.dumps(questions).encode()).hexdigest()
+
+
 def check_same_setup(run_dir: Path, config: dict, questions: list[dict]) -> None:
     """Refuse to mix answers from different settings in one run folder."""
     setup = {key: config[key] for key in ("arms", "prices", "max_tokens", "concurrency")}
     setup["prompt"] = PROMPT
-    setup["questions_sha256"] = hashlib.sha256(json.dumps(questions).encode()).hexdigest()
+    setup["questions_sha256"] = questions_hash(questions)
     saved = run_dir / "setup.json"
     if saved.exists():
-        if json.loads(saved.read_text(encoding="utf-8")) != setup:
+        before = json.loads(saved.read_text(encoding="utf-8"))
+        if before == setup:
+            return
+        # Questions may be added at the end: the earlier ones are the same, so their answers still count.
+        added = any(questions_hash(questions[:n]) == before["questions_sha256"] for n in range(1, len(questions)))
+        if not added or {**before, "questions_sha256": setup["questions_sha256"]} != setup:
             sys.exit(f"Settings changed since {run_dir} was started. Use a new --name.")
+        saved.write_text(json.dumps(setup, indent=2) + "\n", encoding="utf-8")
     else:
         run_dir.mkdir(parents=True, exist_ok=True)
         saved.write_text(json.dumps(setup, indent=2) + "\n", encoding="utf-8")

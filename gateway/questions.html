@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Cost per question</title>
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#191919);--ink:light-dark(#191919,#efefef);--soft:light-dark(#666,#9c9c9c);
+  --line:light-dark(#dedede,#3a3a3a);--blue:light-dark(#257de0,#338ced);--base:#8a8a8a;--field:light-dark(#0e3d7e,#0f2f5c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header,main{padding-inline:max(5vw,16px)}
+header>*,main>*{max-width:960px;margin-inline:auto}
+header{background:var(--field);color:#fff;padding-block:28px}
+header a{color:#fff}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin-block:8px 16px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input,button{font:inherit;padding:10px 14px;border-radius:6px;border:1px solid var(--line)}
+input{background:var(--bg);color:var(--ink)}
+#text{flex:1 1 280px}#key{flex:1 1 100%}
+button{background:#fff;color:#0e3d7e;font-weight:600;border-color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+header :focus-visible{outline-color:#fff}
+#message{min-height:1.5em;margin-block:10px 0}
+[hidden]{display:none!important}
+h2{font-size:22px;margin-block:36px 2px}
+.note{color:var(--soft);margin-block:0 10px;font-size:15px}
+.legend{display:flex;gap:20px;font-size:14px;margin-block:12px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:var(--base)}
+.legend .new i{background:var(--blue)}
+.sum{font-size:18px;margin-block:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:4px 20px;padding-block:16px;border-bottom:1px solid var(--line)}
+.q{grid-column:1/-1;font-weight:600;overflow-wrap:anywhere}
+.answer{grid-column:1/-1;white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+.line{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;font-size:14px;margin-block:2px}
+.plot{display:flex;align-items:center;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar{height:14px;min-width:2px;border-radius:0 4px 4px 0;background:var(--base);flex:none}
+.new .bar{background:var(--blue)}
+.cut{align-self:center;text-align:right;font-size:14px;color:var(--soft)}
+.cut strong{display:block;font-size:22px;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
+.how{grid-column:1/-1;color:var(--soft);font-size:14px}
+main{padding-bottom:56px}
+</style>
+</head>
+<body>
+<header>
+  <nav><a href="/">All requests</a></nav>
+  <h1>What does each question cost?</h1>
+  <form id="form">
+    <input id="text" aria-label="Your question" placeholder="Ask a question" autocomplete="off" required maxlength="8000">
+    <button id="send">Ask</button>
+    <input id="key" type="password" aria-label="Gateway key" placeholder="Gateway key" autocomplete="off" hidden>
+  </form>
+  <p id="message" role="status"></p>
+</header>
+<main>
+  <section>
+    <h2>Your questions</h2>
+    <p class="note">After is what the call really used, at paid prices. Before is an estimate: the same question on the big model at high effort. Ask the same question twice to see a saved answer.</p>
+    <div id="yours"></div>
+  </section>
+  <section id="testedpart" hidden>
+    <h2>Test questions</h2>
+    <p class="note">Both costs are measured with real Gemini calls. Before is the big model at high effort, after is the same model at low effort.</p>
+    <div id="tested"></div>
+  </section>
+</main>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
+  const usd = v => v ? '$' + v.toFixed(v < 0.001 ? 6 : 4) : '$0';
+  const change = (before, after) => {
+    const n = before ? Math.round(100 * (after / before - 1)) : 0;
+    return n ? [Math.abs(n) + '%', n < 0 ? 'less' : 'more'] : ['0%', 'same cost'];
+  };
+  const verdict = right => right == null ? '' : right ? ', \u2713 right' : ', \u2715 wrong';
+
+  // All bars in one list share one scale, so a longer bar always means a dearer question.
+  function draw(place, rows) {
+    const known = rows.filter(r => r.before_usd != null && r.after_usd != null);
+    const max = Math.max(...known.flatMap(r => [r.before_usd, r.after_usd]), 1e-9);
+    const line = (cls, name, cost, right) => {
+      const bar = el('div', 'bar'); bar.style.width = 65 * cost / max + '%'; bar.hidden = !cost;
+      return el('div', 'line ' + cls, el('span', '', name), el('div', 'plot', bar, el('span', '', usd(cost) + verdict(right))));
+    };
+    const cards = rows.map(r => {
+      const text = r.question.length > 180 ? r.question.slice(0, 180) + '\u2026' : r.question;
+      const card = el('div', 'row', el('div', 'q', text));
+      if (r.answer) { const a = el('div', 'answer', r.answer); a.tabIndex = 0; card.append(a); }
+      if (known.includes(r)) {
+        const [size, word] = change(r.before_usd, r.after_usd);
+        card.append(el('div', '', line('', 'Before', r.before_usd, r.before_right), line('new', 'After', r.after_usd, r.after_right)),
+          el('div', 'cut', el('strong', '', size), word));
+      } else card.append(el('div', 'how', 'The cost of this answer is unknown.'));
+      if (r.how) card.append(el('div', 'how', r.how));
+      return card;
+    });
+    if (!rows.length) return place.replaceChildren(el('p', 'note', 'Nothing asked yet.'));
+    const total = key => known.reduce((sum, r) => sum + r[key], 0);
+    const [size, word] = change(total('before_usd'), total('after_usd'));
+    const legend = el('div', 'legend', el('span', '', el('i', ''), 'Before'), el('span', 'new', el('i', ''), 'After'));
+    place.replaceChildren(el('p', 'sum', `Total for ${known.length} question${known.length === 1 ? '' : 's'}: ${usd(total('before_usd'))} before, ${usd(total('after_usd'))} after (${size} ${word})`), legend, ...cards);
+  }
+
+  const yours = [];
+  const paths = { cache_exact: 'Saved answer, same question', cache_semantic: 'Saved answer, similar question' };
+  $('form').onsubmit = async event => {
+    event.preventDefault();
+    const question = $('text').value.trim();
+    if (!question) return;
+    $('send').disabled = true; $('message').textContent = 'Waiting for the answer\u2026';
+    try {
+      const headers = { 'content-type': 'application/json' };
+      if ($('key').value) headers.authorization = 'Bearer ' + $('key').value;
+      const reply = await fetch('/v1/chat/completions', { method: 'POST', headers, body: JSON.stringify({ model: 'auto', messages: [{ role: 'user', content: question }] }) });
+      const body = await reply.json();
+      if (reply.status === 401) { $('key').hidden = false; $('key').focus(); throw new Error('Enter the gateway key, then ask again.'); }
+      if (!reply.ok) throw new Error(body.error?.message ?? `The proxy answered with error ${reply.status}.`);
+      const id = reply.headers.get('x-gateway-id');
+      const record = (await (await fetch('/stats')).json()).recent.find(r => r.id === id);
+      yours.unshift({ question, answer: body.choices[0].message.content ?? '', before_usd: record?.before_usd, after_usd: record?.cost_usd,
+        how: record && `${paths[record.path] ?? 'Answered by ' + record.model} in ${record.total_s < 1 ? Math.round(record.total_s * 1000) + ' ms' : record.total_s.toFixed(1) + ' s'}` });
+      draw($('yours'), yours);
+      $('text').value = ''; $('message').textContent = '';
+    } catch (error) {
+      $('message').textContent = error instanceof TypeError ? 'The proxy is not answering. Is it still running?' : error.message;
+    } finally { $('send').disabled = false; }
+  };
+  draw($('yours'), yours);
+  fetch('/questions/tested').then(r => r.json()).then(rows => { if (rows.length) { $('testedpart').hidden = false; draw($('tested'), rows); } }).catch(() => {});
+}
+</script>
+</body>
+</html>

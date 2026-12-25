@@ -43,6 +43,7 @@ from engine.providers import RETRY_ELSEWHERE, Backups, Cooldowns, Provider, Quot
 from engine.reuse import Look, Reuse
 from engine.sessions import LONG_PREFIX, Session, Sessions, in_tool_call
 from engine.value import Option, Work, money, rank, really_paid, worth_improving
+from tested import measured_questions
 
 HERE = Path(__file__).resolve().parent
 LOCAL = {"127.0.0.1", "localhost", "::1"}
@@ -725,7 +726,7 @@ class Gateway:
         wants_usage = bool((call.asked.get("stream_options") or {}).get("include_usage"))
 
         if saved := await self.look_up(call):
-            headers = {"x-gateway-path": call.path}
+            headers = {"x-gateway-path": call.path, "x-gateway-id": call.id}
             self.finish(call)
             if call.streaming:
                 return StreamingResponse(as_stream(saved, wants_usage), media_type="text/event-stream", headers=headers)
@@ -843,6 +844,12 @@ class Gateway:
     async def dashboard(self, request: Request):
         return FileResponse(HERE / "dashboard.html")
 
+    async def questions(self, request: Request):
+        return FileResponse(HERE / "questions.html")
+
+    async def tested_questions(self, request: Request):
+        return JSONResponse(await run_sync(measured_questions))
+
 
 def build_app(gateway: Gateway) -> Starlette:
     routes = [
@@ -851,6 +858,8 @@ def build_app(gateway: Gateway) -> Starlette:
         Route("/v1/models", gateway.models),
         Route("/stats", gateway.stats),
         Route("/", gateway.dashboard),
+        Route("/questions", gateway.questions),
+        Route("/questions/tested", gateway.tested_questions),
     ]
     # Without a key only this computer may call, so refuse other host names (DNS rebinding).
     hosts = ["*"] if gateway.accounts.needs_key else ["127.0.0.1", "localhost", "[::1]"]
@@ -888,7 +897,7 @@ async def serve(config: dict) -> None:
         sys.exit("Set GATEWAY_KEY before listening on the network. Otherwise anyone who reaches it can spend your quota.")
     if not gateway.direct:
         sys.exit("No provider has a key. Start with: uv run --env-file .env gateway/server.py")
-    print(f"Proxy: http://{server['host']}:{server['port']}/v1   Dashboard: http://{server['host']}:{server['port']}")
+    print(f"Proxy: http://{server['host']}:{server['port']}/v1   Dashboard: http://{server['host']}:{server['port']}   Cost per question: http://{server['host']}:{server['port']}/questions")
     print(f"Models: {', '.join([*gateway.direct, *([AUTO] if gateway.auto_choices else [])])}")
     try:
         settings = uvicorn.Config(build_app(gateway), host=server["host"], port=server["port"], log_level="warning")

@@ -356,3 +356,16 @@ def test_dashboard_page_is_safe_and_works_without_results(tmp_path):
     records = [rec(arm, "q0", True, 1.0) for arm in CONFIG["arms"]]
     dashboard.write(page, records, CONFIG, [{**QUESTIONS[0], "question": "</script><b>hi"}])
     assert "</script><b>hi" not in page.read_text(encoding="utf-8")
+
+
+def test_questions_can_be_added_but_not_changed(tmp_path):
+    more = [*QUESTIONS, {**QUESTIONS[0], "id": "new"}]
+    run.check_same_setup(tmp_path, CONFIG, QUESTIONS)
+    with pytest.raises(SystemExit):
+        run.check_same_setup(tmp_path, {**CONFIG, "max_tokens": 1}, more)
+    with pytest.raises(SystemExit):
+        run.check_same_setup(tmp_path, CONFIG, [{**QUESTIONS[0], "question": "other"}, *more[1:]])
+    run.check_same_setup(tmp_path, CONFIG, more)
+    run.check_same_setup(tmp_path, CONFIG, more)
+    with pytest.raises(SystemExit):
+        run.check_same_setup(tmp_path, CONFIG, QUESTIONS)

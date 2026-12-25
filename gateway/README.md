@@ -17,7 +17,7 @@ For each request it:
 uv run --env-file .env gateway/server.py
 ```
 
-The dashboard is at <http://127.0.0.1:8080>. To use it from Python:
+The dashboard is at <http://127.0.0.1:8080>. At <http://127.0.0.1:8080/questions> you can ask a question and see its cost before and after, next to the measured test questions. To use it from Python:
 
 ```python
 from openai import OpenAI
@@ -59,7 +59,7 @@ POST /v1/feedback   {"id": "<x-gateway-id header, or the answer's id>", "ok": tr
 - **Skip the cache** for one request with the header `cache-control: no-cache`.
 - **What is stored:** `logs/decisions.jsonl` never holds prompts or answers. `logs/cache.sqlite` holds both, unencrypted. `logs/state.json` holds what the proxy learned.
 - **Network access:** it only listens on this computer. To open it up, change `host` and set `GATEWAY_KEY`. The dashboard and `/stats` stay visible without the key.
-- **Response headers:** `x-gateway-path` says who answered (`model`, `cache_exact`, `cache_semantic` or `failed`), and `x-gateway-model` which model.
+- **Response headers:** `x-gateway-id` names the request, `x-gateway-path` says who answered (`model`, `cache_exact`, `cache_semantic` or `failed`), and `x-gateway-model` which model.
 
 ## Speed
 

@@ -33,5 +33,5 @@
   "max_tokens": 32000,
   "concurrency": 4,
   "prompt": "Answer this multiple-choice question. Keep any explanation brief. End with one line in exactly this form: ANSWER: <letter>\n\n{question}\n\n{options}",
-  "questions_sha256": "40edf22fd025f0f9c7c08d7003dda74dc5afe8c900ca67960176077f5927177a"
+  "questions_sha256": "c9c005bbe3c2e4607000d354c582b034e13c59091cf1160a5de68841b4c0f940"
 }

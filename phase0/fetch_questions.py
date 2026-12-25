@@ -4,7 +4,7 @@
 # ///
 """Rebuild questions.jsonl from a pinned version of MMLU-Pro (MIT license).
 
-    uv run phase0/fetch_questions.py --count 50
+    uv run phase0/fetch_questions.py --count 150
 
 The whole test set is shuffled once with a fixed seed and the first N are kept,
 so a larger N always contains the smaller set.
@@ -29,7 +29,7 @@ SEED = 7
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--count", type=int, default=50)
+    parser.add_argument("--count", type=int, default=150)
     parser.add_argument("--out", type=Path, default=Path(__file__).with_name("questions.jsonl"))
     args = parser.parse_args()
 

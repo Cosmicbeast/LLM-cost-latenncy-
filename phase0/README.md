@@ -9,7 +9,7 @@ Asks the same questions in three ways and compares accuracy, cost and speed. It 
 | B, always small | `gemini-3.5-flash-lite`, minimal | `claude-haiku-5-5`, medium |
 | D-rand, random split | calculated from A and B, no extra calls | same |
 
-`questions.jsonl` holds 50 random multiple-choice questions from [MMLU-Pro](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro) (MIT license). Each has a known answer, so no judge model is needed.
+`questions.jsonl` holds 150 random multiple-choice questions from [MMLU-Pro](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro) (MIT license). Each has a known answer, so no judge model is needed.
 
 ## Set up
 
@@ -33,7 +33,7 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 
 ```
 uv run --env-file .env phase0/run.py gemini --limit 2   # 6 calls, to check that it works
-uv run --env-file .env phase0/run.py gemini             # all 50 questions, 150 calls
+uv run --env-file .env phase0/run.py gemini             # all 150 questions, 450 calls; about 10 questions a day on the free tier
 uv run phase0/run.py gemini --report-only --open        # rebuild and open the dashboard, no calls
 uv run pytest                                           # tests, no API calls
 ```
@@ -50,11 +50,11 @@ For Claude, use `uv run phase0/run.py claude` with the same options.
 
 - **$/correct** is the main number: total cost divided by correct answers.
 - **D-rand** is what a router must beat. **perfect router** is the most any router could reach. If the two are close, a router is not worth building.
-- **Accuracy compared with A** gives no verdict below 150 questions at the default tolerance. 50 questions only show that the script works.
+- **Accuracy compared with A** gives no verdict below 150 questions at the default tolerance. Fewer only show a direction.
 - **Times** depend on the `concurrency` setting. Waiting for a rate limit is not counted. Free-tier times may differ from paid ones.
 - **Compare within one provider.** The Gemini and Claude runs use different effort levels and limits, so they are not a fair contest between the two.
 
-For more questions, run `uv run phase0/fetch_questions.py --count 500`. The first 50 stay the same.
+For more questions, run `uv run phase0/fetch_questions.py --count 500`. The earlier questions stay the same, so a run that has started continues with the new ones.
 
 ## Limits
 
